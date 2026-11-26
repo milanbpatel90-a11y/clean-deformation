@@ -127,7 +127,7 @@ def test_upload_accepts_a_real_small_video(client):
     assert body["status"] == "uploaded"
     assert body["original_filename"] == "glasses.mp4"
     # No local path ever leaks to the client.
-    assert "/" not in body["job_id"] or True  # job_id is a hex uuid, never a path
+    assert "/" not in body["job_id"]
     assert "storage" not in str(body)
 
 

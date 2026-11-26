@@ -144,13 +144,20 @@ def apply_materials(scene: trimesh.Scene, measurements: Measurements) -> trimesh
     for name, geom in scene.geometry.items():
         if not hasattr(geom, "visual"):
             continue
+        existing = getattr(geom.visual, "material", None)
+        if getattr(existing, "baseColorTexture", None) is not None:
+            continue
         if name in lens_parts:
-            geom.visual.material = lens_mat
+            material = lens_mat
         elif name in hinge_parts:
-            geom.visual.material = hinge_mat
+            material = hinge_mat
         elif name in pad_parts:
-            geom.visual.material = pad_mat
+            material = pad_mat
         else:
-            geom.visual.material = frame_mat
+            material = frame_mat
+        if isinstance(geom.visual, trimesh.visual.TextureVisuals):
+            geom.visual.material = material
+        else:
+            geom.visual = trimesh.visual.TextureVisuals(material=material)
 
     return scene

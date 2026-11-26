@@ -1,0 +1,173 @@
+[
+  {
+    "input": "test_images\\test_000_metal.jpg",
+    "synthetic": true,
+    "model": "yolo:best.pt",
+    "detections": 0,
+    "evidence": {
+      "frame_width": {
+        "source": "assumed",
+        "confidence": null
+      },
+      "lens_width": {
+        "source": "assumed",
+        "confidence": null
+      },
+      "lens_height": {
+        "source": "assumed",
+        "confidence": null
+      },
+      "bridge_width": {
+        "source": "assumed",
+        "confidence": null
+      },
+      "temple_length": {
+        "source": "assumed",
+        "confidence": null
+      },
+      "temple_curve_angle": {
+        "source": "assumed",
+        "confidence": null
+      },
+      "rim_thickness": {
+        "source": "assumed",
+        "confidence": null
+      }
+    },
+    "estimates": {
+      "frame_width": 145.0,
+      "lens_width": 54.0,
+      "lens_height": 50.0,
+      "bridge_width": 18.0,
+      "temple_length": 140.0,
+      "rim_thickness": 1.2,
+      "material": "metal",
+      "shape": "geometric",
+      "nose_pads": true,
+      "temple_curve_angle": 28.0,
+      "nose_pad_distance": null,
+      "nose_pad_angle": null,
+      "nose_pad_height": null,
+      "color": "#d9a7a2",
+      "lens_color": null,
+      "lens_opacity": null
+    },
+    "pipeline_result": "No eyewear detected in the front image; provide a clear front view",
+    "output_exists": false,
+    "elapsed_s": 9.078094199998304
+  },
+  {
+    "input": "test_images\\test_001_plastic.jpg",
+    "synthetic": true,
+    "model": "yolo:best.pt",
+    "detections": 0,
+    "evidence": {
+      "frame_width": {
+        "source": "assumed",
+        "confidence": null
+      },
+      "lens_width": {
+        "source": "assumed",
+        "confidence": null
+      },
+      "lens_height": {
+        "source": "assumed",
+        "confidence": null
+      },
+      "bridge_width": {
+        "source": "assumed",
+        "confidence": null
+      },
+      "temple_length": {
+        "source": "assumed",
+        "confidence": null
+      },
+      "temple_curve_angle": {
+        "source": "assumed",
+        "confidence": null
+      },
+      "rim_thickness": {
+        "source": "assumed",
+        "confidence": null
+      }
+    },
+    "estimates": {
+      "frame_width": 145.0,
+      "lens_width": 54.0,
+      "lens_height": 50.0,
+      "bridge_width": 18.0,
+      "temple_length": 140.0,
+      "rim_thickness": 1.2,
+      "material": "metal",
+      "shape": "geometric",
+      "nose_pads": true,
+      "temple_curve_angle": 28.0,
+      "nose_pad_distance": null,
+      "nose_pad_angle": null,
+      "nose_pad_height": null,
+      "color": "#d9a7a2",
+      "lens_color": null,
+      "lens_opacity": null
+    },
+    "pipeline_result": "No eyewear detected in the front image; provide a clear front view",
+    "output_exists": false,
+    "elapsed_s": 0.21661530004348606
+  },
+  {
+    "input": "test_images\\test_004_browline.jpg",
+    "synthetic": true,
+    "model": "yolo:best.pt",
+    "detections": 0,
+    "evidence": {
+      "frame_width": {
+        "source": "assumed",
+        "confidence": null
+      },
+      "lens_width": {
+        "source": "assumed",
+        "confidence": null
+      },
+      "lens_height": {
+        "source": "assumed",
+        "confidence": null
+      },
+      "bridge_width": {
+        "source": "assumed",
+        "confidence": null
+      },
+      "temple_length": {
+        "source": "assumed",
+        "confidence": null
+      },
+      "temple_curve_angle": {
+        "source": "assumed",
+        "confidence": null
+      },
+      "rim_thickness": {
+        "source": "assumed",
+        "confidence": null
+      }
+    },
+    "estimates": {
+      "frame_width": 145.0,
+      "lens_width": 54.0,
+      "lens_height": 50.0,
+      "bridge_width": 18.0,
+      "temple_length": 140.0,
+      "rim_thickness": 1.2,
+      "material": "metal",
+      "shape": "geometric",
+      "nose_pads": true,
+      "temple_curve_angle": 28.0,
+      "nose_pad_distance": null,
+      "nose_pad_angle": null,
+      "nose_pad_height": null,
+      "color": "#d9a7a2",
+      "lens_color": null,
+      "lens_opacity": null
+    },
+    "pipeline_result": "No eyewear detected in the front image; provide a clear front view",
+    "output_exists": false,
+    "elapsed_s": 0.23619250004412606
+  }
+]

@@ -27,7 +27,7 @@ class TestTemplateRegistry:
         templates = list_templates()
         assert isinstance(templates, list)
         # GT_001 should exist even if just placeholder
-        assert "GT_001" in templates or len(templates) >= 0
+        assert "GT_001" in templates
     
     def test_get_template_dir(self):
         """Should get template directory."""
@@ -86,7 +86,7 @@ class TestTemplateBundle:
         
         # Should have at least 19 landmarks (once Gold Template is extracted)
         n_landmarks = len(bundle.landmarks["landmarks"])
-        assert n_landmarks >= 0  # Placeholder check
+        assert {"bridge_center", "temple_left_hinge", "temple_right_hinge"} <= bundle.landmarks["landmarks"].keys()
     
     def test_bundle_has_objects(self):
         """Should have object definitions."""

@@ -1,0 +1,876 @@
+{
+  "browline_orange": {
+    "asset": "reports/production_hardening/candidates/browline_orange.glb",
+    "components": {
+      "RightTemple": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": true
+      },
+      "RightRim": {
+        "self_intersecting_triangle_pairs": 18,
+        "connected_regions": 2,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "RightNosePad": {
+        "self_intersecting_triangle_pairs": 40,
+        "connected_regions": 3,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "RightLens": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": true
+      },
+      "RightHinge": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 2,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "LeftTemple": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": true
+      },
+      "LeftRim": {
+        "self_intersecting_triangle_pairs": 17,
+        "connected_regions": 2,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "LeftNosePad": {
+        "self_intersecting_triangle_pairs": 40,
+        "connected_regions": 3,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "LeftLens": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": true
+      },
+      "LeftHinge": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 2,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "Bridge": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": false
+      }
+    },
+    "intersecting_part_pairs": [
+      [
+        "RightLens",
+        "RightRim"
+      ],
+      [
+        "RightHinge",
+        "RightTemple"
+      ],
+      [
+        "RightHinge",
+        "RightRim"
+      ],
+      [
+        "LeftLens",
+        "LeftRim"
+      ],
+      [
+        "LeftHinge",
+        "LeftTemple"
+      ],
+      [
+        "LeftHinge",
+        "LeftRim"
+      ]
+    ],
+    "contact_intent": "requires anatomical review"
+  },
+  "cat_eye_gold": {
+    "asset": "reports/production_hardening/candidates/cat_eye_gold.glb",
+    "components": {
+      "RightTemple": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "RightRim": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 2,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "RightLens": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "RightHinge": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "LeftTemple": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "LeftRim": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 2,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "LeftLens": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "LeftHinge": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "Frame": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 4,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "Bridge": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 3,
+        "winding_consistent": true,
+        "watertight": false
+      }
+    },
+    "intersecting_part_pairs": [
+      [
+        "RightRim",
+        "RightTemple"
+      ],
+      [
+        "RightLens",
+        "RightRim"
+      ],
+      [
+        "RightHinge",
+        "RightRim"
+      ],
+      [
+        "LeftRim",
+        "LeftTemple"
+      ],
+      [
+        "LeftLens",
+        "LeftRim"
+      ],
+      [
+        "LeftHinge",
+        "LeftRim"
+      ],
+      [
+        "Frame",
+        "RightRim"
+      ],
+      [
+        "Frame",
+        "RightLens"
+      ],
+      [
+        "Frame",
+        "LeftRim"
+      ],
+      [
+        "Frame",
+        "LeftLens"
+      ],
+      [
+        "Bridge",
+        "RightRim"
+      ],
+      [
+        "Bridge",
+        "LeftRim"
+      ],
+      [
+        "Bridge",
+        "Frame"
+      ]
+    ],
+    "contact_intent": "requires anatomical review"
+  },
+  "geometric_metal": {
+    "asset": "templates/geometric_metal.glb",
+    "components": {
+      "RightTemple": {
+        "self_intersecting_triangle_pairs": 396,
+        "connected_regions": 7,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "LeftTemple": {
+        "self_intersecting_triangle_pairs": 396,
+        "connected_regions": 7,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "RightLens": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": true
+      },
+      "LeftLens": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": true
+      },
+      "RightRim": {
+        "self_intersecting_triangle_pairs": 469,
+        "connected_regions": 6,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "LeftRim": {
+        "self_intersecting_triangle_pairs": 469,
+        "connected_regions": 6,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "Bridge": {
+        "self_intersecting_triangle_pairs": 1194,
+        "connected_regions": 11,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "Frame": {
+        "self_intersecting_triangle_pairs": 1304,
+        "connected_regions": 8,
+        "winding_consistent": true,
+        "watertight": false
+      }
+    },
+    "intersecting_part_pairs": [
+      [
+        "RightRim",
+        "RightLens"
+      ],
+      [
+        "LeftRim",
+        "LeftLens"
+      ],
+      [
+        "Bridge",
+        "RightRim"
+      ],
+      [
+        "Bridge",
+        "LeftRim"
+      ],
+      [
+        "Frame",
+        "RightTemple"
+      ],
+      [
+        "Frame",
+        "LeftTemple"
+      ],
+      [
+        "Frame",
+        "RightLens"
+      ],
+      [
+        "Frame",
+        "LeftLens"
+      ],
+      [
+        "Frame",
+        "RightRim"
+      ],
+      [
+        "Frame",
+        "LeftRim"
+      ],
+      [
+        "Frame",
+        "Bridge"
+      ]
+    ],
+    "contact_intent": "requires anatomical review"
+  },
+  "oversized_clear": {
+    "asset": "reports/production_hardening/candidates/oversized_clear.glb",
+    "components": {
+      "RightTemple": {
+        "self_intersecting_triangle_pairs": 35,
+        "connected_regions": 2,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "RightRim": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "RightLens": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "RightHinge": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": true
+      },
+      "LeftTemple": {
+        "self_intersecting_triangle_pairs": 36,
+        "connected_regions": 2,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "LeftRim": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "LeftLens": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "LeftHinge": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": true
+      },
+      "Frame": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 4,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "Bridge": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 3,
+        "winding_consistent": true,
+        "watertight": false
+      }
+    },
+    "intersecting_part_pairs": [
+      [
+        "RightRim",
+        "RightTemple"
+      ],
+      [
+        "RightLens",
+        "RightRim"
+      ],
+      [
+        "LeftRim",
+        "LeftTemple"
+      ],
+      [
+        "LeftLens",
+        "LeftRim"
+      ],
+      [
+        "Frame",
+        "RightRim"
+      ],
+      [
+        "Frame",
+        "LeftRim"
+      ],
+      [
+        "Bridge",
+        "RightRim"
+      ],
+      [
+        "Bridge",
+        "RightHinge"
+      ],
+      [
+        "Bridge",
+        "LeftRim"
+      ],
+      [
+        "Bridge",
+        "LeftHinge"
+      ],
+      [
+        "Bridge",
+        "Frame"
+      ]
+    ],
+    "contact_intent": "requires anatomical review"
+  },
+  "rectangle_metal": {
+    "asset": "reports/production_hardening/candidates/rectangle_metal.glb",
+    "components": {
+      "RightTemple": {
+        "self_intersecting_triangle_pairs": 76,
+        "connected_regions": 2,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "RightRim": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "RightNosePad": {
+        "self_intersecting_triangle_pairs": 648,
+        "connected_regions": 6,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "RightLens": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "RightHinge": {
+        "self_intersecting_triangle_pairs": 1050,
+        "connected_regions": 6,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "LeftTemple": {
+        "self_intersecting_triangle_pairs": 76,
+        "connected_regions": 2,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "LeftRim": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "LeftNosePad": {
+        "self_intersecting_triangle_pairs": 647,
+        "connected_regions": 6,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "LeftLens": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "LeftHinge": {
+        "self_intersecting_triangle_pairs": 1051,
+        "connected_regions": 6,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "Bridge": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": false
+      }
+    },
+    "intersecting_part_pairs": [
+      [
+        "RightNosePad",
+        "RightRim"
+      ],
+      [
+        "RightLens",
+        "RightRim"
+      ],
+      [
+        "RightLens",
+        "RightNosePad"
+      ],
+      [
+        "RightHinge",
+        "RightTemple"
+      ],
+      [
+        "RightHinge",
+        "RightRim"
+      ],
+      [
+        "RightHinge",
+        "RightLens"
+      ],
+      [
+        "LeftNosePad",
+        "LeftRim"
+      ],
+      [
+        "LeftLens",
+        "LeftRim"
+      ],
+      [
+        "LeftLens",
+        "LeftNosePad"
+      ],
+      [
+        "LeftHinge",
+        "LeftTemple"
+      ],
+      [
+        "LeftHinge",
+        "LeftRim"
+      ],
+      [
+        "LeftHinge",
+        "LeftLens"
+      ],
+      [
+        "Bridge",
+        "RightLens"
+      ],
+      [
+        "Bridge",
+        "LeftLens"
+      ]
+    ],
+    "contact_intent": "requires anatomical review"
+  },
+  "rectangle_plastic": {
+    "asset": "templates/rectangle_plastic.glb",
+    "components": {
+      "Temple_Left": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": true
+      },
+      "Temple_Right_Mesh": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 2,
+        "winding_consistent": true,
+        "watertight": true
+      },
+      "Temple_Left_Mesh": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 2,
+        "winding_consistent": true,
+        "watertight": true
+      },
+      "Lens_Right_Mesh": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 4,
+        "winding_consistent": true,
+        "watertight": true
+      },
+      "Lens_Left_Mesh": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 2,
+        "winding_consistent": true,
+        "watertight": true
+      },
+      "Frame_Mesh": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 4,
+        "winding_consistent": true,
+        "watertight": true
+      },
+      "Cube": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": true
+      }
+    },
+    "intersecting_part_pairs": [
+      [
+        "Temple_Left_Mesh",
+        "Temple_Left"
+      ],
+      [
+        "Lens_Right_Mesh",
+        "Temple_Right_Mesh"
+      ],
+      [
+        "Lens_Left_Mesh",
+        "Temple_Left"
+      ],
+      [
+        "Lens_Left_Mesh",
+        "Temple_Right_Mesh"
+      ],
+      [
+        "Frame_Mesh",
+        "Lens_Left_Mesh"
+      ]
+    ],
+    "contact_intent": "requires anatomical review"
+  },
+  "round_wire_metal": {
+    "asset": "reports/production_hardening/candidates/round_wire_metal.glb",
+    "components": {
+      "RightTemple": {
+        "self_intersecting_triangle_pairs": 31,
+        "connected_regions": 2,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "RightRim": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "RightNosePad": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": true
+      },
+      "RightLens": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "LeftTemple": {
+        "self_intersecting_triangle_pairs": 31,
+        "connected_regions": 2,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "LeftRim": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "LeftNosePad": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": true
+      },
+      "LeftLens": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "Frame": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 2,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "Bridge": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 2,
+        "winding_consistent": true,
+        "watertight": false
+      }
+    },
+    "intersecting_part_pairs": [
+      [
+        "RightRim",
+        "RightTemple"
+      ],
+      [
+        "RightLens",
+        "RightRim"
+      ],
+      [
+        "LeftRim",
+        "LeftTemple"
+      ],
+      [
+        "LeftLens",
+        "LeftRim"
+      ],
+      [
+        "Frame",
+        "RightRim"
+      ],
+      [
+        "Frame",
+        "LeftRim"
+      ],
+      [
+        "Bridge",
+        "RightRim"
+      ],
+      [
+        "Bridge",
+        "RightNosePad"
+      ],
+      [
+        "Bridge",
+        "LeftRim"
+      ],
+      [
+        "Bridge",
+        "LeftNosePad"
+      ],
+      [
+        "Bridge",
+        "Frame"
+      ]
+    ],
+    "contact_intent": "requires anatomical review"
+  },
+  "slim_rectangle_steel": {
+    "asset": "reports/production_hardening/candidates/slim_rectangle_steel.glb",
+    "components": {
+      "RightTemple": {
+        "self_intersecting_triangle_pairs": 76,
+        "connected_regions": 2,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "RightRim": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 2,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "RightLens": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "RightHinge": {
+        "self_intersecting_triangle_pairs": 995,
+        "connected_regions": 4,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "LeftTemple": {
+        "self_intersecting_triangle_pairs": 76,
+        "connected_regions": 2,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "LeftRim": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 2,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "LeftLens": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 1,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "LeftHinge": {
+        "self_intersecting_triangle_pairs": 996,
+        "connected_regions": 4,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "Frame": {
+        "self_intersecting_triangle_pairs": 0,
+        "connected_regions": 4,
+        "winding_consistent": true,
+        "watertight": false
+      },
+      "Bridge": {
+        "self_intersecting_triangle_pairs": 1295,
+        "connected_regions": 11,
+        "winding_consistent": true,
+        "watertight": false
+      }
+    },
+    "intersecting_part_pairs": [
+      [
+        "RightLens",
+        "RightRim"
+      ],
+      [
+        "RightHinge",
+        "RightTemple"
+      ],
+      [
+        "RightHinge",
+        "RightRim"
+      ],
+      [
+        "RightHinge",
+        "RightLens"
+      ],
+      [
+        "LeftLens",
+        "LeftRim"
+      ],
+      [
+        "LeftHinge",
+        "LeftTemple"
+      ],
+      [
+        "LeftHinge",
+        "LeftRim"
+      ],
+      [
+        "LeftHinge",
+        "LeftLens"
+      ],
+      [
+        "Frame",
+        "RightRim"
+      ],
+      [
+        "Frame",
+        "RightLens"
+      ],
+      [
+        "Frame",
+        "LeftRim"
+      ],
+      [
+        "Frame",
+        "LeftLens"
+      ],
+      [
+        "Bridge",
+        "RightRim"
+      ],
+      [
+        "Bridge",
+        "RightLens"
+      ],
+      [
+        "Bridge",
+        "LeftRim"
+      ],
+      [
+        "Bridge",
+        "LeftLens"
+      ]
+    ],
+    "contact_intent": "requires anatomical review"
+  }
+}

@@ -8,7 +8,8 @@
     "description": "Default geometric metal full-rim template",
     "glb_file": "geometric_metal.glb",
     "rim_pull_strength": 0.1,
-    "has_descriptor": true
+    "has_descriptor": true,
+    "state": "draft"
   },
   {
     "name": "rectangle_plastic",
@@ -19,7 +20,8 @@
     "description": "Plastic rectangular full-rim (BROKEN - cube placeholder, use as last resort)",
     "glb_file": "rectangle_plastic.glb",
     "rim_pull_strength": 0.45,
-    "has_descriptor": true
+    "has_descriptor": true,
+    "state": "disabled"
   },
   {
     "name": "cat_eye_gold",
@@ -30,7 +32,8 @@
     "description": "Wide cat-eye metal frame",
     "glb_file": "cat_eye_gold.glb",
     "rim_pull_strength": 0.55,
-    "has_descriptor": true
+    "has_descriptor": true,
+    "state": "draft"
   },
   {
     "name": "oversized_clear",
@@ -41,7 +44,8 @@
     "description": "Oversized round acetate",
     "glb_file": "oversized_clear.glb",
     "rim_pull_strength": 0.5,
-    "has_descriptor": true
+    "has_descriptor": true,
+    "state": "draft"
   },
   {
     "name": "rectangle_metal",
@@ -52,7 +56,8 @@
     "description": "Narrow rectangular metal with large nose pads (PREFERRED DEFAULT)",
     "glb_file": "rectangle_metal.glb",
     "rim_pull_strength": 0.2,
-    "has_descriptor": true
+    "has_descriptor": true,
+    "state": "draft"
   },
   {
     "name": "round_wire_metal",
@@ -63,7 +68,8 @@
     "description": "Thin wire round metal with nose pads",
     "glb_file": "round_wire_metal.glb",
     "rim_pull_strength": 0.08,
-    "has_descriptor": true
+    "has_descriptor": true,
+    "state": "draft"
   },
   {
     "name": "slim_rectangle_steel",
@@ -74,6 +80,14 @@
     "description": "Slim narrow rectangular steel frame (good for rimless-style)",
     "glb_file": "slim_rectangle_steel.glb",
     "rim_pull_strength": 0.45,
-    "has_descriptor": true
+    "has_descriptor": true,
+    "state": "draft"
+  },
+  {
+    "name": "browline_orange",
+    "family": "browline",
+    "priority": 20,
+    "glb_file": "browline_orange.glb",
+    "state": "draft"
   }
 ]

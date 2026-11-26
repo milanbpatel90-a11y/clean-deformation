@@ -31,17 +31,21 @@ class DescriptorLoaderEmptyAnchorTests(unittest.TestCase):
             shape=FrameShape.RECTANGLE,
             nose_pads=False,
         )
-        descriptor = DescriptorLoader(Path("templates")).load(
-            "rectangle_plastic", measurements=measurements, template_info=info
-        )
+        import json
+        import trimesh
+        scene = trimesh.load_scene(info.glb_path)
+        payload = json.loads(Path("templates/descriptors/rectangle_plastic.json").read_text())
+        anchors = DescriptorLoader._load_empty_anchors(payload, scene)
+        with self.assertRaisesRegex(ValueError, "unknown geometry"):
+            DescriptorLoader().load("rectangle_plastic", measurements=measurements, template_info=info)
         # The required (non-optional) empties must still resolve normally.
-        self.assertIn("Bridge_Center", descriptor.empty_anchors)
-        self.assertIn("Left_Hinge", descriptor.empty_anchors)
-        self.assertIn("Right_Hinge", descriptor.empty_anchors)
+        self.assertIn("Bridge_Center", anchors)
+        self.assertIn("Left_Hinge", anchors)
+        self.assertIn("Right_Hinge", anchors)
         # The optional temple-tip empties are absent from the GLB and must be
         # silently skipped rather than populated or raising.
-        self.assertNotIn("Left_Temple_End", descriptor.empty_anchors)
-        self.assertNotIn("Right_Temple_End", descriptor.empty_anchors)
+        self.assertNotIn("Left_Temple_End", anchors)
+        self.assertNotIn("Right_Temple_End", anchors)
 
     def test_missing_required_empty_still_raises(self) -> None:
         """A missing empty for a role that is NOT in the optional allow-list

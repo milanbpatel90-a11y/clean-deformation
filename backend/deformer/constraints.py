@@ -54,7 +54,7 @@ class ConstraintSolver(BaseDeformer):
         report.stages["temple"] = self._solve_temple_constraints(context, report)
         report.stages["lens"] = self._solve_lens_constraints(context, report)
         report.stages["global"] = self._solve_global_constraints(context, report)
-        report.passed = len(report.failures) == 0
+        report.passed = not report.failures and all(stage.get("valid", False) for stage in report.stages.values())
         return self.update_context(context, **report.to_dict())
 
     def _solve_rim_constraints(self, context: DeformationContext, report: ConstraintReport) -> dict[str, Any]:
@@ -110,7 +110,10 @@ class ConstraintSolver(BaseDeformer):
             corrected_width = max(minimum, target_width + lens_clearance - 0.5)
             self._scale_bridge_width(context, corrected_width)
             bridge["final_width"] = round(corrected_width, 6)
-            bridge["lens_clearance"] = 0.5
+            left = context.mesh("LeftLens").bounds
+            right = context.mesh("RightLens").bounds
+            bounds = context.mesh("Bridge").bounds
+            bridge["lens_clearance"] = float(min(bounds[0, 0] - left[1, 0], right[0, 0] - bounds[1, 0]))
             report.corrections.append(
                 ConstraintIssue(
                     stage="bridge",
@@ -121,7 +124,8 @@ class ConstraintSolver(BaseDeformer):
                 )
             )
 
-        bridge["valid"] = True
+        bridge["final_width"] = float(context.mesh("Bridge").extents[0])
+        bridge["valid"] = bridge.get("lens_clearance", -1) >= 0 and minimum <= bridge["final_width"] <= maximum
         return bridge
 
     def _solve_temple_constraints(self, context: DeformationContext, report: ConstraintReport) -> dict[str, Any]:
@@ -168,7 +172,7 @@ class ConstraintSolver(BaseDeformer):
             thickness = float(current.get("thickness_mm", 0.0))
             if thickness < min_thickness:
                 self._restore_lens_thickness(context, current["side"], min_thickness)
-                current["thickness_mm"] = min_thickness
+                current["thickness_mm"] = float(context.mesh(current["side"].title() + "Lens").extents[2])
                 report.corrections.append(
                     ConstraintIssue(
                         stage="lens",
@@ -179,17 +183,9 @@ class ConstraintSolver(BaseDeformer):
                     )
                 )
             if not bool(current.get("inside_rim", True)):
-                self._shrink_lens_inside_rim(context, current["side"], factor=0.97)
-                current["inside_rim"] = True
-                report.corrections.append(
-                    ConstraintIssue(
-                        stage="lens",
-                        code="lens_shrunk_inside_rim",
-                        message="Lens slightly shrunk to fit inside rim boundary.",
-                        value=False,
-                        target=True,
-                    )
-                )
+                current["valid"] = False
+                report.failures.append(ConstraintIssue(stage="lens", code="lens_outside_rim",
+                    message="Lens seating failed geometric validation.", value=False, target=True))
             current["valid"] = bool(current.get("valid", True))
             sides.append(current)
         lens["sides"] = sides
@@ -221,7 +217,7 @@ class ConstraintSolver(BaseDeformer):
             "frame_height_mm": round(height, 6),
             "frame_width_error_mm": round(width_error, 6),
             "symmetry_error_mm": round(float(symmetry_error), 6),
-            "valid": True,
+            "valid": width_error <= 0.5,
         }
 
     def _scale_bridge_width(self, context: DeformationContext, target_width: float) -> None:
@@ -248,12 +244,4 @@ class ConstraintSolver(BaseDeformer):
             scale = target_thickness / current_thickness
             center_z = (front_z + back_z) * 0.5
             vertices[:, 2] = center_z + (vertices[:, 2] - center_z) * scale
-        mesh.vertices = vertices
-
-    def _shrink_lens_inside_rim(self, context: DeformationContext, side: str, factor: float) -> None:
-        part = context.descriptor.vertex_groups[f"{side}_lens"][0]
-        mesh = context.mesh(part)
-        vertices = mesh.vertices.copy()
-        center = vertices[:, :2].mean(axis=0)
-        vertices[:, :2] = center + (vertices[:, :2] - center) * factor
         mesh.vertices = vertices

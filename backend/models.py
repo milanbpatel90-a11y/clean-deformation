@@ -56,16 +56,17 @@ class BridgeType(str, Enum):
 
 
 class Measurements(BaseModel):
-    frame_width: float = Field(..., description="Total frame width in mm")
-    lens_width: float = Field(..., description="Single lens width in mm")
-    lens_height: float = Field(..., description="Single lens height in mm")
-    bridge_width: float = Field(..., description="Bridge width in mm")
-    temple_length: float = Field(..., description="Temple arm length in mm")
-    rim_thickness: float = Field(default=1.2, description="Rim thickness in mm")
+    measurement_evidence: dict[str, dict[str, Any]] = Field(default_factory=dict)
+    frame_width: float = Field(..., gt=0, allow_inf_nan=False, description="Total frame width in mm")
+    lens_width: float = Field(..., gt=0, allow_inf_nan=False, description="Single lens width in mm")
+    lens_height: float = Field(..., gt=0, allow_inf_nan=False, description="Single lens height in mm")
+    bridge_width: float = Field(..., gt=0, allow_inf_nan=False, description="Bridge width in mm")
+    temple_length: float = Field(..., gt=0, allow_inf_nan=False, description="Temple arm length in mm")
+    rim_thickness: float = Field(default=1.2, gt=0, allow_inf_nan=False, description="Rim thickness in mm")
     material: FrameMaterial = FrameMaterial.METAL
     shape: FrameShape = FrameShape.GEOMETRIC
     nose_pads: bool = True
-    temple_curve_angle: float = Field(default=28.0, description="Temple curve in degrees")
+    temple_curve_angle: float = Field(default=28.0, allow_inf_nan=False, description="Temple curve in degrees")
     nose_pad_distance: float | None = None
     nose_pad_angle: float | None = None
     nose_pad_height: float | None = None

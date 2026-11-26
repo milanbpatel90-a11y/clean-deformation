@@ -55,6 +55,24 @@ class QualityChecker:
         if report.breakdown.get("constraints", 100) < 60.0:
             report.passed = False
             report.warnings.append("Critical constraint failures detected.")
+        failures = context.metadata.get("constraint_solver", {})
+        if failures.get("passed") is False:
+            report.passed = False
+            report.warnings.append("One or more geometric constraints failed")
+        for name in ("Frame", "LeftLens", "RightLens", "LeftTemple", "RightTemple"):
+            mesh = context.meshes.get(name)
+            if mesh is None or not len(mesh.faces) or not np.isfinite(mesh.vertices).all():
+                report.passed = False
+                report.warnings.append(f"{name}: missing, empty or non-finite mesh")
+        if context.measurements is not None:
+            checks = (("Frame", 0, "frame_width"), ("Bridge", 0, "bridge_width"),
+                      ("LeftLens", 0, "lens_width"), ("RightLens", 0, "lens_width"),
+                      ("LeftLens", 1, "lens_height"), ("RightLens", 1, "lens_height"))
+            for part, axis, key in checks:
+                mesh = context.meshes.get(part)
+                if mesh is not None and abs(mesh.extents[axis] - getattr(context.measurements, key)) > 0.5:
+                    report.passed = False
+                    report.warnings.append(f"{part} {key} measured {mesh.extents[axis]:.3f} mm outside tolerance")
         return report
 
     def _score_geometry(self, context: DeformationContext, report: QualityReport) -> float:

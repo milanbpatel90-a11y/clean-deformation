@@ -2,11 +2,8 @@
 
 from __future__ import annotations
 
-import json
 from dataclasses import dataclass
-from pathlib import Path
 
-from backend.models import TemplateInfo
 from backend.template_library.loader import TemplateLibrary
 from backend.template_matching.feature_extractor import EyewearFeatureSet
 from backend.template_matching.scoring import ScoredTemplate, WeightedTemplateScorer
@@ -32,58 +29,20 @@ class TemplateMatcher:
         features: EyewearFeatureSet,
         override: str | None = None,
     ) -> TemplateMatchResult:
-        if override:
-            try:
-                template = self.library.load(override)
-                scored = self.scorer.score(features, template)
-                return TemplateMatchResult(best=scored, candidates=[scored])
-            except FileNotFoundError:
-                pass
-
+        names = self.library.production_names()
+        if override is not None:
+            if override not in names:
+                raise ValueError(f"Unknown or unapproved template override: {override}")
+            names = [override]
         candidates = []
-        for template in self._load_candidates():
-            candidates.append(self.scorer.score(features, template))
-
+        for name in names:
+            template = self.library.load(name)
+            if template.profile.frame_family != features.frame_family or template.profile.rim_type != features.rim_type:
+                continue
+            match = self.scorer.score(features, template)
+            if match.score >= 70:
+                candidates.append(match)
         if not candidates:
-            fallback = self.scorer.score(features, self.library.load("geometric_metal"))
-            return TemplateMatchResult(best=fallback, candidates=[fallback])
-
+            raise ValueError("No production-approved compatible eyewear template")
         ranked = sorted(candidates, key=lambda item: item.score, reverse=True)
         return TemplateMatchResult(best=ranked[0], candidates=ranked)
-
-    def _load_candidates(self) -> list[TemplateInfo]:
-        names = self._registry_template_names()
-        templates: list[TemplateInfo] = []
-        seen: set[str] = set()
-        for name in names:
-            if name in seen:
-                continue
-            seen.add(name)
-            try:
-                info = self.library.load(name)
-            except (FileNotFoundError, KeyError, ValueError):
-                continue
-            if not Path(info.glb_path).exists():
-                continue
-            templates.append(info)
-        return templates
-
-    def _registry_template_names(self) -> list[str]:
-        registry_path = self.library.templates_dir / "registry.json"
-        names: list[str] = []
-        if registry_path.exists():
-            try:
-                payload = json.loads(registry_path.read_text(encoding="utf-8"))
-            except json.JSONDecodeError:
-                payload = []
-            if isinstance(payload, list):
-                for item in payload:
-                    if isinstance(item, str):
-                        names.append(item)
-                    elif isinstance(item, dict):
-                        name = item.get("name") or item.get("template_name") or item.get("template_id")
-                        if isinstance(name, str) and name:
-                            names.append(name)
-        if names:
-            return names
-        return self.library.list_templates()

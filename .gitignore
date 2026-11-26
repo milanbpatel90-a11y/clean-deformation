@@ -1,6 +1,9 @@
 # Build artifacts and generated 3D output
 output/
 *.glb
+!reports/production_hardening/candidates/*.glb
+!templates/production/*/template.glb
+!templates/review/GT_001/geometry/template.glb
 
 # Python and virtual environments
 .venv/

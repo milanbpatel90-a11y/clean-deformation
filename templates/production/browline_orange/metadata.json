@@ -1,0 +1,44 @@
+{
+  "name": "browline_orange",
+  "shape": "browline",
+  "material": "plastic",
+  "glb_file": "template.glb",
+  "dimensions": {
+    "frame_width": 140.4,
+    "lens_width": 50.7,
+    "lens_height": 36.8,
+    "bridge_width": 15.63,
+    "temple_length": 137.3,
+    "rim_thickness": 2.7,
+    "temple_curve_angle": 8.0,
+    "nose_pad_distance": 20.4,
+    "nose_pad_angle": 15.0,
+    "nose_pad_height": 9.6
+  },
+  "parts": [
+    "Frame",
+    "LeftLens",
+    "RightLens",
+    "Bridge",
+    "LeftRim",
+    "RightRim",
+    "LeftTemple",
+    "RightTemple",
+    "LeftHinge",
+    "RightHinge",
+    "LeftNosePad",
+    "RightNosePad"
+  ],
+  "rim_pull_strength": 0.2,
+  "toolkit_style": "browline",
+  "source": "low_poly_orange_sunglasses.glb (48 fused components split & mapped; units m->mm; lens plane XY, depth Z, Left=-X). nose_pad_angle/temple_curve_angle are assumptions, not measured.",
+  "geometry_units": "m",
+  "geometry_version": "1.0",
+  "coordinate_convention": "X width, Y up, Z front, left negative X; origin bridge bounding-box midpoint",
+  "commercial_license": null,
+  "optional_components": [
+    "LeftTempleTip",
+    "RightTempleTip"
+  ],
+  "legacy_source_sha256": "835803d0dd723bd20589b0b5ec863c682e039f8b4224469a61d1d9e1272ea7f0"
+}

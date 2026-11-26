@@ -18,6 +18,7 @@ from dataclasses import asdict, dataclass, field
 from typing import Any
 
 import numpy as np
+from scipy.spatial import cKDTree
 import trimesh
 
 from backend.deformer.base_deformer import BaseDeformer
@@ -201,25 +202,9 @@ class SymmetrySolver(BaseDeformer):
     @staticmethod
     def _nearest_distances(source: np.ndarray, target: np.ndarray) -> np.ndarray:
         """Return the distance from each source point to its nearest target."""
-        # For meshes of typical size (< 50 k vertices) this brute-force
-        # approach is fast enough and avoids a KD-tree dependency.
         if len(source) == 0 or len(target) == 0:
             return np.zeros(len(source), dtype=np.float64)
-
-        # Chunk to avoid O(N²) memory for very large meshes.
-        chunk = 512
-        errors = np.empty(len(source), dtype=np.float64)
-        for start in range(0, len(source), chunk):
-            end = min(start + chunk, len(source))
-            diff = source[start:end, None, :] - target[None, :, :]  # (C, M, 3)
-            dist = np.linalg.norm(diff, axis=-1)                    # (C, M)
-            errors[start:end] = dist.min(axis=1)
-
-        return errors
-
-    # ------------------------------------------------------------------
-    # Step 3+4 — compute and apply local correction
-    # ------------------------------------------------------------------
+        return cKDTree(target).query(source, k=1)[0]
 
     def _compute_correction(
         self,

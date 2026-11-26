@@ -6,6 +6,7 @@ import os
 import uuid
 from pathlib import Path
 
+from backend.api.processing import run_generation
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
@@ -149,21 +150,30 @@ def api_info():
 @app.get("/api/health")
 def health():
     """Liveness + basic readiness for production monitoring."""
-    available = library.list_templates()
+    available = library.production_names()
     active = _pick_active_template(available)
     return {
         "status": "ok",
         "version": "1.2.0",
         "templates_available": len(available),
+        "generation_ready": bool(available),
         "active_template": active,
         "preferred_templates": [t for t in PREFERRED_TEMPLATES if t in available],
         "output_dir": str(OUTPUT_DIR),
     }
 
 
+async def _read_product_image(upload):
+    limit = 16 * 1024 * 1024
+    data = await upload.read(limit + 1)
+    if len(data) > limit:
+        raise ValueError("Each product image must be 16 MiB or smaller")
+    return data
+
+
 @app.get("/api/templates")
 def list_templates(user: dict = Depends(get_current_user)):
-    available = library.list_templates()
+    available = library.production_names()
     active = _pick_active_template(available)
     return {
         "templates": available,
@@ -179,6 +189,7 @@ async def deform_from_images(
     top: UploadFile | None = File(None, description="Top product image"),
     color: str = Form("#d9a7a2"),
     template: str | None = Form(None),
+    known_frame_width_mm: float | None = Form(None, gt=0),
     user: dict = Depends(require_roles("owner", "editor", "operator")),
 ):
     """Upload up to 3 images (front, side, top), detect measurements, deform template, export GLB."""
@@ -188,33 +199,34 @@ async def deform_from_images(
 
     try:
         front_path = work_dir / "front.jpg"
-        front_bytes = await front.read()
+        front_bytes = await _read_product_image(front)
         if not front_bytes:
             raise ValueError("Front image upload is empty — please re-select the file and try again.")
         front_path.write_bytes(front_bytes)
 
         side_path = None
         if side and side.filename:
-            side_bytes = await side.read()
+            side_bytes = await _read_product_image(side)
             if side_bytes:
                 side_path = work_dir / "side.jpg"
                 side_path.write_bytes(side_bytes)
 
         top_path = None
         if top and top.filename:
-            top_bytes = await top.read()
+            top_bytes = await _read_product_image(top)
             if top_bytes:
                 top_path = work_dir / "top.jpg"
                 top_path.write_bytes(top_bytes)
 
         out_path = OUTPUT_DIR / f"{job_id}.glb"
-        result = pipeline.run_from_images(
+        result = await run_generation(pipeline.run_from_images,
             front_path,
             side_path,
             out_path,
             color=color,
             template_override=template,
             top_path=top_path,
+            known_frame_width_mm=known_frame_width_mm,
         )
         result["job_id"] = job_id
         result["download_url"] = f"/api/output/{job_id}.glb"
@@ -223,10 +235,7 @@ async def deform_from_images(
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except Exception as exc:
-        import traceback
-
-        tb = traceback.format_exc()
-        raise HTTPException(status_code=500, detail=f"{exc}\n\nTraceback:\n{tb}") from exc
+        raise HTTPException(status_code=500, detail="Eyewear processing failed") from exc
     finally:
         import shutil as _shutil
 
@@ -238,6 +247,7 @@ async def deform_from_multiple_images(
     images: list[UploadFile] = File(..., description="List of 2–8 product images from multiple view angles"),
     color: str = Form("#d9a7a2"),
     template: str | None = Form(None),
+    known_frame_width_mm: float | None = Form(None, gt=0),
     user: dict = Depends(require_roles("owner", "editor", "operator")),
 ):
     """Upload multiple product images, classify views, fuse measurements, deform template, and export GLB."""
@@ -247,10 +257,12 @@ async def deform_from_multiple_images(
 
     try:
         image_paths = []
+        if len(images) > 8:
+            raise ValueError("Maximum 8 images allowed per request")
         for i, file in enumerate(images):
             if not file.filename:
                 continue
-            file_bytes = await file.read()
+            file_bytes = await _read_product_image(file)
             if not file_bytes:
                 continue
             suffix = Path(file.filename).suffix or ".jpg"
@@ -271,10 +283,11 @@ async def deform_from_multiple_images(
             raise ValueError("Maximum 8 images allowed per request.")
 
         out_path = OUTPUT_DIR / f"{job_id}.glb"
-        result = pipeline.run_from_multiple_images(
+        result = await run_generation(pipeline.run_from_multiple_images,
             image_paths,
             out_path,
             color=color,
+            known_frame_width_mm=known_frame_width_mm,
             template_override=template,
         )
         result["job_id"] = job_id
@@ -285,10 +298,7 @@ async def deform_from_multiple_images(
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except Exception as exc:
-        import traceback
-
-        tb = traceback.format_exc()
-        raise HTTPException(status_code=500, detail=f"{exc}\n\nTraceback:\n{tb}") from exc
+        raise HTTPException(status_code=500, detail="Eyewear processing failed") from exc
     finally:
         import shutil as _shutil
 
@@ -333,11 +343,13 @@ async def deform_from_measurements(
     out_path = OUTPUT_DIR / f"{job_id}.glb"
 
     try:
-        result = pipeline.run_from_measurements(measurements, out_path, template)
+        result = await run_generation(pipeline.run_from_measurements, measurements, out_path, template)
         result["job_id"] = job_id
         result["download_url"] = f"/api/output/{job_id}.glb"
         result["created_by"] = user["username"]
         return result
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
 

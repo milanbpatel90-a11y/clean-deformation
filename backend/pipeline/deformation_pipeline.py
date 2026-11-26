@@ -62,103 +62,6 @@ class DeformationPipeline:
         )
 
     @staticmethod
-    def _inject_aliases_into_scene(scene: trimesh.Scene, descriptor) -> None:
-        """Add logical mesh names into scene.geometry so DeformationContext can find them.
-
-        The descriptor_loader resolves aliases (e.g. 'LeftRim' -> 'Plane_glasses_mat_0')
-        but the scene itself only has the original GLB names. The DeformationContext builds
-        its meshes dict straight from scene.geometry, so logical names must be present there.
-        """
-        from copy import deepcopy
-
-        # Collect all unique actual→logical mappings from vertex_groups + descriptor parts
-        alias_map: dict[str, str] = {}  # logical_name -> actual_glb_name
-
-        # Pull from descriptor raw mesh_aliases if present
-        raw_aliases = descriptor.raw.get("mesh_aliases", {})
-        if isinstance(raw_aliases, dict):
-            for logical, actual in raw_aliases.items():
-                if actual in scene.geometry and logical not in scene.geometry:
-                    alias_map[logical] = actual
-
-        # Also cover any logical names derived from vertex_groups that aren't in scene yet
-        for group_parts in descriptor.vertex_groups.values():
-            for logical_name in group_parts:
-                if logical_name not in scene.geometry:
-                    # Find the actual mesh this logical name maps to via raw_aliases
-                    actual = raw_aliases.get(logical_name)
-                    if actual and actual in scene.geometry:
-                        alias_map[logical_name] = actual
-
-        # Inject: add logical-named copies into scene.geometry, baked into WORLD
-        # space first.
-        #
-        # This MUST be an independent copy, not a shared reference. A degenerate/
-        # un-split template (confirmed on geometric_metal.glb, the repo's only
-        # pre-existing built-in template: its descriptor maps Frame, Bridge,
-        # LeftRim and RightRim all onto the single un-split mesh
-        # "Plane_glasses_mat_0") aliases several logical names to the same actual
-        # GLB mesh. `scene.geometry[logical] = scene.geometry[actual]` made every
-        # one of those logical names point at the literal same Trimesh instance,
-        # so BridgeDeformer mutating "Bridge".vertices silently mutated
-        # "LeftRim"/"RightRim"/"Frame" too (confirmed: running BridgeDeformer()
-        # alone moved LeftRim vertices by ~150mm even though it never touches
-        # LeftRim by name). deepcopy makes each logical part independently
-        # deformable, matching what every per-part deformer assumes.
-        #
-        # Baking the node transform in before the copy matters just as much as
-        # the independent-copy fix above: scene.geometry holds each mesh's LOCAL,
-        # untransformed vertex data, and on geometric_metal.glb the lens node's
-        # transform isn't just a translation -- it's a ~90 degree rotation that
-        # swaps the local Y and Z axes. Copying scene.geometry["Cube.002_glass_
-        # mat_0"] straight into "LeftLens"/"RightLens" (the previous behaviour)
-        # silently handed LensDeformer a mesh whose local Z axis was actually the
-        # lens's HEIGHT, not its depth -- LensDeformer._surface_indices splits
-        # front/back on Z, so it was splitting top-half vs bottom-half instead,
-        # which produced an undersized, badly-placed lens fit and tripped
-        # LensDeformer's own "valid" check (fit_error/inside_rim) regardless of
-        # measurements. Baking here, once, keeps every downstream consumer of
-        # the logical name correct without each deformer having to know about
-        # per-GLB node quirks.
-        geom_transforms: dict[str, np.ndarray] = {}
-        for node_name in scene.graph.nodes_geometry:
-            transform, geom_name = scene.graph[node_name]
-            if geom_name not in geom_transforms:
-                geom_transforms[geom_name] = transform
-        for logical_name, actual_name in alias_map.items():
-            if logical_name not in scene.geometry:
-                copy = deepcopy(scene.geometry[actual_name])
-                transform = geom_transforms.get(actual_name)
-                if transform is not None and not np.allclose(transform, np.eye(4)):
-                    copy.apply_transform(transform)
-                scene.geometry[logical_name] = copy
-
-    @staticmethod
-    def _uniform_scale_fallback(scene: trimesh.Scene, template_info, measurements: Measurements) -> trimesh.Scene:
-        """Descriptor-free fallback: uniformly rescale every mesh in the scene so
-        the template's frame_width matches the requested measurements.frame_width.
-        Coarser than the descriptor-driven pipeline (no per-part reshaping), but
-        it is a real, working deformation rather than a crash -- used only when a
-        template is missing its descriptor.json or fails descriptor validation."""
-        from copy import deepcopy
-
-        out = deepcopy(scene)
-        template_width = float(getattr(template_info.dimensions, "frame_width", 0.0) or 0.0)
-        if template_width <= 0:
-            return out
-
-        scale = float(measurements.frame_width) / template_width
-        scale = float(np.clip(scale, 0.5, 2.0))
-
-        for node_name in out.graph.nodes_geometry:
-            transform, geom_name = out.graph[node_name]
-            new_transform = transform.copy()
-            new_transform[:3, :3] *= scale
-            new_transform[:3, 3] *= scale
-            out.graph.update(frame_to=node_name, matrix=new_transform)
-        return out
-
-    @staticmethod
     def _optimize_scene(scene: trimesh.Scene) -> trimesh.Scene:
         """Run non-destructive cleanup after deformation and material assignment."""
         for geom in scene.geometry.values():
@@ -194,6 +97,7 @@ class DeformationPipeline:
         color: str = "#d9a7a2",
         template_override: str | None = None,
         top_path: Path | str | None = None,
+        known_frame_width_mm: float | None = None,
     ) -> dict:
         front = self._imread(front_path)
         if front is None:
@@ -202,7 +106,7 @@ class DeformationPipeline:
         side = self._imread(side_path) if side_path else None
         top = self._imread(top_path) if top_path else None
 
-        return self.run_from_arrays(front, side, output_path, color, template_override, top=top)
+        return self.run_from_arrays(front, side, output_path, color, template_override, top=top, known_frame_width_mm=known_frame_width_mm)
 
     def run_from_measurements(
         self,
@@ -219,35 +123,19 @@ class DeformationPipeline:
 
         scene = trimesh.load(template_info.glb_path, force="scene")
         
-        # Try to load descriptor, fall back to simple deformation if template not properly prepared
-        try:
-            descriptor = self.descriptor_loader.load(template_name, measurements=measurements, template_info=template_info)
-            ctx = DeformationContext(
-                template_info=template_info,
-                template_scene=scene,
-                descriptor=descriptor,
-                measurements=measurements,
-            )
-            rim_pull = self.library.rim_pull_strength(template_name)
-            deformer = MeshDeformer(scene, template_info.dimensions, rim_pull_strength=rim_pull)
-            deformed_ctx, quality = deformer.deform(ctx)
-            deformed = deformed_ctx.template_scene
-        except (ValueError, KeyError) as e:
-            if strict_validation:
-                raise RuntimeError(
-                    f"Strict deformation rejected template {template_name}: descriptor/deformation failed: {e}"
-                ) from e
-            # Fallback when the template has no usable descriptor. There is no
-            # separate "simple" deformer left in this codebase -- MeshDeformer
-            # is the only deformer, and its .deform() requires a
-            # DeformationContext, not a raw Measurements object, so calling it
-            # here would always raise AttributeError. Instead, do a uniform
-            # scale of the whole template toward the requested frame_width,
-            # which needs no descriptor at all.
-            import warnings
-            warnings.warn(f"Template {template_name} not properly prepared (descriptor error: {e}). Using uniform-scale fallback.")
-            deformed = self._uniform_scale_fallback(scene, template_info, measurements)
-        
+        descriptor = self.descriptor_loader.load(template_name, measurements=measurements, template_info=template_info)
+        ctx = DeformationContext(
+            template_info=template_info,
+            template_scene=scene,
+            descriptor=descriptor,
+            measurements=measurements,
+        )
+        rim_pull = self.library.rim_pull_strength(template_name)
+        deformer = MeshDeformer(scene, template_info.dimensions, rim_pull_strength=rim_pull)
+        deformed_ctx, quality = deformer.deform(ctx)
+        if not quality.passed:
+            raise ValueError("Geometry validation failed: " + ", ".join(quality.warnings))
+        deformed = deformed_ctx.template_scene
         deformed = apply_materials(deformed, measurements)
 
         out = Path(output_path)
@@ -265,11 +153,12 @@ class DeformationPipeline:
             template_used=template_name,
             color=measurements.color,
         )
-        self.exporter.export_metadata_json(metadata, anchors, meta_path)
+        self.exporter.export_metadata_json(metadata, anchors, meta_path, scene=deformed)
 
         return {
             "output_glb": str(out),
             "metadata_json": str(meta_path),
+            "measurement_source": "merchant_provided",
             "measurements": measurements.model_dump(),
             "template": template_name,
             "features": features.model_dump(mode="json"),
@@ -293,12 +182,15 @@ class DeformationPipeline:
         color: str = "#d9a7a2",
         template_override: str | None = None,
         top: np.ndarray | None = None,
+        known_frame_width_mm: float | None = None,
     ) -> dict:
         report = PipelineReport()
 
         s1 = report.add("YOLO Segmentation")
         t = s1.start()
         masks = self.segmenter.segment(front)
+        if not np.any(masks["front"]):
+            raise ValueError("No eyewear detected in the front image; provide a clear front view")
         s1.finish(t, model=masks.get("model_type", "unknown"), detections=masks.get("detections", 0))
 
         s2 = report.add("Shape Classification")
@@ -327,6 +219,8 @@ class DeformationPipeline:
             style.nose_pads,
             color,
             top=top,
+            known_frame_width_mm=known_frame_width_mm,
+            components=masks.get("components"), component_detections=masks.get("component_detections"),
         )
         s3.finish(
             t,
@@ -363,7 +257,6 @@ class DeformationPipeline:
         t = s6.start()
         scene = trimesh.load(template_info.glb_path, force="scene")
         descriptor = self.descriptor_loader.load(template_name, measurements=measurements, template_info=template_info)
-        self._inject_aliases_into_scene(scene, descriptor)
         ctx = DeformationContext(
             template_info=template_info,
             template_scene=scene,
@@ -373,6 +266,8 @@ class DeformationPipeline:
         rim_pull = self.library.rim_pull_strength(template_name)
         deformer = MeshDeformer(scene, template_info.dimensions, rim_pull_strength=rim_pull)
         deformed_ctx, quality = deformer.deform(ctx, lens_contour)
+        if not quality.passed:
+            raise ValueError("Geometry validation failed: " + ", ".join(quality.warnings))
         deformed = deformed_ctx.template_scene
         s6.finish(
             t,
@@ -418,12 +313,14 @@ class DeformationPipeline:
             template_used=template_name,
             color=measurements.color,
         )
-        self.exporter.export_metadata_json(metadata, anchors, meta_path)
+        self.exporter.export_metadata_json(metadata, anchors, meta_path, scene=deformed)
         s9.finish(t, output=str(out), size_kb=round(out.stat().st_size / 1024, 1))
 
         return {
             "output_glb": str(out),
             "metadata_json": str(meta_path),
+            "measurement_source": "front_width_calibrated" if known_frame_width_mm else "estimated_from_uncalibrated_images",
+            "measurement_evidence": measurements.measurement_evidence,
             "measurements": measurements.model_dump(),
             "template": template_name,
             "features": features.model_dump(mode="json"),
@@ -448,6 +345,7 @@ class DeformationPipeline:
         color: str = "#d9a7a2",
         template_override: str | None = None,
         return_quality: bool = False,
+        known_frame_width_mm: float | None = None,
     ) -> dict:
         """
         Run the full pipeline on 4-6 images:
@@ -476,12 +374,17 @@ class DeformationPipeline:
                 continue
             
             masks = self.segmenter.segment(img)
+            if not np.any(masks["front"]):
+                continue
             view_type = view_classifier.classify_view(img, masks["front"])
             
             style = self.classifier.classify_style(img, masks["front"])
             measurements, lens_contour = self.measurer.extract_from_images(
                 img,
-                side=None,
+                side=img if view_type == "side" else None,
+                top=img if view_type == "top" else None,
+                known_frame_width_mm=known_frame_width_mm if view_type == "front" else None,
+                components=masks.get("components"), component_detections=masks.get("component_detections"),
                 mask=masks["front"],
                 shape=style.shape,
                 material=style.material,
@@ -498,17 +401,17 @@ class DeformationPipeline:
         if not extracted_views:
             raise ValueError("No valid images could be processed")
             
-        # If no front view was classified, pick the first view as front fallback
         if front_image is None:
-            first_view_type, first_ms = extracted_views[0]
-            front_image = self._imread(image_paths[0])
-            extracted_views[0] = ("front", first_ms)
-            masks = self.segmenter.segment(front_image)
-            front_lens_contour = self.measurer.extract_lens_contour(front_image, masks["front"])
-            
+            raise ValueError("A front-facing reference image is required to estimate the lens and bridge dimensions")
+
         # Fuse measurements
         fused_measurements = fuser.fuse(extracted_views)
-        
+        if known_frame_width_mm is not None:
+            fused_measurements.frame_width = known_frame_width_mm
+        view_types = {view for view, _ in extracted_views}
+        measurement_evidence = {view: [m.measurement_evidence for v, m in extracted_views if v == view]
+                                for view in sorted(view_types)}
+
         # Detect lens opacity and dominant color
         lens_opacity, lens_color = opacity_detector.detect(front_image, front_lens_contour)
         fused_measurements.lens_color = lens_color
@@ -541,7 +444,6 @@ class DeformationPipeline:
         t = s3.start()
         scene = trimesh.load(template_info.glb_path, force="scene")
         descriptor = self.descriptor_loader.load(template_name, measurements=fused_measurements, template_info=template_info)
-        self._inject_aliases_into_scene(scene, descriptor)
         ctx = DeformationContext(
             template_info=template_info,
             template_scene=scene,
@@ -551,19 +453,10 @@ class DeformationPipeline:
         rim_pull = self.library.rim_pull_strength(template_name)
         deformer = MeshDeformer(scene, template_info.dimensions, rim_pull_strength=rim_pull)
         deformed_ctx, quality = deformer.deform(ctx, front_lens_contour)
+        if not quality.passed:
+            raise ValueError("Geometry validation failed: " + ", ".join(quality.warnings))
         deformed = deformed_ctx.template_scene
 
-        # `return_quality=True` is additive and opt-in: it does not change the
-        # export/behavior for either existing `/api/deform*` caller (which both
-        # leave it at the default False). It exists so a new caller -- the
-        # video-extraction approval flow -- can require `quality.passed` before
-        # accepting a GLB, instead of exporting unconditionally the way the
-        # original image-upload endpoints always have.
-        if return_quality and not quality.passed:
-            raise ValueError(
-                "Deformed geometry failed quality validation "
-                f"(score={quality.score:.1f}): {'; '.join(quality.warnings) or 'see breakdown for details'}"
-            )
         s3.finish(
             t,
             rim_pull_strength=rim_pull,
@@ -611,12 +504,14 @@ class DeformationPipeline:
             lens_color=fused_measurements.lens_color,
             lens_opacity=fused_measurements.lens_opacity,
         )
-        self.exporter.export_metadata_json(metadata, anchors, meta_path)
+        self.exporter.export_metadata_json(metadata, anchors, meta_path, scene=deformed)
         s6.finish(t, output=str(out), size_kb=round(out.stat().st_size / 1024, 1))
 
         result = {
             "output_glb": str(out),
             "metadata_json": str(meta_path),
+            "measurement_source": "front_width_calibrated" if known_frame_width_mm else "estimated_from_uncalibrated_views",
+            "measurement_evidence": measurement_evidence,
             "measurements": fused_measurements.model_dump(),
             "template": template_name,
             "features": features.model_dump(mode="json"),

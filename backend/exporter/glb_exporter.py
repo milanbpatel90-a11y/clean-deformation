@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import json
+import os
+from tempfile import NamedTemporaryFile
 from pathlib import Path
 
 import numpy as np
 import trimesh
 
 from backend.models import ExportMetadata, Measurements
+from backend.exporter.final_validation import validate_bytes
 
 
 # Standard VTO anchor points (nose bridge, temple hinges)
@@ -39,41 +42,32 @@ class GLBExporter:
         )
 
         export_scene = scene.copy()
-        anchors = self._compute_anchors(export_scene, measurements)
+        anchors = self._compute_anchors(scene, measurements)
         self._attach_metadata(export_scene, metadata, anchors)
-
-        export_scene.export(str(output_path), file_type="glb")
+        export_scene.apply_scale(0.001)
+        export_scene.metadata.update(coordinate_units="m", measurement_units="mm", schema_version=1)
+        data = export_scene.export(file_type="glb", include_normals=True)
+        actual = validate_bytes(data, export_scene, measurements, scene.metadata.get("interfaces", {}))
+        scene.metadata["actual_final_measurements"] = actual
+        with NamedTemporaryFile(dir=output_path.parent, suffix=".tmp", delete=False) as handle:
+            temp = Path(handle.name)
+        try:
+            temp.write_bytes(data)
+            os.replace(temp, output_path)
+        finally:
+            temp.unlink(missing_ok=True)
         return output_path
 
-    def _compute_anchors(
-        self, scene: trimesh.Scene, measurements: Measurements
-    ) -> dict[str, list[float]]:
-        """Compute VTO attachment points from deformed geometry."""
-        bridge = scene.geometry.get("Bridge") or scene.geometry.get("Frame")
-        left_temple = scene.geometry.get("LeftTemple")
-        right_temple = scene.geometry.get("RightTemple")
-
-        if bridge is not None and len(bridge.vertices) > 0:
-            nose = bridge.vertices.mean(axis=0)
-        else:
-            nose = np.array([0.0, 0.0, 0.0])
-
-        left_hinge = (
-            left_temple.vertices[left_temple.vertices[:, 0].argmin()]
-            if left_temple is not None and len(left_temple.vertices) > 0
-            else np.array([-measurements.frame_width / 2, 0.0, 0.0])
-        )
-        right_hinge = (
-            right_temple.vertices[right_temple.vertices[:, 0].argmax()]
-            if right_temple is not None and len(right_temple.vertices) > 0
-            else np.array([measurements.frame_width / 2, 0.0, 0.0])
-        )
-
-        return {
-            "NoseBridge": nose.tolist(),
-            "LeftHinge": left_hinge.tolist(),
-            "RightHinge": right_hinge.tolist(),
-        }
+    def _compute_anchors(self, scene, measurements):
+        anchors = scene.metadata.get("landmarks_mm", {})
+        required = ("NoseBridge", "LeftHinge", "RightHinge", "LeftLensCenter", "RightLensCenter")
+        result = {}
+        for key in required:
+            value = np.asarray(anchors.get(key), dtype=float)
+            if value.shape != (3,) or not np.isfinite(value).all():
+                raise ValueError(f"Missing or invalid final landmark {key}")
+            result[key] = (value * 0.001).tolist()
+        return result
 
     def _attach_metadata(
         self,
@@ -84,12 +78,14 @@ class GLBExporter:
         payload = {
             "defirmation": metadata.to_dict(),
             "anchors": anchors,
+            "anchor_units": "m",
+            "vto_approved": True,
         }
         scene.metadata = scene.metadata or {}
         scene.metadata["extras"] = payload
 
         # Also write sidecar JSON for non-GLB consumers
-        sidecar = Path(str(metadata.template_used))  # placeholder; set by caller if needed
+        scene.metadata.pop("landmarks_mm", None)
         scene.metadata["generator"] = "defirmation/1.0"
 
     def export_metadata_json(
@@ -97,12 +93,18 @@ class GLBExporter:
         metadata: ExportMetadata,
         anchors: dict[str, list[float]],
         output_path: Path | str,
+        scene=None,
     ) -> Path:
         output_path = Path(output_path)
         payload = {
             **metadata.to_dict(),
             "anchors": anchors,
+            "anchor_units": "m",
+            "vto_approved": True,
         }
+        if scene is not None:
+            for key in ("requested_measurements", "constrained_target_measurements", "actual_final_measurements"):
+                payload[key] = scene.metadata[key]
         with open(output_path, "w", encoding="utf-8") as f:
             json.dump(payload, f, indent=2)
         return output_path

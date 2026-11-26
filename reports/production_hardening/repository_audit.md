@@ -1,0 +1,11 @@
+# Repository and architecture audit
+
+Remote main and the previous audit both resolved to `3baa93a33d5ed0432129595e08c6571cdf95272b`. The downloaded directory had no Git metadata. The isolated clone started on clean main. The working branch is `feature/production-deformation-hardening`. The download, remote branches and original prepared GLBs were preserved. This work was local.
+
+FastAPI loads `backend.pipeline` from the package directory. The sibling `backend/pipeline.py` is a shadowed older implementation. The active package implements image, array, multi-view and measurement generation. Approved video frames enter its multi-view method. The parametric generator is separate from these four HTTP routes. The dashboard, private storage and authentication were outside the geometry changes. End-to-end production account and object-store operations were not exercised.
+
+The active geometry path resolves an approved template, reads its descriptor, prepares per-instance world meshes, and applies the deformer, material mapping and GLB exporter. The final exporter serializes in memory, reloads world-space geometry and validates before replacing the destination. The split Browline draft uses a nonrendered computational Frame. Its named components are independently exportable. Template processing uses glTF X across, Y up, Z forward and negative X for the left-named side. Template descriptors declare source units. Internal positions are millimetres and merchant GLBs use metres.
+
+The legacy GT_001 directory on main contains metadata and zero-position landmarks. Remote branch 2212404 has two Git LFS pointers and matching metadata. Both LFS objects were retrieved, checked against the basis and copied into the review library. Unified rest vertices and triangle indices are embedded in the NPZ. The source branch remains accessible through a separate detached reference checkout.
+
+The dataset train/validation filenames identify synthetic inputs. The test and raw image folders contain generated examples and masks. No manifest ties distinct real merchant products to views or physical ground truth. The real-product CSV therefore has zero data rows. The Chrome preview test serves the actual viewer with a local authenticated-profile fixture and the viewer's exact Three.js version.

@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from typing import Any
 
 import numpy as np
+from shapely.geometry import Polygon
 from scipy import interpolate
 from scipy.spatial import ConvexHull, QhullError
 
@@ -53,10 +54,8 @@ class LensDeformer(BaseDeformer):
                 self._preserve_thickness(context, selection, fit_scale)
                 self._preserve_curvature(context, selection, fit_scale)
             if warp is not None:
-                # Validate against the lens's own front-surface outline (what _validate measures).
-                final = context.mesh(selection.lens_part).vertices
-                hull = self._hull_boundary(final[self._surface_indices(final, front=True)][:, :2])
-                target_boundary = hull[self._loop_order(hull)]
+                rim_boundary = self._extract_rim_boundary(context, selection)
+                target_boundary = self._generate_target_boundary(context, selection, rim_boundary)
             results.append(self._validate(context, selection, target_boundary))
         return self.update_context(context, applied=True, sides=results)
 
@@ -260,10 +259,8 @@ class LensDeformer(BaseDeformer):
         fit_error = float(np.mean(np.linalg.norm(lens_boundary - fitted_target, axis=1)))
         rim_front = rim_vertices[self._surface_indices(rim_vertices, front=True)][:, :2]
         rim_boundary = self._hull_boundary(rim_front)
-        rim_center = rim_boundary.mean(axis=0)
-        lens_center = lens_boundary.mean(axis=0)
-        rim_radius = np.linalg.norm(rim_boundary - rim_center, axis=1).mean()
-        lens_radius = np.linalg.norm(lens_boundary - lens_center, axis=1).mean()
+        inside = (len(rim_boundary) >= 3 and len(lens_boundary) >= 3
+                  and Polygon(rim_boundary).covers(Polygon(lens_boundary)))
         # Mean of each side separately -- see _preserve_thickness for why an
         # elementwise difference is unsafe here (front_idx/back_idx need not be
         # equal length).
@@ -279,8 +276,8 @@ class LensDeformer(BaseDeformer):
                 "fit_error_mm": round(fit_error, 6),
                 "thickness_mm": round(thickness, 6),
                 "curvature_delta": round(float(np.std(lens_vertices[:, 2]) - np.std(selection.lens_before[:, 2])), 6),
-                "inside_rim": bool(lens_radius < rim_radius),
-                "valid": bool(fit_error < 2.5 and thickness > 0.0 and lens_radius < rim_radius),
+                "inside_rim": bool(inside),
+                "valid": bool(fit_error < 2.5 and thickness > 0.0 and inside),
             }
         )
 

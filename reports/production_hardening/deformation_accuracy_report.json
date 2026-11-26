@@ -1,0 +1,1017 @@
+{
+  "browline_native": {
+    "target": {
+      "frame_width": 140.4,
+      "lens_width": 50.7,
+      "lens_height": 36.8,
+      "bridge_width": 15.63,
+      "temple_length": 137.3,
+      "rim_thickness": 2.7,
+      "temple_curve_angle": 8.0,
+      "nose_pad_distance": 20.4,
+      "nose_pad_angle": 15.0,
+      "nose_pad_height": 9.6
+    },
+    "measured": {
+      "frame_width": 140.35846292972565,
+      "bridge_width": 15.630999580025673,
+      "lens_width": 50.70952884852886,
+      "lens_height": 36.80024482309818
+    },
+    "error_mm": {
+      "frame_width": -0.04153707027435871,
+      "bridge_width": 0.000999580025672131,
+      "lens_width": 0.009528848528859157,
+      "lens_height": 0.0002448230981855204
+    },
+    "max_native_displacement_mm": 0.0,
+    "stage_quality": {
+      "score": 100.0,
+      "passed": true,
+      "warnings": [],
+      "breakdown": {
+        "geometry": 100.0,
+        "constraints": 100.0,
+        "symmetry": 100.0,
+        "proportions": 100.0,
+        "mesh_integrity": 100.0
+      }
+    },
+    "review_glb": null,
+    "approved": false,
+    "elapsed_s": 0.18663440004456788
+  },
+  "browline_combined": {
+    "target": {
+      "frame_width": 144,
+      "lens_width": 50.7,
+      "lens_height": 36.8,
+      "bridge_width": 15.63,
+      "temple_length": 145,
+      "rim_thickness": 2.7,
+      "temple_curve_angle": 8.0,
+      "nose_pad_distance": 20.4,
+      "nose_pad_angle": 15.0,
+      "nose_pad_height": 9.6
+    },
+    "measured": {
+      "frame_width": 144.0,
+      "bridge_width": 15.63,
+      "lens_width": 50.7,
+      "lens_height": 36.8
+    },
+    "error_mm": {
+      "frame_width": 0.0,
+      "bridge_width": 0.0,
+      "lens_width": 0.0,
+      "lens_height": 0.0
+    },
+    "max_native_displacement_mm": 8.041751090764174,
+    "stage_quality": {
+      "score": 100.0,
+      "passed": true,
+      "warnings": [],
+      "breakdown": {
+        "geometry": 100.0,
+        "constraints": 100.0,
+        "symmetry": 100.0,
+        "proportions": 100.0,
+        "mesh_integrity": 100.0
+      }
+    },
+    "review_glb": "reports/production_hardening/candidates/browline_orange_deformed.glb",
+    "approved": false,
+    "elapsed_s": 0.32529989996692166
+  },
+  "browline_frame_width": {
+    "target": {
+      "frame_width": 141.4,
+      "lens_width": 50.7,
+      "lens_height": 36.8,
+      "bridge_width": 15.63,
+      "temple_length": 137.3,
+      "rim_thickness": 2.7,
+      "temple_curve_angle": 8.0,
+      "nose_pad_distance": 20.4,
+      "nose_pad_angle": 15.0,
+      "nose_pad_height": 9.6
+    },
+    "measured": {
+      "frame_width": 141.4,
+      "bridge_width": 15.63,
+      "lens_width": 50.7,
+      "lens_height": 36.8
+    },
+    "error_mm": {
+      "frame_width": 0.0,
+      "bridge_width": 0.0,
+      "lens_width": 0.0,
+      "lens_height": 0.0
+    },
+    "max_native_displacement_mm": 0.5207685462657542,
+    "stage_quality": {
+      "score": 100.0,
+      "passed": true,
+      "warnings": [],
+      "breakdown": {
+        "geometry": 100.0,
+        "constraints": 100.0,
+        "symmetry": 100.0,
+        "proportions": 100.0,
+        "mesh_integrity": 100.0
+      }
+    },
+    "review_glb": null,
+    "approved": false,
+    "elapsed_s": 0.20564489997923374
+  },
+  "browline_lens_width": {
+    "target": {
+      "frame_width": 140.4,
+      "lens_width": 51.7,
+      "lens_height": 36.8,
+      "bridge_width": 15.63,
+      "temple_length": 137.3,
+      "rim_thickness": 2.7,
+      "temple_curve_angle": 8.0,
+      "nose_pad_distance": 20.4,
+      "nose_pad_angle": 15.0,
+      "nose_pad_height": 9.6
+    },
+    "measured": {
+      "frame_width": 140.4,
+      "bridge_width": 15.63,
+      "lens_width": 51.7,
+      "lens_height": 36.8
+    },
+    "error_mm": {
+      "frame_width": 0.0,
+      "bridge_width": 0.0,
+      "lens_width": 0.0,
+      "lens_height": 0.0
+    },
+    "max_native_displacement_mm": 0.9899713619574653,
+    "stage_quality": {
+      "score": 100.0,
+      "passed": true,
+      "warnings": [],
+      "breakdown": {
+        "geometry": 100.0,
+        "constraints": 100.0,
+        "symmetry": 100.0,
+        "proportions": 100.0,
+        "mesh_integrity": 100.0
+      }
+    },
+    "review_glb": null,
+    "approved": false,
+    "elapsed_s": 0.17849679995561019
+  },
+  "browline_lens_height": {
+    "target": {
+      "frame_width": 140.4,
+      "lens_width": 50.7,
+      "lens_height": 37.8,
+      "bridge_width": 15.63,
+      "temple_length": 137.3,
+      "rim_thickness": 2.7,
+      "temple_curve_angle": 8.0,
+      "nose_pad_distance": 20.4,
+      "nose_pad_angle": 15.0,
+      "nose_pad_height": 9.6
+    },
+    "measured": {
+      "frame_width": 140.4,
+      "bridge_width": 15.63,
+      "lens_width": 50.7,
+      "lens_height": 37.8
+    },
+    "error_mm": {
+      "frame_width": 0.0,
+      "bridge_width": 0.0,
+      "lens_width": 0.0,
+      "lens_height": 0.0
+    },
+    "max_native_displacement_mm": 0.5643832029668234,
+    "stage_quality": {
+      "score": 100.0,
+      "passed": true,
+      "warnings": [],
+      "breakdown": {
+        "geometry": 100.0,
+        "constraints": 100.0,
+        "symmetry": 100.0,
+        "proportions": 100.0,
+        "mesh_integrity": 100.0
+      }
+    },
+    "review_glb": null,
+    "approved": false,
+    "elapsed_s": 0.18104629998560995
+  },
+  "browline_bridge_width": {
+    "target": {
+      "frame_width": 140.4,
+      "lens_width": 50.7,
+      "lens_height": 36.8,
+      "bridge_width": 16.630000000000003,
+      "temple_length": 137.3,
+      "rim_thickness": 2.7,
+      "temple_curve_angle": 8.0,
+      "nose_pad_distance": 20.4,
+      "nose_pad_angle": 15.0,
+      "nose_pad_height": 9.6
+    },
+    "measured": {
+      "frame_width": 140.4,
+      "bridge_width": 16.630000000000003,
+      "lens_width": 50.7,
+      "lens_height": 36.8
+    },
+    "error_mm": {
+      "frame_width": 0.0,
+      "bridge_width": 0.0,
+      "lens_width": 0.0,
+      "lens_height": 0.0
+    },
+    "max_native_displacement_mm": 0.4995002179075851,
+    "stage_quality": {
+      "score": 100.0,
+      "passed": true,
+      "warnings": [],
+      "breakdown": {
+        "geometry": 100.0,
+        "constraints": 100.0,
+        "symmetry": 100.0,
+        "proportions": 100.0,
+        "mesh_integrity": 100.0
+      }
+    },
+    "review_glb": null,
+    "approved": false,
+    "elapsed_s": 0.1727625000057742
+  },
+  "browline_temple_length": {
+    "target": {
+      "frame_width": 140.4,
+      "lens_width": 50.7,
+      "lens_height": 36.8,
+      "bridge_width": 15.63,
+      "temple_length": 138.3,
+      "rim_thickness": 2.7,
+      "temple_curve_angle": 8.0,
+      "nose_pad_distance": 20.4,
+      "nose_pad_angle": 15.0,
+      "nose_pad_height": 9.6
+    },
+    "measured": {
+      "frame_width": 140.4,
+      "bridge_width": 15.63,
+      "lens_width": 50.7,
+      "lens_height": 36.8
+    },
+    "error_mm": {
+      "frame_width": 0.0,
+      "bridge_width": 0.0,
+      "lens_width": 0.0,
+      "lens_height": 0.0
+    },
+    "max_native_displacement_mm": 0.9765218399295587,
+    "stage_quality": {
+      "score": 100.0,
+      "passed": true,
+      "warnings": [],
+      "breakdown": {
+        "geometry": 100.0,
+        "constraints": 100.0,
+        "symmetry": 100.0,
+        "proportions": 100.0,
+        "mesh_integrity": 100.0
+      }
+    },
+    "review_glb": null,
+    "approved": false,
+    "elapsed_s": 0.19066179997753352
+  },
+  "browline_temple_curve_angle": {
+    "target": {
+      "frame_width": 140.4,
+      "lens_width": 50.7,
+      "lens_height": 36.8,
+      "bridge_width": 15.63,
+      "temple_length": 137.3,
+      "rim_thickness": 2.7,
+      "temple_curve_angle": 9.0,
+      "nose_pad_distance": 20.4,
+      "nose_pad_angle": 15.0,
+      "nose_pad_height": 9.6
+    },
+    "measured": {
+      "frame_width": 140.4,
+      "bridge_width": 15.63,
+      "lens_width": 50.7,
+      "lens_height": 36.8
+    },
+    "error_mm": {
+      "frame_width": 0.0,
+      "bridge_width": 0.0,
+      "lens_width": 0.0,
+      "lens_height": 0.0
+    },
+    "max_native_displacement_mm": 2.3541841877051715,
+    "stage_quality": {
+      "score": 100.0,
+      "passed": true,
+      "warnings": [],
+      "breakdown": {
+        "geometry": 100.0,
+        "constraints": 100.0,
+        "symmetry": 100.0,
+        "proportions": 100.0,
+        "mesh_integrity": 100.0
+      }
+    },
+    "review_glb": null,
+    "approved": false,
+    "elapsed_s": 0.19143160001840442
+  },
+  "cat_eye_gold_combined": {
+    "target": {
+      "frame_width": 171.8,
+      "lens_width": 56.0,
+      "lens_height": 36.5,
+      "bridge_width": 21.4,
+      "temple_length": 143.9,
+      "rim_thickness": 1.3,
+      "temple_curve_angle": 22.0,
+      "nose_pad_distance": 16.0,
+      "nose_pad_angle": 15.0,
+      "nose_pad_height": 3.0
+    },
+    "measured": {
+      "frame_width": 171.8,
+      "bridge_width": 21.494488619418334,
+      "lens_width": 56.00751327374749,
+      "lens_height": 36.5018349889737
+    },
+    "error_mm": {
+      "frame_width": 0.0,
+      "bridge_width": 0.09448861941833542,
+      "lens_width": 0.007513273747491667,
+      "lens_height": 0.0018349889736981595
+    },
+    "max_native_displacement_mm": 1.1470083469184433,
+    "stage_quality": {
+      "score": 100.0,
+      "passed": false,
+      "warnings": [
+        "One or more geometric constraints failed"
+      ],
+      "breakdown": {
+        "geometry": 100.0,
+        "constraints": 100.0,
+        "symmetry": 100.0,
+        "proportions": 100.0,
+        "mesh_integrity": 100.0
+      }
+    },
+    "review_glb": "reports/production_hardening/candidates/cat_eye_gold_deformed.glb",
+    "approved": false,
+    "elapsed_s": 0.6091586999827996
+  },
+  "oversized_clear_combined": {
+    "target": {
+      "frame_width": 120.0,
+      "lens_width": 50.0,
+      "lens_height": 40.2,
+      "bridge_width": 14.7,
+      "temple_length": 126.3,
+      "rim_thickness": 1.5,
+      "temple_curve_angle": 25.0,
+      "nose_pad_distance": 15.0,
+      "nose_pad_angle": 14.0,
+      "nose_pad_height": 3.0
+    },
+    "measured": {
+      "frame_width": 120.0,
+      "bridge_width": 14.778926745438124,
+      "lens_width": 50.033332239896225,
+      "lens_height": 40.228075811617956
+    },
+    "error_mm": {
+      "frame_width": 0.0,
+      "bridge_width": 0.07892674543812461,
+      "lens_width": 0.033332239896225246,
+      "lens_height": 0.028075811617952695
+    },
+    "max_native_displacement_mm": 10.754415516946311,
+    "stage_quality": {
+      "score": 96.4,
+      "passed": false,
+      "warnings": [
+        "One or more geometric constraints failed"
+      ],
+      "breakdown": {
+        "geometry": 100.0,
+        "constraints": 92.0,
+        "symmetry": 92.0,
+        "proportions": 100.0,
+        "mesh_integrity": 100.0
+      }
+    },
+    "review_glb": "reports/production_hardening/candidates/oversized_clear_deformed.glb",
+    "approved": false,
+    "elapsed_s": 0.5628321999683976
+  },
+  "rectangle_metal_combined": {
+    "target": {
+      "frame_width": 120.7,
+      "lens_width": 52.5,
+      "lens_height": 20.5,
+      "bridge_width": 16.0,
+      "temple_length": 152.4,
+      "rim_thickness": 1.0,
+      "temple_curve_angle": 20.0,
+      "nose_pad_distance": 20.3,
+      "nose_pad_angle": 15.0,
+      "nose_pad_height": 19.5
+    },
+    "rejection": "Lens extends beyond the front frame",
+    "approved": false,
+    "elapsed_s": 0.6576868999982253
+  },
+  "round_wire_metal_combined": {
+    "target": {
+      "frame_width": 115.3,
+      "lens_width": 48.0,
+      "lens_height": 38.6,
+      "bridge_width": 15.1,
+      "temple_length": 143.0,
+      "rim_thickness": 0.9,
+      "temple_curve_angle": 15.0,
+      "nose_pad_distance": 10.6,
+      "nose_pad_angle": 15.0,
+      "nose_pad_height": 4.0
+    },
+    "measured": {
+      "frame_width": 115.3,
+      "bridge_width": 15.495121204109303,
+      "lens_width": 48.031732110604665,
+      "lens_height": 38.626773183366666
+    },
+    "error_mm": {
+      "frame_width": 0.0,
+      "bridge_width": 0.3951212041093033,
+      "lens_width": 0.031732110604664854,
+      "lens_height": 0.026773183366664455
+    },
+    "max_native_displacement_mm": 31.921494199712996,
+    "stage_quality": {
+      "score": 85.0,
+      "passed": false,
+      "warnings": [
+        "Constraint failures: 2",
+        "Critical constraint failures detected.",
+        "One or more geometric constraints failed"
+      ],
+      "breakdown": {
+        "geometry": 100.0,
+        "constraints": 56.0,
+        "symmetry": 80.0,
+        "proportions": 100.0,
+        "mesh_integrity": 100.0
+      }
+    },
+    "review_glb": "reports/production_hardening/candidates/round_wire_metal_deformed.glb",
+    "approved": false,
+    "elapsed_s": 0.5604140000068583
+  },
+  "slim_rectangle_steel_combined": {
+    "target": {
+      "frame_width": 135.1,
+      "lens_width": 52.5,
+      "lens_height": 20.5,
+      "bridge_width": 16.0,
+      "temple_length": 150.5,
+      "rim_thickness": 1.0,
+      "temple_curve_angle": 20.0,
+      "nose_pad_distance": 14.0,
+      "nose_pad_angle": 12.0,
+      "nose_pad_height": 3.0
+    },
+    "measured": {
+      "frame_width": 135.1,
+      "bridge_width": 18.591090747520944,
+      "lens_width": 52.51540998024542,
+      "lens_height": 20.53901802180294
+    },
+    "error_mm": {
+      "frame_width": 0.0,
+      "bridge_width": 2.591090747520944,
+      "lens_width": 0.015409980245422616,
+      "lens_height": 0.03901802180293856
+    },
+    "max_native_displacement_mm": 5.150480291733513,
+    "stage_quality": {
+      "score": 90.0,
+      "passed": false,
+      "warnings": [
+        "Constraint failures: 2",
+        "One or more geometric constraints failed",
+        "Bridge bridge_width measured 18.591 mm outside tolerance"
+      ],
+      "breakdown": {
+        "geometry": 100.0,
+        "constraints": 60.0,
+        "symmetry": 100.0,
+        "proportions": 100.0,
+        "mesh_integrity": 100.0
+      }
+    },
+    "review_glb": "reports/production_hardening/candidates/slim_rectangle_steel_deformed.glb",
+    "approved": false,
+    "elapsed_s": 15.113436899962835
+  },
+  "GT_001_native": {
+    "target": {
+      "frame_width": 145.33226013183594,
+      "lens_width": 55.75033617019653,
+      "lens_height": 36.52241039276123,
+      "bridge_width": 13.11630916595459,
+      "temple_length": 155.0194118095274
+    },
+    "approved": false,
+    "measured_mm": {
+      "frame_width": 145.33226013183594,
+      "lens_width": 55.75033617019653,
+      "lens_height": 36.52241039276123,
+      "bridge_width": 13.11630916595459,
+      "temple_length": 155.0194118095274
+    },
+    "maximum_error_mm": 0.0,
+    "minimum_jacobian": 1.0,
+    "basis_calibration_matrix": [
+      [
+        1.1091572498520323,
+        -0.24120221368559058,
+        0.0,
+        -0.151402356968566
+      ],
+      [
+        -0.0,
+        1.0007114545143494,
+        -0.0,
+        -9.895801480981927e-17
+      ],
+      [
+        0.0,
+        0.0,
+        1.0108861820324668,
+        0.0
+      ],
+      [
+        -1.1091572498520321,
+        1.2926925339191617,
+        0.0,
+        1.1514023569708964
+      ]
+    ],
+    "basis_coefficients": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "bridge_definition": "horizontal gap between lens bounding boxes",
+    "maximum_edge_stretch_ratio": 1.0000000000004383,
+    "minimum_edge_stretch_ratio": 0.9999999999992583,
+    "minimum_triangle_area_mm2": 0.00011586120897900781,
+    "continuous_map_orientation_preserved": true,
+    "review_glb": "reports/production_hardening/candidates/GT_001_native.glb",
+    "elapsed_s": 1.5764062000089325
+  },
+  "GT_001_combined": {
+    "target": {
+      "frame_width": 142,
+      "lens_width": 56,
+      "lens_height": 37,
+      "bridge_width": 18,
+      "temple_length": 155
+    },
+    "approved": false,
+    "measured_mm": {
+      "frame_width": 142.0,
+      "lens_width": 55.99999999999347,
+      "lens_height": 37.00000000000726,
+      "bridge_width": 18.00000000001235,
+      "temple_length": 155.0
+    },
+    "maximum_error_mm": 1.2349232747510541e-11,
+    "minimum_jacobian": 0.49064661389398195,
+    "basis_calibration_matrix": [
+      [
+        1.1091572498520323,
+        -0.24120221368559058,
+        0.0,
+        -0.151402356968566
+      ],
+      [
+        -0.0,
+        1.0007114545143494,
+        -0.0,
+        -9.895801480981927e-17
+      ],
+      [
+        0.0,
+        0.0,
+        1.0108861820324668,
+        0.0
+      ],
+      [
+        -1.1091572498520321,
+        1.2926925339191617,
+        0.0,
+        1.1514023569708964
+      ]
+    ],
+    "basis_coefficients": [
+      -4.495622255024795,
+      0.24984145426224977,
+      0.4827887346399851,
+      9.641832189432373
+    ],
+    "bridge_definition": "horizontal gap between lens bounding boxes",
+    "maximum_edge_stretch_ratio": 1.3721959582344723,
+    "minimum_edge_stretch_ratio": 0.5139386568942688,
+    "minimum_triangle_area_mm2": 6.970669050902633e-05,
+    "continuous_map_orientation_preserved": true,
+    "review_glb": "reports/production_hardening/candidates/GT_001_combined.glb",
+    "elapsed_s": 1.2571311000501737
+  },
+  "GT_001_invalid": {
+    "target": {
+      "frame_width": 80,
+      "lens_width": 55.75033617019653,
+      "lens_height": 36.52241039276123,
+      "bridge_width": 13.11630916595459,
+      "temple_length": 155.0194118095274
+    },
+    "approved": false,
+    "rejection": "Frame width must be at least 127.017 mm: 2 \u00d7 lens width (55.7503) + bridge width (13.1163) + 2 \u00d7 rim thickness (1.2); received 80 mm.",
+    "elapsed_s": 0.0002967999898828566
+  },
+  "GT_001_min": {
+    "target": {
+      "frame_width": 110,
+      "lens_width": 40,
+      "lens_height": 25,
+      "bridge_width": 12,
+      "temple_length": 120
+    },
+    "approved": false,
+    "measured_mm": {
+      "frame_width": 110.0,
+      "lens_width": 40.00000000041181,
+      "lens_height": 24.999999999824826,
+      "bridge_width": 11.999999999936234,
+      "temple_length": 120.0
+    },
+    "maximum_error_mm": 4.1180925336448126e-10,
+    "minimum_jacobian": 0.34993276730594053,
+    "basis_calibration_matrix": [
+      [
+        1.1091572498520323,
+        -0.24120221368559058,
+        0.0,
+        -0.151402356968566
+      ],
+      [
+        -0.0,
+        1.0007114545143494,
+        -0.0,
+        -9.895801480981927e-17
+      ],
+      [
+        0.0,
+        0.0,
+        1.0108861820324668,
+        0.0
+      ],
+      [
+        -1.1091572498520321,
+        1.2926925339191617,
+        0.0,
+        1.1514023569708964
+      ]
+    ],
+    "basis_coefficients": [
+      -35.22100468950898,
+      -15.76154181796734,
+      -11.647845449749617,
+      17.543369500165436
+    ],
+    "bridge_definition": "horizontal gap between lens bounding boxes",
+    "maximum_edge_stretch_ratio": 1.399698213408461,
+    "minimum_edge_stretch_ratio": 0.545708965453644,
+    "minimum_triangle_area_mm2": 6.106777582537821e-05,
+    "continuous_map_orientation_preserved": true,
+    "elapsed_s": 0.5740411000442691
+  },
+  "GT_001_max": {
+    "target": {
+      "frame_width": 170,
+      "lens_width": 70,
+      "lens_height": 50,
+      "bridge_width": 28,
+      "temple_length": 180
+    },
+    "approved": false,
+    "rejection": "Frame width must be at least 170.4 mm: 2 \u00d7 lens width (70) + bridge width (28) + 2 \u00d7 rim thickness (1.2); received 170 mm.",
+    "elapsed_s": 0.0002882999833673239
+  },
+  "GT_001_frame_width": {
+    "target": {
+      "frame_width": 146.33226013183594,
+      "lens_width": 55.75033617019653,
+      "lens_height": 36.52241039276123,
+      "bridge_width": 13.11630916595459,
+      "temple_length": 155.0194118095274
+    },
+    "approved": false,
+    "measured_mm": {
+      "frame_width": 146.33226013183594,
+      "lens_width": 55.75033617019653,
+      "lens_height": 36.52241039276123,
+      "bridge_width": 13.11630916595459,
+      "temple_length": 155.0194118095274
+    },
+    "maximum_error_mm": 0.0,
+    "minimum_jacobian": 0.9999999621102161,
+    "basis_calibration_matrix": [
+      [
+        1.1091572498520323,
+        -0.24120221368559058,
+        0.0,
+        -0.151402356968566
+      ],
+      [
+        -0.0,
+        1.0007114545143494,
+        -0.0,
+        -9.895801480981927e-17
+      ],
+      [
+        0.0,
+        0.0,
+        1.0108861820324668,
+        0.0
+      ],
+      [
+        -1.1091572498520321,
+        1.2926925339191617,
+        0.0,
+        1.1514023569708964
+      ]
+    ],
+    "basis_coefficients": [
+      1.1091572498520323,
+      0.0,
+      0.0,
+      -1.1091572498520321
+    ],
+    "bridge_definition": "horizontal gap between lens bounding boxes",
+    "maximum_edge_stretch_ratio": 1.0496919934054585,
+    "minimum_edge_stretch_ratio": 0.9999999621103178,
+    "minimum_triangle_area_mm2": 0.00011712683072530604,
+    "continuous_map_orientation_preserved": true,
+    "elapsed_s": 0.49571510002715513
+  },
+  "GT_001_lens_width": {
+    "target": {
+      "frame_width": 145.33226013183594,
+      "lens_width": 56.75033617019653,
+      "lens_height": 36.52241039276123,
+      "bridge_width": 13.11630916595459,
+      "temple_length": 155.0194118095274
+    },
+    "approved": false,
+    "measured_mm": {
+      "frame_width": 145.33226013183594,
+      "lens_width": 56.750336170170385,
+      "lens_height": 36.52241039276123,
+      "bridge_width": 13.116309165958473,
+      "temple_length": 155.0194118095274
+    },
+    "maximum_error_mm": 2.6147972675971687e-11,
+    "minimum_jacobian": 0.8939975967740813,
+    "basis_calibration_matrix": [
+      [
+        1.1091572498520323,
+        -0.24120221368559058,
+        0.0,
+        -0.151402356968566
+      ],
+      [
+        -0.0,
+        1.0007114545143494,
+        -0.0,
+        -9.895801480981927e-17
+      ],
+      [
+        0.0,
+        0.0,
+        1.0108861820324668,
+        0.0
+      ],
+      [
+        -1.1091572498520321,
+        1.2926925339191617,
+        0.0,
+        1.1514023569708964
+      ]
+    ],
+    "basis_coefficients": [
+      -0.24120221368559058,
+      1.0007114545143494,
+      0.0,
+      1.2926925339191617
+    ],
+    "bridge_definition": "horizontal gap between lens bounding boxes",
+    "maximum_edge_stretch_ratio": 1.017937111392431,
+    "minimum_edge_stretch_ratio": 0.8971303311928931,
+    "minimum_triangle_area_mm2": 0.00010589482079544437,
+    "continuous_map_orientation_preserved": true,
+    "elapsed_s": 0.7035904999938793
+  },
+  "GT_001_lens_height": {
+    "target": {
+      "frame_width": 145.33226013183594,
+      "lens_width": 55.75033617019653,
+      "lens_height": 37.52241039276123,
+      "bridge_width": 13.11630916595459,
+      "temple_length": 155.0194118095274
+    },
+    "approved": false,
+    "measured_mm": {
+      "frame_width": 145.33226013183594,
+      "lens_width": 55.75033617019653,
+      "lens_height": 37.522410392776436,
+      "bridge_width": 13.11630916595459,
+      "temple_length": 155.0194118095274
+    },
+    "maximum_error_mm": 1.5205614545266144e-11,
+    "minimum_jacobian": 0.9998372068934542,
+    "basis_calibration_matrix": [
+      [
+        1.1091572498520323,
+        -0.24120221368559058,
+        0.0,
+        -0.151402356968566
+      ],
+      [
+        -0.0,
+        1.0007114545143494,
+        -0.0,
+        -9.895801480981927e-17
+      ],
+      [
+        0.0,
+        0.0,
+        1.0108861820324668,
+        0.0
+      ],
+      [
+        -1.1091572498520321,
+        1.2926925339191617,
+        0.0,
+        1.1514023569708964
+      ]
+    ],
+    "basis_coefficients": [
+      0.0,
+      0.0,
+      1.0108861820324668,
+      0.0
+    ],
+    "bridge_definition": "horizontal gap between lens bounding boxes",
+    "maximum_edge_stretch_ratio": 1.0425125269205828,
+    "minimum_edge_stretch_ratio": 0.9695866394838797,
+    "minimum_triangle_area_mm2": 0.00011492755621865243,
+    "continuous_map_orientation_preserved": true,
+    "elapsed_s": 0.5318481000140309
+  },
+  "GT_001_bridge_width": {
+    "target": {
+      "frame_width": 145.33226013183594,
+      "lens_width": 55.75033617019653,
+      "lens_height": 36.52241039276123,
+      "bridge_width": 14.11630916595459,
+      "temple_length": 155.0194118095274
+    },
+    "approved": false,
+    "measured_mm": {
+      "frame_width": 145.33226013183594,
+      "lens_width": 55.75033617019653,
+      "lens_height": 36.52241039276123,
+      "bridge_width": 14.11630916595692,
+      "temple_length": 155.0194118095274
+    },
+    "maximum_error_mm": 2.3305801732931286e-12,
+    "minimum_jacobian": 0.949150652874792,
+    "basis_calibration_matrix": [
+      [
+        1.1091572498520323,
+        -0.24120221368559058,
+        0.0,
+        -0.151402356968566
+      ],
+      [
+        -0.0,
+        1.0007114545143494,
+        -0.0,
+        -9.895801480981927e-17
+      ],
+      [
+        0.0,
+        0.0,
+        1.0108861820324668,
+        0.0
+      ],
+      [
+        -1.1091572498520321,
+        1.2926925339191617,
+        0.0,
+        1.1514023569708964
+      ]
+    ],
+    "basis_coefficients": [
+      -0.151402356968566,
+      -9.895801480981927e-17,
+      0.0,
+      1.1514023569708964
+    ],
+    "bridge_definition": "horizontal gap between lens bounding boxes",
+    "maximum_edge_stretch_ratio": 1.076208368416577,
+    "minimum_edge_stretch_ratio": 0.9504335639961325,
+    "minimum_triangle_area_mm2": 0.00011139538168179109,
+    "continuous_map_orientation_preserved": true,
+    "elapsed_s": 0.5682309999829158
+  },
+  "GT_001_temple_length": {
+    "target": {
+      "frame_width": 145.33226013183594,
+      "lens_width": 55.75033617019653,
+      "lens_height": 36.52241039276123,
+      "bridge_width": 13.11630916595459,
+      "temple_length": 156.0194118095274
+    },
+    "approved": false,
+    "measured_mm": {
+      "frame_width": 145.33226013183594,
+      "lens_width": 55.75033617019653,
+      "lens_height": 36.52241039276123,
+      "bridge_width": 13.11630916595459,
+      "temple_length": 156.0194118095274
+    },
+    "maximum_error_mm": 0.0,
+    "minimum_jacobian": 1.0,
+    "basis_calibration_matrix": [
+      [
+        1.1091572498520323,
+        -0.24120221368559058,
+        0.0,
+        -0.151402356968566
+      ],
+      [
+        -0.0,
+        1.0007114545143494,
+        -0.0,
+        -9.895801480981927e-17
+      ],
+      [
+        0.0,
+        0.0,
+        1.0108861820324668,
+        0.0
+      ],
+      [
+        -1.1091572498520321,
+        1.2926925339191617,
+        0.0,
+        1.1514023569708964
+      ]
+    ],
+    "basis_coefficients": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "bridge_definition": "horizontal gap between lens bounding boxes",
+    "maximum_edge_stretch_ratio": 1.0069905065616027,
+    "minimum_edge_stretch_ratio": 0.9999999999999842,
+    "minimum_triangle_area_mm2": 0.00011655960113118246,
+    "continuous_map_orientation_preserved": true,
+    "elapsed_s": 0.5600867999601178
+  }
+}

@@ -2,10 +2,7 @@
 
 from __future__ import annotations
 
-from copy import deepcopy
-from dataclasses import dataclass
-from enum import Enum
-import typing
+
 
 import numpy as np
 import trimesh
@@ -15,7 +12,7 @@ from backend.models import LensContour, Measurements, TemplateDimensions
 from backend.deformer.bridge_deformer import BridgeDeformer
 from backend.deformer.constraints import ConstraintSolver
 from backend.deformer.lens_deformer import LensDeformer
-from backend.deformer.rim_deformer import RimDeformer
+from backend.deformer.rim_deformer import RimDeformer, fit_calibrated_front, fit_outer_frame_width
 from backend.deformer.temple_deformer import TempleDeformer
 from backend.deformer.symmetry import SymmetrySolver
 from backend.deformer.smoother import MeshSmoother
@@ -52,14 +49,53 @@ class MeshDeformer:
         context: DeformationContext,
         lens_contour: LensContour | None = None,
     ) -> tuple[DeformationContext, QualityReport]:
-        for stage in self.stages:
-            if hasattr(stage, "apply"):
+        for parameter, limits in context.descriptor.raw.get("safe_ranges", {}).items():
+            value = getattr(context.measurements, parameter)
+            if not limits[0] <= value <= limits[1]:
+                raise ValueError(f"{parameter} outside calibrated range {limits}")
+        dimensions = ("frame_width", "lens_width", "lens_height", "bridge_width", "temple_length",
+                      "rim_thickness", "temple_curve_angle", "nose_pad_height", "nose_pad_angle", "nose_pad_distance")
+        native = lens_contour is None and all(
+            getattr(context.measurements, key) is None or
+            np.isclose(getattr(context.measurements, key), getattr(self.template_dims, key), atol=1e-9, rtol=0)
+            for key in dimensions
+        )
+        calibrated_front = context.descriptor.raw.get("front_parameterization") == "split_full_front_v1"
+        if not native and calibrated_front and lens_contour is None:
+            for key in ("rim_thickness", "nose_pad_height", "nose_pad_angle", "nose_pad_distance"):
+                value = getattr(context.measurements, key)
+                if value is not None and not np.isclose(value, getattr(self.template_dims, key)):
+                    raise ValueError(f"Uncalibrated {key} change for {context.template_info.name}")
+            if any(not np.isclose(getattr(context.measurements, key), getattr(self.template_dims, key))
+                   for key in ("temple_length", "temple_curve_angle")):
+                TempleDeformer().apply(context)
+            fit_calibrated_front(context)
+        elif not native:
+            for stage in self.stages:
                 if isinstance(stage, RimDeformer):
-                    context = stage.apply(context, lens_contour)
+                    stage.apply(context, lens_contour)
                 else:
-                    context = stage.apply(context)
-
+                    if isinstance(stage, ConstraintSolver):
+                        fit_outer_frame_width(context)
+                    stage.apply(context)
+            fit_outer_frame_width(context)
         self._refresh_normals(context)
+        anchors = {}
+        bindings = {"NoseBridge": ("Bridge", context.descriptor.bridge_center)}
+        for side in ("left", "right"):
+            hinge = context.descriptor.hinges[side]
+            lens = context.descriptor.lens_planes[side]
+            bindings[side.title() + "Hinge"] = (hinge.part, hinge.pivot)
+            bindings[side.title() + "LensCenter"] = (lens.part, lens.origin)
+        for key, (name, point) in bindings.items():
+            original = context.original_vertices[name]
+            idx = np.argmin(np.linalg.norm(original - point, axis=1))
+            anchors[key] = (point + context.mesh(name).vertices[idx] - original[idx]).tolist()
+        context.template_scene.metadata.update(
+            interfaces=context.descriptor.raw.get("interfaces", {}),
+            actual_final_measurements={},
+            landmarks_mm=anchors, requested_measurements=context.metadata["requested_measurements"],
+            constrained_target_measurements=context.measurements.model_dump(mode="json"))
         quality = self.quality_checker.evaluate(context)
         return context, quality
 

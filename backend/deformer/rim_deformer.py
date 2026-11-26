@@ -147,6 +147,11 @@ class RimDeformer(BaseDeformer):
             t = (starts[None, :, 0] * edge[None, :, 1] - starts[None, :, 1] * edge[None, :, 0]) / denom
             u = (starts[None, :, 0] * directions[:, None, 1] - starts[None, :, 1] * directions[:, None, 0]) / denom
         valid = np.isfinite(t) & (np.abs(denom) > 1e-12) & (t > 1e-9) & (u >= -1e-9) & (u <= 1.0 + 1e-9)
+        closest = np.where(valid, t, np.inf).min(axis=1)
+        farthest = np.where(valid, t, -np.inf).max(axis=1)
+        hit = np.isfinite(closest)
+        if np.any(farthest[hit] - closest[hit] > 1e-5):
+            raise ValueError("Contour has multiple radial intersections; independent seating geometry is required")
         t = np.where(valid, t, -np.inf)
         radius = t.max(axis=1)
 
@@ -351,3 +356,54 @@ class RimDeformer(BaseDeformer):
                 )
 
         frame_mesh.vertices = frame_vertices
+def fit_outer_frame_width(context):
+    """Slide temples with the outer rims while leaving the optical apertures fixed."""
+    front = [context.mesh(name).bounds for name in ("Frame", "LeftRim", "RightRim")]
+    left = min(bounds[0, 0] for bounds in front)
+    right = max(bounds[1, 0] for bounds in front)
+    left_lens = context.mesh("LeftLens").bounds[0, 0]
+    right_lens = context.mesh("RightLens").bounds[1, 0]
+    half_delta = (context.measurements.frame_width - (right - left)) / 2
+    if min(left_lens - left, right - right_lens) + half_delta <= 0:
+        raise ValueError("Requested frame width leaves no lateral rim outside the lenses")
+    if min(left_lens - left, right - right_lens) <= 0:
+        raise ValueError("Lens extends beyond the front frame")
+    for mesh in context.meshes.values():
+        vertices = mesh.vertices.copy()
+        x = vertices[:, 0]
+        l_weight = np.clip((left_lens - x) / (left_lens - left), 0, 1)
+        r_weight = np.clip((x - right_lens) / (right - right_lens), 0, 1)
+        vertices[:, 0] += half_delta * (r_weight - l_weight)
+        mesh.vertices = vertices
+
+
+def fit_calibrated_front(context):
+    """Warp an authored split front through its native rim, lens and bridge boundaries.
+
+    Each adjacent part receives the same continuous map. The four intervals
+    across each half of the front must stay in their original order.
+    """
+    m = context.measurements
+    left = context.mesh("LeftLens").bounds
+    right = context.mesh("RightLens").bounds
+    bridge = context.mesh("Bridge").bounds
+    frame = context.mesh("Frame").bounds
+    mid = (bridge[0, 0] + bridge[1, 0]) / 2
+    source = np.array([frame[0, 0], left[0, 0], left[1, 0], bridge[0, 0],
+                       bridge[1, 0], right[0, 0], right[1, 0], frame[1, 0]])
+    bl, br = mid - m.bridge_width / 2, mid + m.bridge_width / 2
+    li, ri = bl - (source[3] - source[2]), br + (source[5] - source[4])
+    front_mid = (source[0] + source[-1]) / 2
+    target = np.array([front_mid - m.frame_width / 2, li - m.lens_width, li, bl,
+                       br, ri, ri + m.lens_width, front_mid + m.frame_width / 2])
+    if min(np.diff(source).min(), np.diff(target).min()) <= 1e-5:
+        raise ValueError("Incompatible frame, lens and bridge spans at calibrated front interfaces")
+    for mesh in context.meshes.values():
+        v = mesh.vertices.copy()
+        x = v[:, 0].copy()
+        v[:, 0] += np.interp(x, source, target-source)
+        weight = np.clip((x - source[2]) / (source[5] - source[2]), 0, 1)
+        center = (1-weight) * left[:, 1].mean() + weight * right[:, 1].mean()
+        height = (1-weight) * np.ptp(left[:, 1]) + weight * np.ptp(right[:, 1])
+        v[:, 1] = center + (v[:, 1] - center) * m.lens_height / height
+        mesh.vertices = v

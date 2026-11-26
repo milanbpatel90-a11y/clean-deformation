@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import hashlib
+import re
 import json
 from pathlib import Path
 
+from backend.template_library.contract import read_bundle
 from backend.models import (
     BridgeType,
     FrameFamily,
@@ -24,7 +27,6 @@ class TemplateLibrary:
 
     def __init__(self, templates_dir: Path | None = None):
         self.templates_dir = templates_dir or TEMPLATES_DIR
-        self._cache: dict[str, TemplateInfo] = {}
 
     _NON_TEMPLATE_STEMS = {"templates", "registry"}
 
@@ -47,10 +49,14 @@ class TemplateLibrary:
         return sorted(names)
 
     def load(self, name: str) -> TemplateInfo:
-        if name in self._cache:
-            return self._cache[name]
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", name):
+            raise ValueError("Invalid template ID")
 
-        meta_path = self.templates_dir / f"{name}.json"
+        bundle = self.templates_dir / "production" / name
+        bundled = bundle.is_dir()
+        if bundled:
+            read_bundle(bundle)
+        meta_path = bundle / "metadata.json" if bundled else self.templates_dir / f"{name}.json"
         if not meta_path.exists():
             raise FileNotFoundError(f"Template metadata not found: {meta_path}")
 
@@ -61,8 +67,12 @@ class TemplateLibrary:
         shape = FrameShape(data["shape"])
         material = self._coerce_material(data["material"])
         source_glb = data.get("glb_file", f"{name}.glb")
-        fallback_glb = data.get("fallback_glb", "geometric_metal.glb")
-        resolved_glb = self._resolve_glb(source_glb, fallback_glb)
+        if data.get("placeholder") or data["name"] != name or source_glb != ("template.glb" if bundled else f"{name}.glb"):
+            raise ValueError(f"Template metadata does not identify its own geometry: {name}")
+        resolved_glb = meta_path.parent / source_glb
+        if not resolved_glb.is_file():
+            raise FileNotFoundError(f"Missing template geometry: {resolved_glb}")
+        fallback_glb = None
         profile = self._build_profile(name, data, shape, material, dims, source_glb, fallback_glb)
 
         info = TemplateInfo(
@@ -74,7 +84,6 @@ class TemplateLibrary:
             parts=data["parts"],
             profile=profile,
         )
-        self._cache[name] = info
         return info
 
     def glb_path(self, name: str) -> Path:
@@ -89,18 +98,36 @@ class TemplateLibrary:
                 return float(data["rim_pull_strength"])
         return 0.65
 
-    def _resolve_glb(self, source_glb: str, fallback_glb: str | None) -> Path:
-        primary = self.templates_dir / Path(source_glb).name
-        if primary.exists():
-            return primary
-        if fallback_glb:
-            fallback = self.templates_dir / Path(fallback_glb).name
-            if fallback.exists():
-                return fallback
-        default_glb = self.templates_dir / "geometric_metal.glb"
-        if default_glb.exists():
-            return default_glb
-        return primary
+    def production_names(self):
+        registry = json.loads((self.templates_dir / "registry.json").read_text(encoding="utf-8"))
+        if not isinstance(registry, list) or len({row["name"] for row in registry}) != len(registry):
+            raise ValueError("Invalid registry or duplicate template ID")
+        names = []
+        for entry in sorted(registry, key=lambda item: item.get("priority", 100)):
+            if entry.get("state") != "production":
+                continue
+            name = entry["name"]
+            info = self.load(name)
+            bundle = self.templates_dir / "production" / name
+            if not bundle.is_dir() or read_bundle(bundle)["state"] != "production":
+                raise ValueError(f"Missing approved bundle for {name}")
+            descriptor = bundle / "descriptor.json"
+            if entry.get("schema_version") != 1 or not entry.get("license"):
+                raise ValueError(f"Missing production certification for {name}")
+            for path, key in [(Path(info.glb_path), "geometry_sha256"), (descriptor, "descriptor_sha256"),
+                              (bundle / "metadata.json", "metadata_sha256")]:
+                if hashlib.sha256(path.read_bytes()).hexdigest() != entry.get(key):
+                    raise ValueError(f"Stale certification for {path.name}")
+            spec = json.loads(descriptor.read_text(encoding="utf-8"))
+            required = {"frame_width", "lens_width", "lens_height", "bridge_width", "temple_length"}
+            if (spec.get("geometry_units") != "m" or spec.get("template_name") != name
+                    or spec.get("source_sha256") != entry["geometry_sha256"]
+                    or not required.issubset(spec.get("safe_ranges", {}))
+                    or set(spec.get("interfaces", {})) != {"Left", "Right"}
+                    or not entry.get("geometry_version") or not entry.get("validation_passed")):
+                raise ValueError(f"Incomplete production contract for {name}")
+            names.append(name)
+        return names
 
     def _build_profile(
         self,

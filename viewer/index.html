@@ -396,6 +396,9 @@ function fitCamera(obj) {
   const center = box.getCenter(new THREE.Vector3());
   const maxDim = Math.max(size.x, size.y, size.z);
   camera.position.set(center.x, center.y, center.z + maxDim * 2.5);
+  camera.near = Math.max(maxDim / 100, 0.0001);
+  camera.far = Math.max(1000, maxDim * 10);
+  camera.updateProjectionMatrix();
   controls.target.copy(center);
   controls.update();
 }
@@ -404,7 +407,18 @@ function loadGLB(url) {
   const loader = new GLTFLoader();
   overlayStatus.textContent = 'Loading model…';
   loader.load(url, (gltf) => {
-    if (currentModel) scene.remove(currentModel);
+    if (currentModel) {
+      scene.remove(currentModel);
+      const resources = new Set();
+      currentModel.traverse(node => {
+        if (node.geometry) resources.add(node.geometry);
+        for (const material of [].concat(node.material || [])) {
+          resources.add(material);
+          Object.values(material).filter(value => value?.isTexture).forEach(tex => resources.add(tex));
+        }
+      });
+      resources.forEach(resource => resource.dispose());
+    }
     currentModel = gltf.scene;
     scene.add(currentModel);
     if (!isTryOnActive) {
@@ -654,13 +668,23 @@ function onResults(results) {
       const m_rot = new THREE.Matrix4().makeBasis(v_width, v_orthogonal_up, v_dir);
       currentModel.rotation.setFromRotationMatrix(m_rot);
       
-      // Offset slightly forward along the look direction so glasses sit on the nose
-      currentModel.position.addScaledVector(v_dir, face_width * 0.15);
-      
-      // 2. Scale the model dynamically based on face width
-      const base_scale = face_width * 0.72;
-      currentModel.scale.set(base_scale, base_scale, base_scale);
-      
+      const anchors = currentModel.userData.extras?.anchors;
+      if (!currentModel.userData.extras?.vto_approved || !anchors?.NoseBridge || !anchors.LeftHinge || !anchors.RightHinge) {
+        overlayStatus.textContent = 'Try-on requires calibrated bridge and hinge landmarks';
+        return;
+      }
+      const hingeSpan = new THREE.Vector3(...anchors.LeftHinge)
+        .distanceTo(new THREE.Vector3(...anchors.RightHinge));
+      if (!(hingeSpan >= 0.08 && hingeSpan <= 0.2)) {
+        overlayStatus.textContent = 'Try-on requires hinge positions in metres';
+        return;
+      }
+      const scale = face_width / hingeSpan;
+      currentModel.scale.setScalar(scale);
+      const offset = new THREE.Vector3(...anchors.NoseBridge).multiplyScalar(scale)
+        .applyQuaternion(currentModel.quaternion);
+      currentModel.position.copy(p_nose).sub(offset);
+
       overlayStatus.textContent = 'Webcam Try-On active · Face tracked';
     }
   } else {

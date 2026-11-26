@@ -24,6 +24,7 @@ import re
 import uuid
 from pathlib import Path
 
+from backend.api.processing import run_generation
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 
@@ -334,12 +335,14 @@ async def approve_frames(
     try:
         pipeline = DeformationPipeline()
         out_path = storage.job_dir(job_id) / "model.glb"
-        result = pipeline.run_from_multiple_images(
+        result = await run_generation(pipeline.run_from_multiple_images,
             approved_paths,
             out_path,
             color=color,
             template_override=template,
             return_quality=True,
+            **({"known_frame_width_mm": job["calibration"]["known_frame_width_mm"]}
+               if (job.get("calibration") or {}).get("known_frame_width_mm") else {}),
         )
     except ValueError as exc:
         db.update_job(job_id, status="failed", error=str(exc))

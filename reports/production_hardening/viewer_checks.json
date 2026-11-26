@@ -1,0 +1,22 @@
+[
+  {
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "browser": "158.0.8127.37",
+    "loaded": true,
+    "webcam": false,
+    "authenticated_profile": "fixture"
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "browser": "158.0.8127.37",
+    "loaded": true,
+    "webcam": false,
+    "authenticated_profile": "fixture"
+  }
+]

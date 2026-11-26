@@ -1,0 +1,3 @@
+templates/production/**/*.json text eol=lf
+*.glb binary
+*.npz binary

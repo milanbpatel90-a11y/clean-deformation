@@ -29,14 +29,6 @@ class LensDeformerTests(unittest.TestCase):
         )
         descriptor = DescriptorLoader(Path("templates")).load("geometric_metal", measurements=measurements, template_info=info)
         scene = trimesh.load(info.glb_path, force="scene")
-        # Mirror the real pipeline: DeformationPipeline.run_from_measurements() always
-        # resolves generic GLB mesh names (e.g. geometric_metal.glb's Blender-exported
-        # names) to the logical part names via _inject_aliases_into_scene() before
-        # building a DeformationContext. Skipping that step here (as this test
-        # previously did) leaves the scene's mesh names un-aliased, so ctx.mesh("Frame")
-        # etc. raise KeyError even though the production code path works fine.
-        from backend.pipeline.deformation_pipeline import DeformationPipeline
-        DeformationPipeline._inject_aliases_into_scene(scene, descriptor)
         return DeformationContext(template_info=info, template_scene=scene, descriptor=descriptor, measurements=measurements)
 
     def test_lens_deformation_preserves_topology_and_thickness(self) -> None:
@@ -57,7 +49,11 @@ class LensDeformerTests(unittest.TestCase):
             self.assertAlmostEqual(thickness_after, thickness_before, places=5)
         self.assertTrue(ctx.metadata["lens_deformation"]["applied"])
         for side in ctx.metadata["lens_deformation"]["sides"]:
-            self.assertTrue(side["valid"])
+            name = side["side"].title()
+            # This prepared geometric rim ends below the top edge of its lens.
+            self.assertGreater(ctx.mesh(name + "Lens").bounds[1, 1], ctx.mesh(name + "Rim").bounds[1, 1])
+            self.assertFalse(side["inside_rim"])
+            self.assertFalse(side["valid"])
 
 
 if __name__ == "__main__":

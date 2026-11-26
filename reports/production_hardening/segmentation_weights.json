@@ -1,0 +1,31 @@
+[
+  {
+    "file": "models/best.pt",
+    "sha256": "deac564e059649d38bce235539818e96c0c257a9a6e9c59cff821aaa96fb2155",
+    "names": {
+      "0": "eyewear_rim",
+      "1": "eyewear_temple",
+      "2": "bridge",
+      "3": "left_lens",
+      "4": "right_lens",
+      "5": "nose_pad"
+    },
+    "detections": 0
+  },
+  {
+    "file": "runs/segment/train/weights/best.pt",
+    "sha256": "597ab1f3e95ae015737c63a56729ae09e99e671502413425a9d0197c25741974",
+    "names": {
+      "0": "eyewear"
+    },
+    "detections": 2
+  },
+  {
+    "file": "runs/segment/runs/segment/eyewear_seg/weights/best.pt",
+    "sha256": "7c045fdbe3f9b1fb2903b187564411ee4260928299f0be7ba752c50542ea1953",
+    "names": {
+      "0": "eyewear"
+    },
+    "detections": 0
+  }
+]

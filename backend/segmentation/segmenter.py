@@ -63,6 +63,16 @@ class GlassesSegmenter:
         Keys: front, side, full, model_type
         """
         if self._model is not None:
+            class_names = getattr(self._model, "names", {})
+            labels = class_names.values() if isinstance(class_names, dict) else class_names
+            if {"left_lens", "right_lens"} <= set(labels):
+                result = self.segment_detailed(image)
+                mask = np.zeros(image.shape[:2], dtype=np.uint8)
+                for component in result["masks"].values():
+                    mask = cv2.bitwise_or(mask, component)
+                return {"front": mask, "side": mask, "full": mask, "model_type": self.model_type,
+                        "components": result["masks"], "component_detections": result["detections"],
+                        "detections": len(result["detections"])}
             return self._segment_yolo(image)
         return self._segment_opencv(image)
 
@@ -87,7 +97,11 @@ class GlassesSegmenter:
                 continue
             for index, box in enumerate(result.boxes):
                 class_id = int(box.cls[0].item())
-                class_name = names.get(class_id)
+                model_names = getattr(self._model, "names", names)
+                class_name = model_names.get(class_id) if isinstance(model_names, dict) else model_names[class_id]
+                class_name = {"eyewear_rim": "rim", "eyewear_temple": "temple"}.get(class_name, class_name)
+                if class_name not in names.values():
+                    continue
                 if class_name is None or index >= len(result.masks.data):
                     continue
                 confidence = float(box.conf[0].item())

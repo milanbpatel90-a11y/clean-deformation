@@ -30,17 +30,49 @@ class MeasurementExtractor:
         nose_pads: bool = True,
         color: str = "#d9a7a2",
         top: np.ndarray | None = None,
+        known_frame_width_mm: float | None = None,
+        components: dict | None = None,
+        component_detections: list | None = None,
     ) -> tuple[Measurements, LensContour]:
         front_mask = mask if mask is not None else self._auto_mask(front)
         contour = self._largest_contour(front_mask)
+        if known_frame_width_mm is not None and (not np.isfinite(known_frame_width_mm) or known_frame_width_mm <= 0):
+            raise ValueError("Known frame width must be finite and positive")
         if contour is None:
+            if known_frame_width_mm is not None:
+                raise ValueError("Frame segmentation required for width calibration")
             return self._default_measurements(shape, material, nose_pads, color), LensContour()
 
         x, y, w, h = cv2.boundingRect(contour)
-        mm_per_px = self.DEFAULT_FRAME_WIDTH_MM / max(w, 1)
+        mm_per_px = (known_frame_width_mm or self.DEFAULT_FRAME_WIDTH_MM) / max(w, 1)
 
         # Detect lens regions via horizontal valley in upper half
         lens_w_px, lens_h_px, bridge_w_px = self._detect_lens_regions(front_mask, x, y, w, h)
+
+        evidence = {key: {"source": "assumed", "confidence": None}
+                    for key in ("frame_width", "lens_width", "lens_height", "bridge_width",
+                                "temple_length", "temple_curve_angle", "rim_thickness")}
+        if known_frame_width_mm is not None:
+            evidence["frame_width"] = {"source": "merchant_provided", "confidence": None}
+        components = components or {}
+        if all(name in components and np.any(components[name]) for name in ("left_lens", "right_lens")):
+            boxes = sorted([cv2.boundingRect(components[name]) for name in ("left_lens", "right_lens")])
+            left, right = boxes
+            gap = right[0] - left[0] - left[2]
+            if gap > 0:
+                lens_w_px = (left[2] + right[2]) / 2
+                lens_h_px = (left[3] + right[3]) / 2
+                bridge_w_px = gap
+                scores = [d["confidence"] for d in component_detections or []
+                          if d.get("class_name") in {"left_lens", "right_lens"}]
+                for key in ("lens_width", "lens_height", "bridge_width"):
+                    evidence[key] = {"source": "projected_lens_masks", "confidence": min(scores, default=None),
+                                     "confidence_kind": "segmentation", "scale_calibrated": known_frame_width_mm is not None}
+        if side is not None:
+            for key in ("temple_length", "temple_curve_angle"):
+                evidence[key] = {"source": "estimated_from_side", "confidence": None}
+        if top is not None:
+            evidence["rim_thickness"] = {"source": "estimated_from_top", "confidence": None}
 
         frame_width = w * mm_per_px
         lens_width = lens_w_px * mm_per_px
@@ -57,7 +89,8 @@ class MeasurementExtractor:
             rim_thickness = self._measure_rim_thickness(top)
 
         # ── Sanity clamp: all values must be physically plausible ─────────────
-        frame_width     = self._clamp(frame_width,   110.0, 160.0, "frame_width")
+        if known_frame_width_mm is None:
+            frame_width = self._clamp(frame_width, 110.0, 160.0, "frame_width")
         lens_width      = self._clamp(lens_width,     28.0,  62.0, "lens_width")
         lens_height     = self._clamp(lens_height,    20.0,  56.0, "lens_height")
         bridge_width    = self._clamp(bridge_width,   10.0,  28.0, "bridge_width")
@@ -65,6 +98,7 @@ class MeasurementExtractor:
         rim_thickness   = self._clamp(rim_thickness,   0.8,   6.0, "rim_thickness")
 
         measurements = Measurements(
+            measurement_evidence=evidence,
             frame_width=round(frame_width, 1),
             lens_width=round(lens_width, 1),
             lens_height=round(lens_height, 1),
@@ -100,6 +134,9 @@ class MeasurementExtractor:
         color: str,
     ) -> Measurements:
         return Measurements(
+            measurement_evidence={key: {"source": "assumed", "confidence": None}
+                                  for key in ("frame_width", "lens_width", "lens_height", "bridge_width",
+                                              "temple_length", "temple_curve_angle", "rim_thickness")},
             frame_width=145.0,
             lens_width=54.0,
             lens_height=50.0,
@@ -126,23 +163,10 @@ class MeasurementExtractor:
     def _detect_lens_regions(
         self, mask: np.ndarray, x: int, y: int, w: int, h: int
     ) -> tuple[float, float, float]:
-        roi = mask[y : y + h, x : x + w]
-        col_sum = roi.sum(axis=0).astype(np.float32)
-        mid = w // 2
+        # Aspect-ratio priors when segmentation supplies no optical apertures.
         bridge_w_px = max(8.0, w * 0.12)
         lens_w_px = (w - bridge_w_px) / 2.0
         lens_h_px = h * 0.75
-
-        # Refine bridge from column minimum near center
-        search_start = int(mid - w * 0.15)
-        search_end = int(mid + w * 0.15)
-        if search_end > search_start:
-            center_slice = col_sum[search_start:search_end]
-            if len(center_slice) > 0:
-                bridge_center = search_start + int(np.argmin(center_slice))
-                bridge_w_px = max(bridge_w_px, w * 0.1)
-                lens_w_px = (w - bridge_w_px) / 2.0
-
         return lens_w_px, lens_h_px, bridge_w_px
 
     @staticmethod
