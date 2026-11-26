@@ -8,7 +8,7 @@
     "lens_width": 50.7,
     "lens_height": 36.8,
     "bridge_width": 15.63,
-    "temple_length": 137.3,
+    "temple_length": 141.843,
     "rim_thickness": 2.7,
     "temple_curve_angle": 8.0,
     "nose_pad_distance": 20.4,
@@ -40,5 +40,10 @@
     "LeftTempleTip",
     "RightTempleTip"
   ],
-  "legacy_source_sha256": "835803d0dd723bd20589b0b5ec863c682e039f8b4224469a61d1d9e1272ea7f0"
+  "legacy_source_sha256": "835803d0dd723bd20589b0b5ec863c682e039f8b4224469a61d1d9e1272ea7f0",
+  "temple_length_evidence": {
+    "method": "Hinge hardware center through 96 posterior shaft sections to tip, CAD mm",
+    "previous_nominal_mm": 137.3,
+    "merchant_measurement_mm": null
+  }
 }

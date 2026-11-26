@@ -398,12 +398,20 @@ def fit_calibrated_front(context):
                        br, ri, ri + m.lens_width, front_mid + m.frame_width / 2])
     if min(np.diff(source).min(), np.diff(target).min()) <= 1e-5:
         raise ValueError("Incompatible frame, lens and bridge spans at calibrated front interfaces")
-    for mesh in context.meshes.values():
-        v = mesh.vertices.copy()
+    def warp(points):
+        v = points.copy()
         x = v[:, 0].copy()
         v[:, 0] += np.interp(x, source, target-source)
         weight = np.clip((x - source[2]) / (source[5] - source[2]), 0, 1)
         center = (1-weight) * left[:, 1].mean() + weight * right[:, 1].mean()
         height = (1-weight) * np.ptp(left[:, 1]) + weight * np.ptp(right[:, 1])
         v[:, 1] = center + (v[:, 1] - center) * m.lens_height / height
-        mesh.vertices = v
+        return v
+    for name, mesh in context.meshes.items():
+        if name.endswith(("Hinge", "Temple", "TempleTip")):
+            side = "Left" if name.startswith("Left") else "Right"
+            pivot = context.original_vertices[side+"Hinge"]
+            pivot = ((pivot.min(0)+pivot.max(0))/2)[None]
+            mesh.vertices = mesh.vertices + (warp(pivot)-pivot)
+        else:
+            mesh.vertices = warp(mesh.vertices)

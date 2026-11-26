@@ -3,13 +3,17 @@
   "geometry_version": "1.0",
   "schema_version": 1,
   "state": "draft",
-  "reason": "Independent lens seating, hinge calibration, material provenance and commercial rights pending",
+  "reason": "Fourteen discrete geometry configurations passed export and reload gates. Commercial rights, real-product generation and VTO withheld.",
   "sha256": {
-    "constraints.json": "bc54903633e4d6f02be1e722c92d488b6a576e236286396bf0ba247b67936cd1",
-    "descriptor.json": "2bb5cf54015bd029cc411ec250cf0521f2b40e0c71b0db5a2f4eb8ddcf4adc68",
+    "constraints.json": "8f9d169e58504e5022a54ea19821e21197e763f5d63626c86e7a6bbf1aeaf3df",
+    "descriptor.json": "7adbd33af953750dfaf2101c5cbe5affea0a299a45e2b526a98290dba39223d7",
     "landmarks.json": "0d05a40adfe5dfe1fae90e175065f8c8a3028709f924383d0a3af8ef413d5b65",
-    "metadata.json": "e2e681ff2da4555f1c0eac0768c54e3a300be4b6207a5366250b763d8279e3c7",
+    "metadata.json": "ef3fc8b5c9a10b0e0111c907d2d35ba867b16ad16ce54c1f426c8a32d51de9eb",
     "preview.webp": "0ad7fb4ac3231df066b4d7f780003cad5c32143243930c325081e39b8bfd33d6",
-    "template.glb": "2e6fd98662fc6249210fecb94780b64fd8f38201e9f7896da1bfdac0d8f738bf"
+    "template.glb": "fffb8ba18cae4ddaf5607e17ee404bbb1f68662eb0ab0aa0091cf0a4014e95ab"
+  },
+  "technical_certification": {
+    "scope": "14 enumerated CAD configurations",
+    "evidence": "reports/production_hardening_phase2/browline_certification.json"
   }
 }

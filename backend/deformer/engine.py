@@ -14,6 +14,7 @@ from backend.deformer.constraints import ConstraintSolver
 from backend.deformer.lens_deformer import LensDeformer
 from backend.deformer.rim_deformer import RimDeformer, fit_calibrated_front, fit_outer_frame_width
 from backend.deformer.temple_deformer import TempleDeformer
+from backend.deformer.interface_geometry import bind_interfaces, fit_temple_length
 from backend.deformer.symmetry import SymmetrySolver
 from backend.deformer.smoother import MeshSmoother
 from backend.deformer.quality_checker import QualityChecker, QualityReport
@@ -49,6 +50,11 @@ class MeshDeformer:
         context: DeformationContext,
         lens_contour: LensContour | None = None,
     ) -> tuple[DeformationContext, QualityReport]:
+        verified = context.descriptor.raw.get("verified_configurations")
+        if verified:
+            if lens_contour is not None or not any(all(np.isclose(getattr(context.measurements,key),value,
+                    rtol=0,atol=1e-6) for key,value in row.items()) for row in verified):
+                raise ValueError("Unsupported parameter combination or custom contour for the calibrated template")
         for parameter, limits in context.descriptor.raw.get("safe_ranges", {}).items():
             value = getattr(context.measurements, parameter)
             if not limits[0] <= value <= limits[1]:
@@ -66,10 +72,19 @@ class MeshDeformer:
                 value = getattr(context.measurements, key)
                 if value is not None and not np.isclose(value, getattr(self.template_dims, key)):
                     raise ValueError(f"Uncalibrated {key} change for {context.template_info.name}")
-            if any(not np.isclose(getattr(context.measurements, key), getattr(self.template_dims, key))
-                   for key in ("temple_length", "temple_curve_angle")):
-                TempleDeformer().apply(context)
-            fit_calibrated_front(context)
+            if any(not np.isclose(getattr(context.measurements,key),getattr(self.template_dims,key),
+                                  atol=1e-9,rtol=0) for key in
+                   ("frame_width","lens_width","lens_height","bridge_width")):
+                fit_calibrated_front(context)
+            for side in ("Left", "Right"):
+                arm = context.mesh(side + "Temple")
+                pivot = context.mesh(side + "Hinge").bounds.mean(axis=0)
+                if not np.isclose(context.measurements.temple_length, self.template_dims.temple_length):
+                    fit_temple_length(arm, context.measurements.temple_length,pivot)
+                angle = context.measurements.temple_curve_angle - self.template_dims.temple_curve_angle
+                if angle:
+                    radians = np.deg2rad(angle if side == "Right" else -angle)
+                    arm.apply_transform(trimesh.transformations.rotation_matrix(radians, [0, 1, 0], pivot))
         elif not native:
             for stage in self.stages:
                 if isinstance(stage, RimDeformer):
@@ -79,6 +94,9 @@ class MeshDeformer:
                         fit_outer_frame_width(context)
                     stage.apply(context)
             fit_outer_frame_width(context)
+        interfaces = context.descriptor.raw.get("interfaces", {})
+        if "hinge_surfaces_mm" in context.descriptor.raw:
+            interfaces = bind_interfaces(context, context.descriptor.raw["hinge_surfaces_mm"])
         self._refresh_normals(context)
         anchors = {}
         bindings = {"NoseBridge": ("Bridge", context.descriptor.bridge_center)}
@@ -92,7 +110,7 @@ class MeshDeformer:
             idx = np.argmin(np.linalg.norm(original - point, axis=1))
             anchors[key] = (point + context.mesh(name).vertices[idx] - original[idx]).tolist()
         context.template_scene.metadata.update(
-            interfaces=context.descriptor.raw.get("interfaces", {}),
+            interfaces=interfaces,
             actual_final_measurements={},
             landmarks_mm=anchors, requested_measurements=context.metadata["requested_measurements"],
             constrained_target_measurements=context.measurements.model_dump(mode="json"))

@@ -1,0 +1,2240 @@
+{
+  "units": "mm",
+  "source": {
+    "RightTemple": [],
+    "RightRim": [
+      {
+        "triangles": [
+          46,
+          495
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.13293073724044577,
+        "location_mm": [
+          9.81067635541108,
+          -4.878591091845504,
+          -0.8144781872221032
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+Y"
+        ]
+      },
+      {
+        "triangles": [
+          46,
+          496
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.1800170907693862,
+        "location_mm": [
+          9.838322374550724,
+          -4.856487579618159,
+          -1.3142873131307855
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+Z"
+        ]
+      },
+      {
+        "triangles": [
+          46,
+          614
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.03755121124521641,
+        "location_mm": [
+          9.865398573352252,
+          -4.837486132980269,
+          -0.8279276352976768
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          46,
+          615
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.4636490217191985,
+        "location_mm": [
+          9.888601696031742,
+          -4.819397508050902,
+          -1.0767947204944663
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          64,
+          488
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.613719527745587,
+        "location_mm": [
+          60.11474703369983,
+          -5.823950627226921,
+          -3.5334093349108295
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+Y",
+          "-Z"
+        ]
+      },
+      {
+        "triangles": [
+          64,
+          530
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.0045577637763541835,
+        "location_mm": [
+          59.72858241179542,
+          -5.676761348459615,
+          -3.9576675539889683
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          64,
+          612
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.37636133837097085,
+        "location_mm": [
+          59.77026400858332,
+          -5.665363130715103,
+          -3.7692865846246866
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          64,
+          613
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.005017612842948807,
+        "location_mm": [
+          59.72724587854036,
+          -5.67541989269803,
+          -3.9547879430144017
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          65,
+          488
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.1592311568630732,
+        "location_mm": [
+          60.43471553353679,
+          -6.027702498489125,
+          -3.607356162030939
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+Y",
+          "-Z"
+        ]
+      },
+      {
+        "triangles": [
+          65,
+          489
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.08837911754527565,
+        "location_mm": [
+          60.537029645940876,
+          -6.0933041461376405,
+          -3.6309347423777067
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+Y",
+          "-Z"
+        ]
+      },
+      {
+        "triangles": [
+          65,
+          530
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.7850074394534511,
+        "location_mm": [
+          60.054786439752675,
+          -5.885949587100965,
+          -4.033063185031137
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          65,
+          531
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.10020822417098602,
+        "location_mm": [
+          60.42052201957431,
+          -6.120484900152029,
+          -4.117516237566125
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          65,
+          574
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.06550922784993052,
+        "location_mm": [
+          60.56634166155207,
+          -6.11874644486541,
+          -3.671192105539334
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+Y"
+        ]
+      },
+      {
+        "triangles": [
+          65,
+          575
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.43572107586382514,
+        "location_mm": [
+          60.51053245851904,
+          -6.133903701815792,
+          -3.9150434365370304
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+Y"
+        ]
+      },
+      {
+        "triangles": [
+          70,
+          494
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.1648706383581306,
+        "location_mm": [
+          9.509032247561738,
+          -4.757294320522364,
+          -0.8440333713877255
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+Y"
+        ]
+      },
+      {
+        "triangles": [
+          71,
+          494
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.20640401021996851,
+        "location_mm": [
+          9.664224672757738,
+          -4.858014915007667,
+          -0.8288130082402405
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+Y"
+        ]
+      },
+      {
+        "triangles": [
+          71,
+          495
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.00840899284495252,
+        "location_mm": [
+          9.754151325893393,
+          -4.916082288298212,
+          -0.8200079840914245
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+Y"
+        ]
+      },
+      {
+        "triangles": [
+          71,
+          496
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.3734842528059761,
+        "location_mm": [
+          9.610195240543842,
+          -4.80936338334437,
+          -1.3367179638971032
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+Z"
+        ]
+      }
+    ],
+    "RightNosePad": [
+      {
+        "triangles": [
+          90,
+          153
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.21577018751138557,
+        "location_mm": [
+          10.144705353788474,
+          -13.816028563225885,
+          -3.806717495755652
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          90,
+          154
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.09281178908399529,
+        "location_mm": [
+          10.089004042321696,
+          -13.753169894595821,
+          -3.704605917024099
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          90,
+          155
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.10358466949425506,
+        "location_mm": [
+          10.057430241135009,
+          -13.660580149191222,
+          -3.6960547760431384
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          91,
+          155
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.5427983988525186,
+        "location_mm": [
+          9.9558049890952,
+          -13.355146216619126,
+          -3.6671759256983307
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          91,
+          160
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.08688756364898657,
+        "location_mm": [
+          9.862367918961727,
+          -13.057525116661072,
+          -3.654292039868315
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          91,
+          161
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.645573334530442,
+        "location_mm": [
+          9.79093303372453,
+          -12.711585628422608,
+          -3.7509752562850567
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          92,
+          133
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.17409596821760462,
+        "location_mm": [
+          9.944926616517062,
+          -12.268160984450143,
+          -4.44057133782046
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          92,
+          136
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.04594344691537658,
+        "location_mm": [
+          9.986564929474007,
+          -12.253861344335476,
+          -4.540004430784463
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          92,
+          137
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.6955916471098554,
+        "location_mm": [
+          10.14678542142104,
+          -12.31282999943884,
+          -4.869125459314704
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          92,
+          138
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.03344743543154933,
+        "location_mm": [
+          10.301354386534106,
+          -12.384160454145725,
+          -5.179860728162149
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "-X",
+          "-Y"
+        ]
+      },
+      {
+        "triangles": [
+          92,
+          139
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.19904425670044767,
+        "location_mm": [
+          10.331041394671336,
+          -12.495704987449495,
+          -5.19362997159532
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "-X",
+          "-Y"
+        ]
+      },
+      {
+        "triangles": [
+          93,
+          133
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.2505892461779746,
+        "location_mm": [
+          9.868000094524728,
+          -12.311923425199264,
+          -4.24755220533744
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          96,
+          139
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.07737366755257528,
+        "location_mm": [
+          10.408132023239034,
+          -12.773765110007883,
+          -5.226530976983423
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "-X",
+          "-Y"
+        ]
+      },
+      {
+        "triangles": [
+          97,
+          139
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.1522301309110478,
+        "location_mm": [
+          10.376699673858468,
+          -12.66407260375539,
+          -5.214000763374439
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "-X",
+          "-Y"
+        ]
+      },
+      {
+        "triangles": [
+          136,
+          172
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.017927022411339633,
+        "location_mm": [
+          10.428576909759514,
+          -12.15735581709983,
+          -4.369767059465412
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "-Y"
+        ]
+      },
+      {
+        "triangles": [
+          136,
+          173
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.18224774565272894,
+        "location_mm": [
+          10.345973472266559,
+          -12.180194740438877,
+          -4.421463669320673
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "-Y"
+        ]
+      },
+      {
+        "triangles": [
+          136,
+          174
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.018151147060660636,
+        "location_mm": [
+          10.60581800671341,
+          -12.155092515984805,
+          -4.4522985765398095
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "-Y"
+        ]
+      },
+      {
+        "triangles": [
+          136,
+          175
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.18182094639521418,
+        "location_mm": [
+          10.516858634478542,
+          -12.155208633279653,
+          -4.40665402862242
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "-Y"
+        ]
+      },
+      {
+        "triangles": [
+          136,
+          176
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.017204469828538228,
+        "location_mm": [
+          10.626067376570107,
+          -12.198573835316871,
+          -4.642759204673496
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "-Y"
+        ]
+      },
+      {
+        "triangles": [
+          136,
+          177
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.18312036571092066,
+        "location_mm": [
+          10.619711086657732,
+          -12.17585050694616,
+          -4.545415700930199
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "-Y"
+        ]
+      },
+      {
+        "triangles": [
+          136,
+          179
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.10415571730559214,
+        "location_mm": [
+          10.58363215187843,
+          -12.212410088963924,
+          -4.678022459959545
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          136,
+          182
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.016728520824561513,
+        "location_mm": [
+          10.271299301186186,
+          -12.20288723722975,
+          -4.476665543986142
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          136,
+          183
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.15573645333068203,
+        "location_mm": [
+          10.276771081131375,
+          -12.222450423715529,
+          -4.5604711706689445
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          137,
+          178
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.016077445453205486,
+        "location_mm": [
+          10.468028608588178,
+          -12.244261185838683,
+          -4.750386908413138
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          137,
+          179
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.07993802675858047,
+        "location_mm": [
+          10.507661214557757,
+          -12.233365963208616,
+          -4.725581805013562
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          101,
+          139
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.2805593730907914,
+        "location_mm": [
+          10.469491046434314,
+          -12.941258079046627,
+          -5.239785456423529
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "-X",
+          "-Y"
+        ]
+      },
+      {
+        "triangles": [
+          137,
+          180
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.01582183918577016,
+        "location_mm": [
+          10.290521088565846,
+          -12.246376460886449,
+          -4.666835583973086
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          137,
+          181
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.1841496604050852,
+        "location_mm": [
+          10.37947621429632,
+          -12.246223367320958,
+          -4.712487650194749
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          137,
+          183
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.027857098095452528,
+        "location_mm": [
+          10.282597100483368,
+          -12.243253303908446,
+          -4.649689682014834
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          101,
+          144
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.030931914590578233,
+        "location_mm": [
+          10.52265171358028,
+          -13.08652288709067,
+          -5.244965167545418
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "-X"
+        ]
+      },
+      {
+        "triangles": [
+          101,
+          145
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.7106709320021554,
+        "location_mm": [
+          10.59442302678056,
+          -13.436582470493981,
+          -5.145965907689217
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "-X"
+        ]
+      },
+      {
+        "triangles": [
+          101,
+          146
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.05600985088910619,
+        "location_mm": [
+          10.652556926815503,
+          -13.778025492813757,
+          -5.025912531398728
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "-X"
+        ]
+      },
+      {
+        "triangles": [
+          101,
+          147
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.0398771946451431,
+        "location_mm": [
+          10.634309819406816,
+          -13.788240772770376,
+          -4.9827700755953455
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "-X"
+        ]
+      },
+      {
+        "triangles": [
+          102,
+          132
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.05892151732108096,
+        "location_mm": [
+          9.735968852079068,
+          -12.392767564968324,
+          -3.865566057894829
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          102,
+          133
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.2575942281537311,
+        "location_mm": [
+          9.783826079140425,
+          -12.362392832763689,
+          -4.01332467300449
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          102,
+          161
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.008487197141486262,
+        "location_mm": [
+          9.727510639865425,
+          -12.402563965018688,
+          -3.8371032647453305
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          106,
+          147
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.42241757051469114,
+        "location_mm": [
+          10.553436742385593,
+          -13.834988382805308,
+          -4.77135374767756
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "-X"
+        ]
+      },
+      {
+        "triangles": [
+          107,
+          147
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.22247014507653018,
+        "location_mm": [
+          10.444004871662871,
+          -13.899090051564489,
+          -4.474923298679374
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "-X"
+        ]
+      },
+      {
+        "triangles": [
+          107,
+          152
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.07042651303562608,
+        "location_mm": [
+          10.392913634816143,
+          -13.914897610686722,
+          -4.340606784931692
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "-X"
+        ]
+      },
+      {
+        "triangles": [
+          107,
+          153
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.45402784220622844,
+        "location_mm": [
+          10.281725940440683,
+          -13.872127575686175,
+          -4.107002203735959
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "-X"
+        ]
+      }
+    ],
+    "RightLens": [],
+    "RightHinge": [],
+    "LeftTemple": [],
+    "LeftRim": [
+      {
+        "triangles": [
+          47,
+          456
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.13293085332127214,
+        "location_mm": [
+          -9.810676390765618,
+          -4.878591064142739,
+          -0.8144786184767883
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+Y"
+        ]
+      },
+      {
+        "triangles": [
+          47,
+          496
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.18001714611365974,
+        "location_mm": [
+          -9.838322396746765,
+          -4.85648756295913,
+          -1.3142873135425677
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+Z"
+        ]
+      },
+      {
+        "triangles": [
+          47,
+          614
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.4758185789693947,
+        "location_mm": [
+          -9.88572122339852,
+          -4.821644032109122,
+          -1.0455410579690005
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          47,
+          615
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.025381638338707827,
+        "location_mm": [
+          -9.908924340543157,
+          -4.803555411334275,
+          -1.2944081429187966
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          64,
+          490
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.15923115686307313,
+        "location_mm": [
+          -60.43471553353679,
+          -6.027702498489125,
+          -3.6073561620309396
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+Y",
+          "-Z"
+        ]
+      },
+      {
+        "triangles": [
+          64,
+          491
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.08837914586347133,
+        "location_mm": [
+          -60.537029658192424,
+          -6.093304153544569,
+          -3.6309347429409145
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+Y",
+          "-Z"
+        ]
+      },
+      {
+        "triangles": [
+          64,
+          530
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.007782363987176134,
+        "location_mm": [
+          -59.73369340832987,
+          -5.680026282288498,
+          -3.958838414583484
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          64,
+          531
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.8774264754835815,
+        "location_mm": [
+          -60.09942552878378,
+          -5.914559930607421,
+          -4.043293458416087
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          64,
+          574
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.4298663710717891,
+        "location_mm": [
+          -60.525611669337685,
+          -6.129662855335388,
+          -3.848423606740729
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+Y"
+        ]
+      },
+      {
+        "triangles": [
+          64,
+          575
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.07136397784976437,
+        "location_mm": [
+          -60.46980246776159,
+          -6.144820113160081,
+          -4.092274937772595
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+Y"
+        ]
+      },
+      {
+        "triangles": [
+          65,
+          490
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.6137195277455869,
+        "location_mm": [
+          -60.11474703369983,
+          -5.823950627226921,
+          -3.5334093349108295
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+Y",
+          "-Z"
+        ]
+      },
+      {
+        "triangles": [
+          65,
+          530
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.004564520464316517,
+        "location_mm": [
+          -59.728585884871606,
+          -5.6767630214729925,
+          -3.957665563288732
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          65,
+          613
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.3813788244693388,
+        "location_mm": [
+          -59.76971284153306,
+          -5.665504743942616,
+          -3.771729998268942
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          70,
+          456
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.008409874078299146,
+        "location_mm": [
+          -9.75415097418741,
+          -4.9160820368693905,
+          -0.8200089068330858
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+Y"
+        ]
+      },
+      {
+        "triangles": [
+          70,
+          457
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.20640336669472414,
+        "location_mm": [
+          -9.664224201874536,
+          -4.858014593235303,
+          -0.8288137012163121
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+Y"
+        ]
+      },
+      {
+        "triangles": [
+          70,
+          496
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.37349208979588056,
+        "location_mm": [
+          -9.610191958055081,
+          -4.809361264343274,
+          -1.336718264658269
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+Z"
+        ]
+      },
+      {
+        "triangles": [
+          71,
+          457
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.1648631477214044,
+        "location_mm": [
+          -9.509035132808872,
+          -4.757296201124623,
+          -0.8440332544889462
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+Y"
+        ]
+      }
+    ],
+    "LeftNosePad": [
+      {
+        "triangles": [
+          136,
+          178
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.07993802675858047,
+        "location_mm": [
+          -10.507661214557757,
+          -12.233365963208616,
+          -4.725581805013562
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          90,
+          154
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.5427983988525186,
+        "location_mm": [
+          -9.9558049890952,
+          -13.355146216619126,
+          -3.6671759256983307
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          136,
+          179
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.016077445453205486,
+        "location_mm": [
+          -10.468028608588178,
+          -12.244261185838683,
+          -4.750386908413138
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          136,
+          180
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.1841496604050852,
+        "location_mm": [
+          -10.37947621429632,
+          -12.246223367320958,
+          -4.712487650194749
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          136,
+          181
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.01582183918577016,
+        "location_mm": [
+          -10.290521088565846,
+          -12.246376460886449,
+          -4.666835583973086
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          136,
+          182
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.027857098095452528,
+        "location_mm": [
+          -10.282597100483368,
+          -12.243253303908446,
+          -4.649689682014834
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          90,
+          160
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.645573334530442,
+        "location_mm": [
+          -9.79093303372453,
+          -12.711585628422608,
+          -3.7509752562850567
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          90,
+          161
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.08688756364898657,
+        "location_mm": [
+          -9.862367918961727,
+          -13.057525116661072,
+          -3.654292039868315
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          137,
+          172
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.18224774565272894,
+        "location_mm": [
+          -10.345973472266559,
+          -12.180194740438877,
+          -4.421463669320673
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "-Y"
+        ]
+      },
+      {
+        "triangles": [
+          137,
+          173
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.017927022411339633,
+        "location_mm": [
+          -10.428576909759514,
+          -12.15735581709983,
+          -4.369767059465412
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "-Y"
+        ]
+      },
+      {
+        "triangles": [
+          137,
+          174
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.18182094639521418,
+        "location_mm": [
+          -10.516858634478542,
+          -12.155208633279653,
+          -4.40665402862242
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "-Y"
+        ]
+      },
+      {
+        "triangles": [
+          137,
+          175
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.018151147060660632,
+        "location_mm": [
+          -10.60581800671341,
+          -12.155092515984803,
+          -4.4522985765398095
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "-Y"
+        ]
+      },
+      {
+        "triangles": [
+          137,
+          176
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.18312036571092066,
+        "location_mm": [
+          -10.619711086657732,
+          -12.17585050694616,
+          -4.545415700930199
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "-Y"
+        ]
+      },
+      {
+        "triangles": [
+          137,
+          177
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.017204469828538228,
+        "location_mm": [
+          -10.626067376570107,
+          -12.198573835316871,
+          -4.642759204673496
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "-Y"
+        ]
+      },
+      {
+        "triangles": [
+          137,
+          178
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.10415571730559214,
+        "location_mm": [
+          -10.58363215187843,
+          -12.212410088963924,
+          -4.678022459959545
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          137,
+          182
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.15573645333068203,
+        "location_mm": [
+          -10.276771081131375,
+          -12.222450423715529,
+          -4.5604711706689445
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          137,
+          183
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.016728520824561513,
+        "location_mm": [
+          -10.271299301186186,
+          -12.20288723722975,
+          -4.476665543986142
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          91,
+          152
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.21577018751138557,
+        "location_mm": [
+          -10.144705353788474,
+          -13.816028563225885,
+          -3.806717495755652
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          91,
+          154
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.10358466949425506,
+        "location_mm": [
+          -10.057430241135009,
+          -13.660580149191222,
+          -3.6960547760431384
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          91,
+          155
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.09281178908399529,
+        "location_mm": [
+          -10.089004042321696,
+          -13.753169894595821,
+          -3.704605917024099
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          92,
+          132
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.2505892461779746,
+        "location_mm": [
+          -9.868000094524728,
+          -12.311923425199264,
+          -4.24755220533744
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          93,
+          132
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.17409596821760462,
+        "location_mm": [
+          -9.944926616517062,
+          -12.268160984450143,
+          -4.44057133782046
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          93,
+          136
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.6955916471098554,
+        "location_mm": [
+          -10.14678542142104,
+          -12.31282999943884,
+          -4.869125459314704
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          93,
+          137
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.04594344691537658,
+        "location_mm": [
+          -9.986564929474007,
+          -12.253861344335476,
+          -4.540004430784463
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          93,
+          138
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.19904425670044767,
+        "location_mm": [
+          -10.331041394671336,
+          -12.495704987449495,
+          -5.19362997159532
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+X",
+          "-Y"
+        ]
+      },
+      {
+        "triangles": [
+          93,
+          139
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.03344743543154933,
+        "location_mm": [
+          -10.301354386534106,
+          -12.384160454145725,
+          -5.179860728162149
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+X",
+          "-Y"
+        ]
+      },
+      {
+        "triangles": [
+          96,
+          138
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.1522301309110478,
+        "location_mm": [
+          -10.376699673858468,
+          -12.66407260375539,
+          -5.214000763374439
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+X",
+          "-Y"
+        ]
+      },
+      {
+        "triangles": [
+          97,
+          138
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.0773736675525752,
+        "location_mm": [
+          -10.408132023239034,
+          -12.773765110007883,
+          -5.2265309769834225
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+X",
+          "-Y"
+        ]
+      },
+      {
+        "triangles": [
+          100,
+          138
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.28055937309079126,
+        "location_mm": [
+          -10.469491046434314,
+          -12.941258079046627,
+          -5.2397854564235296
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+X",
+          "-Y"
+        ]
+      },
+      {
+        "triangles": [
+          100,
+          144
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.7106709320021554,
+        "location_mm": [
+          -10.59442302678056,
+          -13.436582470493981,
+          -5.145965907689217
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+X"
+        ]
+      },
+      {
+        "triangles": [
+          100,
+          145
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.030931914590578233,
+        "location_mm": [
+          -10.52265171358028,
+          -13.08652288709067,
+          -5.244965167545418
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+X"
+        ]
+      },
+      {
+        "triangles": [
+          100,
+          146
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.0398771946451431,
+        "location_mm": [
+          -10.634309819406816,
+          -13.788240772770376,
+          -4.9827700755953455
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+X"
+        ]
+      },
+      {
+        "triangles": [
+          100,
+          147
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.05600985088910619,
+        "location_mm": [
+          -10.652556926815503,
+          -13.778025492813757,
+          -5.025912531398728
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+X"
+        ]
+      },
+      {
+        "triangles": [
+          103,
+          132
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.2575942281537311,
+        "location_mm": [
+          -9.783826079140425,
+          -12.362392832763689,
+          -4.01332467300449
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          103,
+          133
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.05892151732108096,
+        "location_mm": [
+          -9.735968852079068,
+          -12.392767564968324,
+          -3.865566057894829
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          103,
+          160
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.008487197141486262,
+        "location_mm": [
+          -9.727510639865425,
+          -12.402563965018688,
+          -3.8371032647453305
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "midpoint occluded in six orthographic views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": []
+      },
+      {
+        "triangles": [
+          106,
+          146
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.22247014507653018,
+        "location_mm": [
+          -10.444004871662871,
+          -13.899090051564489,
+          -4.474923298679374
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+X"
+        ]
+      },
+      {
+        "triangles": [
+          106,
+          152
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.45402784220622844,
+        "location_mm": [
+          -10.281725940440683,
+          -13.872127575686175,
+          -4.107002203735959
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+X"
+        ]
+      },
+      {
+        "triangles": [
+          106,
+          153
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.07042651303562608,
+        "location_mm": [
+          -10.392913634816143,
+          -13.914897610686722,
+          -4.340606784931692
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+X"
+        ]
+      },
+      {
+        "triangles": [
+          107,
+          146
+        ],
+        "shared_vertices": 0,
+        "intersection_length_mm": 0.42241757051469114,
+        "location_mm": [
+          -10.553436742385593,
+          -13.834988382805308,
+          -4.77135374767756
+        ],
+        "type": "transverse segment",
+        "intent": "overlapping component solids; internal surface removal in review copy",
+        "visible_surface_effect": "seam midpoint visible in sampled views",
+        "deformation_stability": "Intersection fails the topology gate; local numerical instability was not observed independently",
+        "visible_probe_directions": [
+          "+X"
+        ]
+      }
+    ],
+    "LeftLens": [],
+    "LeftHinge": [],
+    "Bridge": []
+  },
+  "repaired": {
+    "RightTemple": [],
+    "RightRim": [],
+    "RightNosePad": [],
+    "RightLens": [],
+    "RightHinge": [],
+    "LeftTemple": [],
+    "LeftRim": [],
+    "LeftNosePad": [],
+    "LeftLens": [],
+    "LeftHinge": [],
+    "Bridge": []
+  },
+  "visibility_method": "First opaque triangle hit within 0.01 mm of intersection midpoint, six axial views; lens transparency excluded."
+}

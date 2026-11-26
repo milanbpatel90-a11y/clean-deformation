@@ -653,8 +653,12 @@ function onResults(results) {
     const p_chin = mapLandmark(landmarks[152]);
     
     if (currentModel) {
-      // 1. Position the model at the nose bridge
-      currentModel.position.copy(p_nose);
+      currentModel.visible = false;
+      const anchors = tryOnAnchors(currentModel);
+      if (!anchors) {
+        overlayStatus.textContent = 'Try-on requires calibrated bridge and hinge landmarks';
+        return;
+      }
       
       // Calculate rotation
       const v_width = p_right.clone().sub(p_left);
@@ -668,11 +672,6 @@ function onResults(results) {
       const m_rot = new THREE.Matrix4().makeBasis(v_width, v_orthogonal_up, v_dir);
       currentModel.rotation.setFromRotationMatrix(m_rot);
       
-      const anchors = currentModel.userData.extras?.anchors;
-      if (!currentModel.userData.extras?.vto_approved || !anchors?.NoseBridge || !anchors.LeftHinge || !anchors.RightHinge) {
-        overlayStatus.textContent = 'Try-on requires calibrated bridge and hinge landmarks';
-        return;
-      }
       const hingeSpan = new THREE.Vector3(...anchors.LeftHinge)
         .distanceTo(new THREE.Vector3(...anchors.RightHinge));
       if (!(hingeSpan >= 0.08 && hingeSpan <= 0.2)) {
@@ -684,10 +683,12 @@ function onResults(results) {
       const offset = new THREE.Vector3(...anchors.NoseBridge).multiplyScalar(scale)
         .applyQuaternion(currentModel.quaternion);
       currentModel.position.copy(p_nose).sub(offset);
+      currentModel.visible = true;
 
       overlayStatus.textContent = 'Webcam Try-On active · Face tracked';
     }
   } else {
+    if (currentModel) currentModel.visible = false;
     overlayStatus.textContent = 'Webcam Try-On active · Searching for face…';
   }
 }
@@ -708,7 +709,22 @@ function mapLandmark(lm) {
   );
 }
 
+function tryOnAnchors(model) {
+  const payload = model?.userData.extras ?? model?.userData;
+  const anchors = payload?.anchors;
+  if (payload?.vto_approved !== true || payload.anchor_units !== 'm') return null;
+  for (const name of ['NoseBridge', 'LeftHinge', 'RightHinge']) {
+    if (!Array.isArray(anchors?.[name]) || anchors[name].length !== 3 ||
+        !anchors[name].every(Number.isFinite)) return null;
+  }
+  return anchors;
+}
+
 async function startTryOn() {
+  if (!tryOnAnchors(currentModel)) {
+    overlayStatus.textContent = 'Try-on requires an approved model with calibrated landmarks';
+    return;
+  }
   if (faceMesh === null) {
     faceMesh = new FaceMesh({
       locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/${file}`
@@ -723,11 +739,6 @@ async function startTryOn() {
   }
   
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({
-      video: { width: 640, height: 480, facingMode: 'user' }
-    });
-    tryOnVideo.srcObject = stream;
-    await tryOnVideo.play();
     
     const videoTexture = new THREE.VideoTexture(tryOnVideo);
     videoTexture.colorSpace = THREE.SRGBColorSpace;
@@ -745,7 +756,8 @@ async function startTryOn() {
       width: 640,
       height: 480
     });
-    tryOnCamera.start();
+    await tryOnCamera.start();
+    currentModel.visible = false;
     
     isTryOnActive = true;
     const tryonBtn = document.getElementById('tryon-btn');
@@ -777,6 +789,7 @@ function stopTryOn() {
   scene.background = new THREE.Color(0x1a1a2e);
   controls.enabled = true;
   if (currentModel) {
+    currentModel.visible = true;
     currentModel.position.set(0, 0, 0);
     currentModel.rotation.set(0, 0, 0);
     currentModel.scale.set(1, 1, 1);

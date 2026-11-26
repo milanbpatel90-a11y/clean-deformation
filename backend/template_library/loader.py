@@ -114,6 +114,16 @@ class TemplateLibrary:
             descriptor = bundle / "descriptor.json"
             if entry.get("schema_version") != 1 or not entry.get("license"):
                 raise ValueError(f"Missing production certification for {name}")
+            approval = entry.get("commercial_approval", {})
+            evidence = bundle / "rights-evidence"
+            if (not approval.get("rights_holder") or not approval.get("reviewer")
+                    or not all(approval.get(key) is True for key in
+                               ("commercial_use", "modification", "redistribution", "saas_use"))
+                    or not evidence.is_file()
+                    or hashlib.sha256(evidence.read_bytes()).hexdigest() != approval.get("evidence_sha256")
+                    or not all(entry.get(key) is True for key in
+                               ("technical_certification", "real_product_validation", "vto_validation"))):
+                raise ValueError(f"Missing rights evidence or release validation for {name}")
             for path, key in [(Path(info.glb_path), "geometry_sha256"), (descriptor, "descriptor_sha256"),
                               (bundle / "metadata.json", "metadata_sha256")]:
                 if hashlib.sha256(path.read_bytes()).hexdigest() != entry.get(key):
@@ -123,7 +133,7 @@ class TemplateLibrary:
             if (spec.get("geometry_units") != "m" or spec.get("template_name") != name
                     or spec.get("source_sha256") != entry["geometry_sha256"]
                     or not required.issubset(spec.get("safe_ranges", {}))
-                    or set(spec.get("interfaces", {})) != {"Left", "Right"}
+                    or set(spec.get("hinge_surfaces_mm", spec.get("interfaces", {}))) != {"Left", "Right"}
                     or not entry.get("geometry_version") or not entry.get("validation_passed")):
                 raise ValueError(f"Incomplete production contract for {name}")
             names.append(name)

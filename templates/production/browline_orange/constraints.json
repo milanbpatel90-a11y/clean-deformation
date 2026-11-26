@@ -10,5 +10,31 @@
     },
     "minimum_wall_thickness": 0.8
   },
-  "certified_ranges": null
+  "certified_ranges": {
+    "frame_width": [
+      140.4,
+      144
+    ],
+    "lens_width": [
+      50.7,
+      51.7
+    ],
+    "lens_height": [
+      36.8,
+      37.8
+    ],
+    "bridge_width": [
+      12,
+      22
+    ],
+    "temple_length": [
+      135,
+      160
+    ],
+    "temple_curve_angle": [
+      8.0,
+      10
+    ]
+  },
+  "combination_rule": "Only the exact verified_configurations in descriptor.json are supported"
 }

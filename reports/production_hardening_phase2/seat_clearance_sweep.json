@@ -1,0 +1,26 @@
+{
+  "groove_0.015.glb": {
+    "pairs": 2,
+    "degenerate": 0
+  },
+  "groove_0.02.glb": {
+    "pairs": 1,
+    "degenerate": 0
+  },
+  "groove_0.03.glb": {
+    "pairs": 1,
+    "degenerate": 0
+  },
+  "groove_0.035.glb": {
+    "pairs": 2,
+    "degenerate": 0
+  },
+  "groove_0.04.glb": {
+    "pairs": 1,
+    "degenerate": 0
+  },
+  "groove_0.05.glb": {
+    "pairs": 0,
+    "degenerate": 0
+  }
+}

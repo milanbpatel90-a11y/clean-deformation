@@ -5,7 +5,8 @@ const path = require('node:path');
 const deps = path.resolve('output/gltf-validation/node_modules');
 const { chromium } = require(path.join(deps, 'playwright-core'));
 const validator = require(path.join(deps, 'gltf-validator'));
-const root = path.resolve('reports/production_hardening');
+const phase2 = process.argv.includes('--phase2');
+const root = path.resolve(phase2 ? 'reports/production_hardening_phase2' : 'reports/production_hardening');
 const previews = path.join(root, 'previews');
 const three = path.join(deps, 'three');
 const html = `<style>*{margin:0}canvas{display:block}</style><script type="importmap">
@@ -38,12 +39,16 @@ window.renderView=(view)=>{
 (async () => {
   fs.mkdirSync(previews, {recursive:true});
   const files = new Map();
-  for (const name of fs.readdirSync(path.join(root, 'candidates')).filter(n=>n.endsWith('.glb'))) {
-    files.set('after_'+name, path.join(root,'candidates',name));
-    if(fs.existsSync(path.join('templates',name))) files.set('before_'+name,path.resolve('templates',name));
-  }
-  for(const name of fs.readdirSync('templates').filter(n=>n.endsWith('.glb'))) {
-    files.set('before_'+name,path.resolve('templates',name));
+  if (phase2) {
+    for (const name of fs.readdirSync(root).filter(n=>n.endsWith('.glb'))) files.set(name,path.join(root,name));
+  } else {
+    for (const name of fs.readdirSync(path.join(root, 'candidates')).filter(n=>n.endsWith('.glb'))) {
+      files.set('after_'+name, path.join(root,'candidates',name));
+      if(fs.existsSync(path.join('templates',name))) files.set('before_'+name,path.resolve('templates',name));
+    }
+    for(const name of fs.readdirSync('templates').filter(n=>n.endsWith('.glb'))) {
+      files.set('before_'+name,path.resolve('templates',name));
+    }
   }
   const results = {};
   for(const [name,file] of files) {
@@ -84,11 +89,15 @@ window.renderView=(view)=>{
         if(url.hostname !== 'viewer.local') return route.fulfill({body:'',contentType:'text/javascript',headers:{'Access-Control-Allow-Origin':'*'}});
         if(url.pathname === '/') return route.fulfill({path:path.resolve('viewer/index.html'),contentType:'text/html'});
         if(url.pathname === '/api/auth/me') return route.fulfill({json:{user:{role:'viewer',username:'local-test',display_name:'Local reviewer'},permissions:[]}});
-        if(url.pathname === '/model.glb') return route.fulfill({path:files.get('after_browline_orange.glb')});
+        if(url.pathname === '/model.glb') return route.fulfill({path:files.get(phase2 ? 'browline_combined_review.glb' : 'after_browline_orange.glb')});
         return route.fulfill({status:404,body:''});
       });
       await viewer.goto('http://viewer.local/?glb=/model.glb');
       await viewer.getByText('Loaded · Drag to rotate · Scroll to zoom',{exact:true}).waitFor();
+      if (phase2) {
+        await viewer.locator('#tryon-btn').click();
+        await viewer.getByText('Try-on requires an approved model with calibrated landmarks',{exact:true}).waitFor();
+      }
       const screenshot = path.join(previews,'viewer_'+viewport.width+'.png');
       await viewer.screenshot({path:screenshot});
       viewerChecks.push({viewport, browser:browser.version(), loaded:true, webcam:false, authenticated_profile:'fixture'});

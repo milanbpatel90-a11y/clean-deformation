@@ -1,0 +1,16 @@
+{
+  "135": true,
+  "140": true,
+  "145": true,
+  "150": true,
+  "native": true,
+  "combined": true,
+  "combined_all": true,
+  "frame_width": true,
+  "lens_width": true,
+  "lens_height": true,
+  "bridge_width": true,
+  "temple_curve_angle": true,
+  "minimum": true,
+  "maximum": true
+}

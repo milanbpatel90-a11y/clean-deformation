@@ -1,0 +1,10 @@
+{
+  "Left": {
+    "self_pairs": 0,
+    "degenerate": 0
+  },
+  "Right": {
+    "self_pairs": 2,
+    "degenerate": 0
+  }
+}

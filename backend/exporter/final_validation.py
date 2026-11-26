@@ -1,11 +1,13 @@
 """Independently measure the world-space geometry reloaded from serialized GLB."""
 from io import BytesIO
+from fractions import Fraction
 
 import numpy as np
 import trimesh
 from shapely.geometry import MultiPoint, Polygon
 
 from backend.deformer.scene import prepare_scene
+from backend.deformer.interface_geometry import arc_length, lens_seating, temple_centerline
 
 
 def validate_bytes(data, expected, target, interfaces=None):
@@ -56,11 +58,29 @@ def validate_bytes(data, expected, target, interfaces=None):
         for name, mesh in scene.geometry.items():
             if getattr(mesh.visual, "material", None) is None:
                 raise ValueError(f"{name}: missing material")
-        validate_intersections(scene)
+        contacts = {frozenset((side+"Hinge",side+part)) for side in ("Left","Right")
+                    if actual.get(side.lower()+"_hinge_contacts_verified") for part in ("Rim","Temple")}
+        validate_intersections(scene, contacts)
     return actual
 
 
-def validate_intersections(scene):
+def triangles_intersect(a, b):
+    """Exact separating-axis test for binary GLB vertices, including coplanar triangles."""
+    a, b = [np.array([[Fraction(float(x)) for x in p] for p in tri], dtype=object) for tri in (a,b)]
+    ea, eb = (np.roll(tri,-1,axis=0)-tri for tri in (a,b))
+    def cross(u,v):
+        return np.array([u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]])
+    na, nb = cross(ea[0],ea[1]), cross(eb[0],eb[1])
+    axes = [na,nb] + [cross(u,v) for u in ea for v in eb]
+    axes.extend(cross(normal,edge) for normal,edges in ((na,ea),(nb,eb)) for edge in edges)
+    for axis in axes:
+        pa, pb = a@axis, b@axis
+        if max(pa)<min(pb) or max(pb)<min(pa):
+            return False
+    return True
+
+
+def validate_intersections(scene, measured_contacts=()):
     """Reject intersecting triangles in each component and between components."""
     try:
         import open3d as o3d
@@ -72,10 +92,11 @@ def validate_intersections(scene):
         welded.merge_vertices(merge_tex=True, merge_norm=True, digits_vertex=9)
         surface = o3d.geometry.TriangleMesh(o3d.utility.Vector3dVector(welded.vertices),
                                             o3d.utility.Vector3iVector(welded.faces))
-        if surface.is_self_intersecting():
-            raise ValueError(f"{name}: self-intersecting triangles")
+        for first,second in np.asarray(surface.get_self_intersecting_triangles()):
+            if triangles_intersect(welded.triangles[first],welded.triangles[second]):
+                raise ValueError(f"{name}: self-intersecting triangles {first}, {second}")
         for other_name, other in parts:
-            if surface.is_intersecting(other):
+            if frozenset((name, other_name)) not in measured_contacts and surface.is_intersecting(other):
                 raise ValueError(f"Uncertified contact between {other_name} and {name}")
         parts.append((name, surface))
 
@@ -88,12 +109,39 @@ def validate_interfaces(scene, target, contract):
     for side in ("Left", "Right"):
         try:
             rules = contract[side]
+            if side+"Rim" in scene.geometry:
+                rim, glass = (scene.geometry[side+part].copy() for part in ("Rim","Lens"))
+                for part in (rim,glass):
+                    part.apply_scale(1000)
+                seat_metrics = lens_seating(rim,glass)
+                if (seat_metrics["gap_mm"] > .10 or seat_metrics["overlap_mm"] > 1.25
+                        or seat_metrics["depth_samples"] != seat_metrics["samples"]
+                        or seat_metrics["max_depth_gap_mm"] > .10 or seat_metrics["max_insertion_mm"] > .005):
+                    raise ValueError(f"{side}: independent rim seating outside tolerance: {seat_metrics}")
+                actual[side.lower()+"_seat"] = seat_metrics
             def points(binding):
                 mesh = scene.geometry[binding["part"]]
                 idx = np.asarray(binding["vertices"])
                 if idx.ndim != 1 or not len(idx) or idx.dtype.kind not in "iu" or idx.min() < 0 or idx.max() >= len(mesh.vertices):
                     raise ValueError(f"{side}: invalid calibrated vertex binding")
                 return mesh.vertices[idx] * 1000
+            if rules.get("method") == "machined_groove_v1":
+                if side.lower()+"_seat" not in actual:
+                    raise ValueError(f"{side}: missing measured groove")
+                bindings = rules["contact"]
+                def bound(key):
+                    binding = bindings[key]
+                    return np.asarray(binding["weights"]) @ points(binding)
+                gaps = [np.linalg.norm(bound(key)-bound(key+"_hardware")) for key in ("rim","arm")]
+                arm = scene.geometry[side+"Temple"].copy()
+                arm.apply_scale(1000)
+                pivot = scene.geometry[side+"Hinge"].bounds.mean(0)*1000
+                length = arc_length(temple_centerline(arm,96,pivot))
+                if not np.isfinite([length,*gaps]).all() or max(gaps) > .5 or abs(length-target.temple_length)>1:
+                    raise ValueError(f"{side}: failed physical length or fixed hinge bindings ({length}, {gaps})")
+                actual.update({side.lower()+"_hinge_contacts_verified":True,side.lower()+"_hinge_drift":float(max(gaps)),
+                               side.lower()+"_temple_length":length})
+                continue
             centers = np.array([points(group).mean(0) for group in rules["temple_sections"]])
             if len(centers) < 3:
                 raise ValueError(f"{side}: temple centerline requires at least three cross sections")

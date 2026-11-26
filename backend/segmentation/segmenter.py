@@ -20,7 +20,6 @@ _CANDIDATE_PATHS = [
     os.environ.get("DEFIRM_YOLO_MODEL"),
     _PROJECT_ROOT / "models" / "best.pt",
     _PROJECT_ROOT / "models" / "glasses_seg.pt",
-    _PROJECT_ROOT / "yolov8n-seg.pt",
     _PROJECT_ROOT / "runs" / "segment" / "train" / "weights" / "best.pt",
 ]
 
@@ -53,7 +52,13 @@ class GlassesSegmenter:
 
         resolved = Path(model_path).expanduser() if model_path else _find_model()
         if resolved and resolved.is_file():
-            self._model = YOLO(str(resolved))
+            model = YOLO(str(resolved))
+            labels = set(model.names.values())
+            if model.task != "segment" or not (labels == {"eyewear"} or
+                    {"left_lens", "right_lens", "bridge"} <= labels <=
+                    {"eyewear_rim", "rim", "temple", "eyewear_temple", "left_lens", "right_lens", "nose_pad", "bridge"}):
+                raise ValueError(f"Unsupported eyewear segmentation schema in {resolved}")
+            self._model = model
             self.model_type = f"yolo:{resolved.name}"
 
     def segment(self, image: np.ndarray) -> dict[str, np.ndarray]:
@@ -86,13 +91,13 @@ class GlassesSegmenter:
         """
         if image is None or image.size == 0 or image.ndim != 3:
             raise ValueError("segment_detailed expects a non-empty BGR image.")
-        if self._model is None:
+        if self._model is None or set(self._model.names.values()) == {"eyewear"}:
             return {"model_type": self.model_type, "masks": {}, "detections": [], "semantic_model_available": False}
         names = {0: "rim", 1: "temple", 2: "bridge", 3: "left_lens", 4: "right_lens", 5: "nose_pad"}
         height, width = image.shape[:2]
         masks: dict[str, np.ndarray] = {}
         detections: list[dict] = []
-        for result in self._model(image, verbose=False):
+        for result in self._model(image, verbose=False, retina_masks=True):
             if result.masks is None or result.boxes is None:
                 continue
             for index, box in enumerate(result.boxes):
@@ -108,8 +113,9 @@ class GlassesSegmenter:
                 coords = box.xyxy[0].detach().cpu().numpy().tolist()
                 x1, y1, x2, y2 = [int(round(v)) for v in coords]
                 raw = result.masks.data[index].detach().cpu().numpy().astype(np.float32)
-                resized = cv2.resize(raw, (width, height), interpolation=cv2.INTER_LINEAR)
-                binary = (resized > 0.5).astype(np.uint8) * 255
+                if raw.shape != (height, width):
+                    raise ValueError("Eyewear mask does not match the source image")
+                binary = (raw > 0.5).astype(np.uint8) * 255
                 if not binary.any():
                     continue
                 masks[class_name] = cv2.bitwise_or(masks[class_name], binary) if class_name in masks else binary
@@ -120,7 +126,7 @@ class GlassesSegmenter:
         return {"model_type": self.model_type, "masks": masks, "detections": detections, "semantic_model_available": True}
 
     def _segment_yolo(self, image: np.ndarray) -> dict[str, np.ndarray]:
-        results = self._model(image, verbose=False)
+        results = self._model(image, verbose=False, retina_masks=True)
         h, w = image.shape[:2]
         mask = np.zeros((h, w), dtype=np.uint8)
         detections = 0

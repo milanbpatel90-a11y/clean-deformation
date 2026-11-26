@@ -1,0 +1,83 @@
+[
+  {
+    "reference": "glasses sample/000407_f_3.avif",
+    "views": [
+      "glasses sample/000407_f_3.avif",
+      "glasses sample/w=426,h=426 (1).avif",
+      "glasses sample/w=426,h=426 (3).avif"
+    ]
+  },
+  {
+    "reference": "glasses sample/31-m1948_f_1.avif",
+    "views": [
+      "glasses sample/31-m1948_f_1.avif",
+      "glasses sample/w=426,h=426 (4).avif",
+      "glasses sample/w=426,h=426 (5).avif"
+    ]
+  },
+  {
+    "reference": "sample glasses/51L65M5m2iL._SX679_ - Copy.jpg",
+    "views": [
+      "sample glasses/51L65M5m2iL._SX679_ - Copy.jpg",
+      "sample glasses/51D+w12It+L._SX679_ - Copy.jpg",
+      "sample glasses/51WJ1ZSyfHL._SX679_ - Copy.jpg",
+      "sample glasses/615bx9RiqdL._SX679_.jpg"
+    ],
+    "reference_dimensions_mm": {
+      "frame_width": 135,
+      "lens_width": 50,
+      "lens_height": 45,
+      "bridge_width": 18,
+      "temple_length": 140
+    },
+    "dimension_source": "61T3HqpGHkL._SX679_.jpg"
+  },
+  {
+    "reference": "sample glasses/IMG-20250930-WA0004.jpg",
+    "views": [
+      "sample glasses/IMG-20250930-WA0004.jpg",
+      "sample glasses/IMG-20250930-WA0001.jpg",
+      "sample glasses/IMG-20250930-WA0002.jpg",
+      "sample glasses/IMG-20250930-WA0003.jpg"
+    ]
+  },
+  {
+    "reference": "sample glasses/sample glasses/gettyimages-1001136408-1024x1024.jpg",
+    "views": [
+      "sample glasses/sample glasses/gettyimages-1001136408-1024x1024.jpg"
+    ]
+  },
+  {
+    "reference": "sample glasses/sample glasses/gettyimages-1390487574-2048x2048.jpg",
+    "views": [
+      "sample glasses/sample glasses/gettyimages-1390487574-2048x2048.jpg",
+      "sample glasses/sample glasses/gettyimages-1390487577-612x612.jpg",
+      "sample glasses/sample glasses/gettyimages-1390487578-612x612.jpg",
+      "sample glasses/sample glasses/gettyimages-1390487581-612x612.jpg"
+    ]
+  },
+  {
+    "reference": "sample glasses/sample glasses/gettyimages-1428444549-1024x1024.jpg",
+    "views": [
+      "sample glasses/sample glasses/gettyimages-1428444549-1024x1024.jpg"
+    ]
+  },
+  {
+    "reference": "sample glasses/sample glasses/gettyimages-171347796-1024x1024.jpg",
+    "views": [
+      "sample glasses/sample glasses/gettyimages-171347796-1024x1024.jpg"
+    ]
+  },
+  {
+    "reference": "sample glasses/sample glasses/gettyimages-2232799711-1024x1024.jpg",
+    "views": [
+      "sample glasses/sample glasses/gettyimages-2232799711-1024x1024.jpg"
+    ]
+  },
+  {
+    "reference": "sample glasses/sample glasses/gettyimages-672448992-1024x1024.jpg",
+    "views": [
+      "sample glasses/sample glasses/gettyimages-672448992-1024x1024.jpg"
+    ]
+  }
+]

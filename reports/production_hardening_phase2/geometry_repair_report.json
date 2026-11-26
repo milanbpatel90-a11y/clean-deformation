@@ -1,0 +1,334 @@
+{
+  "source_sha256": "2e6fd98662fc6249210fecb94780b64fd8f38201e9f7896da1bfdac0d8f738bf",
+  "repaired_sha256": "346866752354e63bf425c3e06c88f2a3978b5e694061beb2af9e386dc6d37241",
+  "metrics": {
+    "RightTemple": {
+      "faces": [
+        332,
+        332
+      ],
+      "max_bounds_change_mm": 0.0,
+      "materials": [
+        "Deformation_Frame_Default",
+        "Deformation_Frame_Default"
+      ],
+      "uv_present": [
+        false,
+        false
+      ],
+      "nonfinite": 0,
+      "degenerate": 0
+    },
+    "RightRim": {
+      "faces": [
+        616,
+        662
+      ],
+      "max_bounds_change_mm": 3.725290298461914e-06,
+      "materials": [
+        "Deformation_Frame_Default",
+        "Deformation_Frame_Default"
+      ],
+      "uv_present": [
+        false,
+        false
+      ],
+      "nonfinite": 0,
+      "degenerate": 0
+    },
+    "RightNosePad": {
+      "faces": [
+        356,
+        422
+      ],
+      "max_bounds_change_mm": 3.725290298461914e-06,
+      "materials": [
+        "Deformation_Hardware_Default",
+        "Deformation_Hardware_Default"
+      ],
+      "uv_present": [
+        false,
+        false
+      ],
+      "nonfinite": 0,
+      "degenerate": 0
+    },
+    "RightLens": {
+      "faces": [
+        256,
+        256
+      ],
+      "max_bounds_change_mm": 0.0,
+      "materials": [
+        "Deformation_Lens_Default",
+        "Deformation_Lens_Default"
+      ],
+      "uv_present": [
+        false,
+        false
+      ],
+      "nonfinite": 0,
+      "degenerate": 0
+    },
+    "RightHinge": {
+      "faces": [
+        64,
+        64
+      ],
+      "max_bounds_change_mm": 0.0,
+      "materials": [
+        "Deformation_Hardware_Default",
+        "Deformation_Hardware_Default"
+      ],
+      "uv_present": [
+        false,
+        false
+      ],
+      "nonfinite": 0,
+      "degenerate": 0
+    },
+    "LeftTemple": {
+      "faces": [
+        332,
+        332
+      ],
+      "max_bounds_change_mm": 0.0,
+      "materials": [
+        "Deformation_Frame_Default",
+        "Deformation_Frame_Default"
+      ],
+      "uv_present": [
+        false,
+        false
+      ],
+      "nonfinite": 0,
+      "degenerate": 0
+    },
+    "LeftRim": {
+      "faces": [
+        616,
+        660
+      ],
+      "max_bounds_change_mm": 3.725290298461914e-06,
+      "materials": [
+        "Deformation_Frame_Default",
+        "Deformation_Frame_Default"
+      ],
+      "uv_present": [
+        false,
+        false
+      ],
+      "nonfinite": 0,
+      "degenerate": 0
+    },
+    "LeftNosePad": {
+      "faces": [
+        356,
+        422
+      ],
+      "max_bounds_change_mm": 3.725290298461914e-06,
+      "materials": [
+        "Deformation_Hardware_Default",
+        "Deformation_Hardware_Default"
+      ],
+      "uv_present": [
+        false,
+        false
+      ],
+      "nonfinite": 0,
+      "degenerate": 0
+    },
+    "LeftLens": {
+      "faces": [
+        256,
+        256
+      ],
+      "max_bounds_change_mm": 0.0,
+      "materials": [
+        "Deformation_Lens_Default",
+        "Deformation_Lens_Default"
+      ],
+      "uv_present": [
+        false,
+        false
+      ],
+      "nonfinite": 0,
+      "degenerate": 0
+    },
+    "LeftHinge": {
+      "faces": [
+        64,
+        64
+      ],
+      "max_bounds_change_mm": 0.0,
+      "materials": [
+        "Deformation_Hardware_Default",
+        "Deformation_Hardware_Default"
+      ],
+      "uv_present": [
+        false,
+        false
+      ],
+      "nonfinite": 0,
+      "degenerate": 0
+    },
+    "Bridge": {
+      "faces": [
+        104,
+        104
+      ],
+      "max_bounds_change_mm": 0.0,
+      "materials": [
+        "Deformation_Frame_Default",
+        "Deformation_Frame_Default"
+      ],
+      "uv_present": [
+        false,
+        false
+      ],
+      "nonfinite": 0,
+      "degenerate": 0
+    }
+  },
+  "pairs_before": 115,
+  "pairs_after": 0,
+  "final_seated_review": {
+    "sha256": "fffb8ba18cae4ddaf5607e17ee404bbb1f68662eb0ab0aa0091cf0a4014e95ab",
+    "previous_draft_preserved_at": "reports/production_hardening/candidates/browline_orange.glb",
+    "part_comparison": {
+      "RightTemple": {
+        "max_bounds_change_mm": 0.0,
+        "vertex_position_set_preserved": true,
+        "material_names": [
+          "Deformation_Frame_Default",
+          "Deformation_Frame_Default"
+        ],
+        "uv_present": [
+          false,
+          false
+        ]
+      },
+      "RightRim": {
+        "max_bounds_change_mm": 5.587935447692871e-06,
+        "vertex_position_set_preserved": false,
+        "material_names": [
+          "Deformation_Frame_Default",
+          "Deformation_Frame_Default"
+        ],
+        "uv_present": [
+          false,
+          false
+        ]
+      },
+      "RightNosePad": {
+        "max_bounds_change_mm": 3.725290298461914e-06,
+        "vertex_position_set_preserved": false,
+        "material_names": [
+          "Deformation_Hardware_Default",
+          "Deformation_Hardware_Default"
+        ],
+        "uv_present": [
+          false,
+          false
+        ]
+      },
+      "RightLens": {
+        "max_bounds_change_mm": 0.0,
+        "vertex_position_set_preserved": true,
+        "material_names": [
+          "Deformation_Lens_Default",
+          "Deformation_Lens_Default"
+        ],
+        "uv_present": [
+          false,
+          false
+        ]
+      },
+      "RightHinge": {
+        "max_bounds_change_mm": 0.0,
+        "vertex_position_set_preserved": true,
+        "material_names": [
+          "Deformation_Hardware_Default",
+          "Deformation_Hardware_Default"
+        ],
+        "uv_present": [
+          false,
+          false
+        ]
+      },
+      "LeftTemple": {
+        "max_bounds_change_mm": 0.0,
+        "vertex_position_set_preserved": true,
+        "material_names": [
+          "Deformation_Frame_Default",
+          "Deformation_Frame_Default"
+        ],
+        "uv_present": [
+          false,
+          false
+        ]
+      },
+      "LeftRim": {
+        "max_bounds_change_mm": 5.587935447692871e-06,
+        "vertex_position_set_preserved": false,
+        "material_names": [
+          "Deformation_Frame_Default",
+          "Deformation_Frame_Default"
+        ],
+        "uv_present": [
+          false,
+          false
+        ]
+      },
+      "LeftNosePad": {
+        "max_bounds_change_mm": 3.725290298461914e-06,
+        "vertex_position_set_preserved": false,
+        "material_names": [
+          "Deformation_Hardware_Default",
+          "Deformation_Hardware_Default"
+        ],
+        "uv_present": [
+          false,
+          false
+        ]
+      },
+      "LeftLens": {
+        "max_bounds_change_mm": 0.0,
+        "vertex_position_set_preserved": true,
+        "material_names": [
+          "Deformation_Lens_Default",
+          "Deformation_Lens_Default"
+        ],
+        "uv_present": [
+          false,
+          false
+        ]
+      },
+      "LeftHinge": {
+        "max_bounds_change_mm": 0.0,
+        "vertex_position_set_preserved": true,
+        "material_names": [
+          "Deformation_Hardware_Default",
+          "Deformation_Hardware_Default"
+        ],
+        "uv_present": [
+          false,
+          false
+        ]
+      },
+      "Bridge": {
+        "max_bounds_change_mm": 0.0,
+        "vertex_position_set_preserved": true,
+        "material_names": [
+          "Deformation_Frame_Default",
+          "Deformation_Frame_Default"
+        ],
+        "uv_present": [
+          false,
+          false
+        ]
+      }
+    },
+    "independently_checked_export_cases": 14
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "native": {
+    "Left": {
+      "gap_mm": 0.0,
+      "overlap_mm": 0.9493256586285924,
+      "aperture_area_mm2": 1440.1827343927955,
+      "samples": 256,
+      "depth_samples": 256,
+      "max_depth_gap_mm": 0.018981000000000137,
+      "max_insertion_mm": 0.0
+    },
+    "Right": {
+      "gap_mm": 0.0,
+      "overlap_mm": 0.9535400763039603,
+      "aperture_area_mm2": 1440.1828399049673,
+      "samples": 256,
+      "depth_samples": 256,
+      "max_depth_gap_mm": 0.03788190000000036,
+      "max_insertion_mm": 0.0
+    }
+  },
+  "combined": {
+    "Left": {
+      "gap_mm": 0.0,
+      "overlap_mm": 0.9492736911471906,
+      "aperture_area_mm2": 1439.904465500513,
+      "samples": 256,
+      "depth_samples": 256,
+      "max_depth_gap_mm": 0.01898069999999974,
+      "max_insertion_mm": 0.0
+    },
+    "Right": {
+      "gap_mm": 0.0,
+      "overlap_mm": 0.9536314711668779,
+      "aperture_area_mm2": 1439.904538078398,
+      "samples": 256,
+      "depth_samples": 256,
+      "max_depth_gap_mm": 0.03788249999999982,
+      "max_insertion_mm": 0.0
+    }
+  },
+  "combined_all": {
+    "Left": {
+      "gap_mm": 0.0,
+      "overlap_mm": 0.9737404176089031,
+      "aperture_area_mm2": 1508.2026959459984,
+      "samples": 256,
+      "depth_samples": 256,
+      "max_depth_gap_mm": 0.01896679999999984,
+      "max_insertion_mm": 0.0
+    },
+    "Right": {
+      "gap_mm": 0.0,
+      "overlap_mm": 0.9818584927481266,
+      "aperture_area_mm2": 1508.202774679422,
+      "samples": 256,
+      "depth_samples": 256,
+      "max_depth_gap_mm": 0.037880699999999656,
+      "max_insertion_mm": 0.0
+    }
+  },
+  "frame_width": {
+    "Left": {
+      "gap_mm": 0.0,
+      "overlap_mm": 0.9492832886082069,
+      "aperture_area_mm2": 1439.903132845748,
+      "samples": 256,
+      "depth_samples": 256,
+      "max_depth_gap_mm": 0.018981000000000137,
+      "max_insertion_mm": 0.0
+    },
+    "Right": {
+      "gap_mm": 0.0,
+      "overlap_mm": 0.953603072453797,
+      "aperture_area_mm2": 1439.9032053923522,
+      "samples": 256,
+      "depth_samples": 256,
+      "max_depth_gap_mm": 0.037882599999999655,
+      "max_insertion_mm": 0.0
+    }
+  },
+  "lens_width": {
+    "Left": {
+      "gap_mm": 0.0,
+      "overlap_mm": 0.9527419714018037,
+      "aperture_area_mm2": 1468.3016636237635,
+      "samples": 256,
+      "depth_samples": 256,
+      "max_depth_gap_mm": 0.018904299999999985,
+      "max_insertion_mm": 0.0
+    },
+    "Right": {
+      "gap_mm": 0.0,
+      "overlap_mm": 0.9475016292684315,
+      "aperture_area_mm2": 1468.3017354284286,
+      "samples": 256,
+      "depth_samples": 256,
+      "max_depth_gap_mm": 0.037889199999999956,
+      "max_insertion_mm": 0.0
+    }
+  },
+  "lens_height": {
+    "Left": {
+      "gap_mm": 0.0,
+      "overlap_mm": 0.9700804113202847,
+      "aperture_area_mm2": 1479.0303762161714,
+      "samples": 256,
+      "depth_samples": 256,
+      "max_depth_gap_mm": 0.018916600000000283,
+      "max_insertion_mm": 0.0
+    },
+    "Right": {
+      "gap_mm": 0.0,
+      "overlap_mm": 0.9795964188269127,
+      "aperture_area_mm2": 1479.0304557116406,
+      "samples": 256,
+      "depth_samples": 256,
+      "max_depth_gap_mm": 0.03787439999999975,
+      "max_insertion_mm": 0.0
+    }
+  },
+  "bridge_width": {
+    "Left": {
+      "gap_mm": 0.0,
+      "overlap_mm": 0.9492910189850903,
+      "aperture_area_mm2": 1439.9020266592067,
+      "samples": 256,
+      "depth_samples": 256,
+      "max_depth_gap_mm": 0.01898130000000009,
+      "max_insertion_mm": 0.0
+    },
+    "Right": {
+      "gap_mm": 0.0,
+      "overlap_mm": 0.9535801984088058,
+      "aperture_area_mm2": 1439.902099179846,
+      "samples": 256,
+      "depth_samples": 256,
+      "max_depth_gap_mm": 0.037882699999999936,
+      "max_insertion_mm": 0.0
+    }
+  },
+  "temple_curve_angle": {
+    "Left": {
+      "gap_mm": 0.0,
+      "overlap_mm": 0.9493256586285924,
+      "aperture_area_mm2": 1440.1827343927955,
+      "samples": 256,
+      "depth_samples": 256,
+      "max_depth_gap_mm": 0.018981000000000137,
+      "max_insertion_mm": 0.0
+    },
+    "Right": {
+      "gap_mm": 0.0,
+      "overlap_mm": 0.9535400763039603,
+      "aperture_area_mm2": 1440.1828399049673,
+      "samples": 256,
+      "depth_samples": 256,
+      "max_depth_gap_mm": 0.03788190000000036,
+      "max_insertion_mm": 0.0
+    }
+  },
+  "135": {
+    "Left": {
+      "gap_mm": 0.0,
+      "overlap_mm": 0.9493256586285924,
+      "aperture_area_mm2": 1440.1827343927955,
+      "samples": 256,
+      "depth_samples": 256,
+      "max_depth_gap_mm": 0.018981000000000137,
+      "max_insertion_mm": 0.0
+    },
+    "Right": {
+      "gap_mm": 0.0,
+      "overlap_mm": 0.9535400763039603,
+      "aperture_area_mm2": 1440.1828399049673,
+      "samples": 256,
+      "depth_samples": 256,
+      "max_depth_gap_mm": 0.03788190000000036,
+      "max_insertion_mm": 0.0
+    }
+  },
+  "140": {
+    "Left": {
+      "gap_mm": 0.0,
+      "overlap_mm": 0.9493256586285924,
+      "aperture_area_mm2": 1440.1827343927955,
+      "samples": 256,
+      "depth_samples": 256,
+      "max_depth_gap_mm": 0.018981000000000137,
+      "max_insertion_mm": 0.0
+    },
+    "Right": {
+      "gap_mm": 0.0,
+      "overlap_mm": 0.9535400763039603,
+      "aperture_area_mm2": 1440.1828399049673,
+      "samples": 256,
+      "depth_samples": 256,
+      "max_depth_gap_mm": 0.03788190000000036,
+      "max_insertion_mm": 0.0
+    }
+  },
+  "145": {
+    "Left": {
+      "gap_mm": 0.0,
+      "overlap_mm": 0.9493256586285924,
+      "aperture_area_mm2": 1440.1827343927955,
+      "samples": 256,
+      "depth_samples": 256,
+      "max_depth_gap_mm": 0.018981000000000137,
+      "max_insertion_mm": 0.0
+    },
+    "Right": {
+      "gap_mm": 0.0,
+      "overlap_mm": 0.9535400763039603,
+      "aperture_area_mm2": 1440.1828399049673,
+      "samples": 256,
+      "depth_samples": 256,
+      "max_depth_gap_mm": 0.03788190000000036,
+      "max_insertion_mm": 0.0
+    }
+  },
+  "150": {
+    "Left": {
+      "gap_mm": 0.0,
+      "overlap_mm": 0.9493256586285924,
+      "aperture_area_mm2": 1440.1827343927955,
+      "samples": 256,
+      "depth_samples": 256,
+      "max_depth_gap_mm": 0.018981000000000137,
+      "max_insertion_mm": 0.0
+    },
+    "Right": {
+      "gap_mm": 0.0,
+      "overlap_mm": 0.9535400763039603,
+      "aperture_area_mm2": 1440.1828399049673,
+      "samples": 256,
+      "depth_samples": 256,
+      "max_depth_gap_mm": 0.03788190000000036,
+      "max_insertion_mm": 0.0
+    }
+  },
+  "minimum": {
+    "Left": {
+      "gap_mm": 0.0,
+      "overlap_mm": 0.9492738456658854,
+      "aperture_area_mm2": 1439.904483017629,
+      "samples": 256,
+      "depth_samples": 256,
+      "max_depth_gap_mm": 0.018981000000000137,
+      "max_insertion_mm": 0.0
+    },
+    "Right": {
+      "gap_mm": 0.0,
+      "overlap_mm": 0.9536316095976055,
+      "aperture_area_mm2": 1439.9045493073086,
+      "samples": 256,
+      "depth_samples": 256,
+      "max_depth_gap_mm": 0.03788290000000005,
+      "max_insertion_mm": 0.0
+    }
+  },
+  "maximum": {
+    "Left": {
+      "gap_mm": 0.0,
+      "overlap_mm": 0.9493136654432238,
+      "aperture_area_mm2": 1439.8986437804322,
+      "samples": 256,
+      "depth_samples": 256,
+      "max_depth_gap_mm": 0.018982400000000066,
+      "max_insertion_mm": 0.0
+    },
+    "Right": {
+      "gap_mm": 0.0,
+      "overlap_mm": 0.9535137846440483,
+      "aperture_area_mm2": 1439.8987118670234,
+      "samples": 256,
+      "depth_samples": 256,
+      "max_depth_gap_mm": 0.037883200000000006,
+      "max_insertion_mm": 0.0
+    }
+  }
+}

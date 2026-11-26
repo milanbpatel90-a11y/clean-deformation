@@ -79,7 +79,7 @@ class GLBExporter:
             "defirmation": metadata.to_dict(),
             "anchors": anchors,
             "anchor_units": "m",
-            "vto_approved": True,
+            "vto_approved": scene.metadata.get("vto_approved") is True,
         }
         scene.metadata = scene.metadata or {}
         scene.metadata["extras"] = payload
@@ -100,7 +100,7 @@ class GLBExporter:
             **metadata.to_dict(),
             "anchors": anchors,
             "anchor_units": "m",
-            "vto_approved": True,
+            "vto_approved": scene is not None and scene.metadata.get("vto_approved") is True,
         }
         if scene is not None:
             for key in ("requested_measurements", "constrained_target_measurements", "actual_final_measurements"):

@@ -30,7 +30,14 @@ def browline_case(info, values, *, export_sample=True):
     ctx, quality = MeshDeformer(scene, info.dimensions).deform(ctx)
     candidate_path = REPORT / "candidates" / (info.name + ".glb")
     sample = None
-    if export_sample and candidate_path.exists() and values["frame_width"] != info.dimensions.frame_width:
+    if export_sample and descriptor.raw.get("hinge_surfaces_mm") and values["frame_width"] != info.dimensions.frame_width:
+        candidate = ctx.template_scene.copy()
+        candidate.apply_scale(.001)
+        candidate.metadata = {"review_only":True,"coordinate_units":"m"}
+        sample = candidate_path.with_stem(info.name + "_deformed")
+        candidate.export(sample, include_normals=True)
+        np.testing.assert_allclose(trimesh.load_scene(sample).bounds, candidate.bounds, atol=1e-7)
+    elif export_sample and candidate_path.exists() and values["frame_width"] != info.dimensions.frame_width:
         candidate = prepare_scene(trimesh.load_scene(candidate_path, process=False))
         bridge = ctx.original_vertices["Bridge"]
         origin = (bridge.min(0) + bridge.max(0)) / 2
@@ -64,13 +71,13 @@ def main():
     profile.enable()
     info = TemplateLibrary().load("browline_orange")
     native = info.dimensions.model_dump()
-    for label, changes in [("native", {}), ("combined", {"frame_width": 144, "temple_length": 145})]:
+    for label, changes in [("native", {}), ("combined", {"frame_width": 144, "temple_length": 145, "temple_curve_angle": 10})]:
         start = time.perf_counter()
         row = browline_case(info, native | changes)
         row["elapsed_s"] = time.perf_counter() - start
         result["browline_" + label] = row
     for dimension in ("frame_width", "lens_width", "lens_height", "bridge_width", "temple_length", "temple_curve_angle"):
-        values = native | {dimension: native[dimension] + 1}
+        values = native | {dimension: 145 if dimension=="temple_length" else native[dimension] + 1}
         start = time.perf_counter()
         row = browline_case(info, values, export_sample=False)
         row["elapsed_s"] = time.perf_counter() - start

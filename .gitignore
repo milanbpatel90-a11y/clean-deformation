@@ -23,6 +23,7 @@ data/*.sqlite3
 data/*.db
 
 # Logs and temporary files
+!reports/production_hardening_phase2/*.glb
 *.log
 *.tmp
 
