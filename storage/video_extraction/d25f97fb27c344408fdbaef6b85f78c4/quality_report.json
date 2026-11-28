@@ -1,0 +1,15 @@
+{
+  "selected_views": [],
+  "missing_views": [
+    "front",
+    "front_left_45",
+    "front_right_45",
+    "side_left",
+    "side_right",
+    "top"
+  ],
+  "warnings": [
+    "No candidate frame passed detection/quality checks. Try a brighter, steadier recording."
+  ],
+  "frames": []
+}

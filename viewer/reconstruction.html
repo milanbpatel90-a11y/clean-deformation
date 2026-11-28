@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Internal product reconstruction</title>
+<style>body{max-width:48rem;margin:auto;padding:1rem;font:1rem/1.5 system-ui}label{display:block;margin:.7rem 0}input,select,button{font:inherit}output{display:block;white-space:pre-wrap}fieldset{margin:1rem 0}</style>
+<h1>Internal product reconstruction</h1><a href="/viewer/">Merchant viewer</a>
+<form id="upload"><fieldset><legend>Product references (front plus up to four optional views)</legend><div id="photos"></div>
+<label><input type="checkbox" required> I am authorized to process these photographs for internal review.</label></fieldset><button>Submit references</button></form>
+<p><output id="status" aria-live="polite"></output></p><button id="refresh" hidden>Refresh status</button> <button id="cancel" hidden>Cancel job</button>
+<form id="confirm" hidden><fieldset><legend>Verify against the physical product</legend><div id="dims"></div>
+<label>Family <select name="family"><option>geometric</option><option>browline</option><option>round</option><option>aviator</option><option>rectangle</option><option>rimless</option></select></label>
+<label>Material <select name="material"><option>metal</option><option>plastic</option><option>acetate</option><option>titanium</option><option>mixed</option></select></label>
+<label>Frame color <input name="frame_color" type="color" value="#ae8582"></label>
+<label>Rim thickness (optional mm) <input name="rim_thickness" type="number" min=".1" step=".01"></label>
+<label><input type="checkbox" required> I verified all five physical dimensions.</label></fieldset><button>Generate private review model</button></form>
+<a id="preview" hidden>Open validated model in viewer</a>
+<script>
+const by=id=>document.getElementById(id),views=['front','left_side','right_side','top','left_quarter','right_quarter'];
+const fields=['frame_width','lens_width','lens_height','bridge_width','temple_length'];
+for(const v of views){const label=document.createElement('label'),input=document.createElement('input');input.type='file';input.accept='image/*';input.name=v;input.required=v==='front';label.append(v.replace('_',' ')+' ',input);by('photos').append(label);}
+for(const f of fields){const label=document.createElement('label'),input=document.createElement('input');input.name=f;input.type='number';input.min='.1';input.step='.01';input.required=true;label.append(f.replace('_',' ')+' (mm) ',input);by('dims').append(label);}
+let id=sessionStorage.getItem('reviewJob'),key=crypto.randomUUID(),timer;
+by('upload').onchange=()=>{key=crypto.randomUUID();};
+async function api(url,options={}){const cookie=document.cookie.split('; ').find(v=>v.startsWith('defirmation_csrf='));const res=await fetch(url,{...options,headers:{'X-CSRF-Token':cookie?decodeURIComponent(cookie.slice(cookie.indexOf('=')+1)):'',...options.headers}});const value=await res.json();if(!res.ok)throw Error(typeof value.detail==='string'?value.detail:JSON.stringify(value.detail));return value;}
+function showError(e){by('status').textContent=e.message;}
+async function poll(){clearTimeout(timer);if(!id)return;const job=await api('/api/reconstruction/'+id);by('refresh').hidden=false;
+const m=job.result.measurements,lines=[job.state.replaceAll('_',' ')];
+if(job.error) lines.push(job.error.code);
+if(m){lines.push('Detected family '+m.shape,'Views supplied: '+job.result.views.join(', '),'Missing views: '+views.filter(v=>!job.result.views.includes(v)).join(', '));for(const f of fields){const evidence=m.measurement_evidence[f];lines.push(f.replace('_',' ')+': '+m[f]+' mm · '+evidence.source+' · confidence '+evidence.confidence);if(by('confirm').hidden)by('confirm').elements[f].value=m[f];}}
+by('confirm').hidden=job.state!=='awaiting_confirmation';by('cancel').hidden=['cancelled','completed','failed'].includes(job.state);
+const ready=['awaiting_review','completed'].includes(job.state);by('preview').hidden=!ready;
+if(ready){lines.push('Template: '+job.result.template,'Commercial approval withheld');by('preview').href='/viewer/?glb='+encodeURIComponent('/api/reconstruction/'+id+'/preview.glb');}
+by('status').textContent=lines.join('\n');if(!ready&&!['awaiting_confirmation','failed','cancelled'].includes(job.state))timer=setTimeout(()=>poll().catch(showError),3000);}
+by('refresh').onclick=()=>poll().catch(showError);
+by('upload').onsubmit=async e=>{e.preventDefault();try{const form=new FormData(),labels=[];for(const v of views){const file=e.target.elements[v].files[0];if(file){labels.push(v);form.append('images',file);}}form.append('views_json',JSON.stringify(labels));form.append('authorized_internal_processing','true');form.append('idempotency_key',key);id=(await api('/api/reconstruction',{method:'POST',body:form})).id;sessionStorage.setItem('reviewJob',id);await poll();}catch(err){showError(err);}};
+by('confirm').onsubmit=async e=>{e.preventDefault();try{const values=Object.fromEntries(new FormData(e.target));if(!values.rim_thickness)delete values.rim_thickness;await api('/api/reconstruction/'+id+'/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(values)});await poll();}catch(err){showError(err);}};
+by('cancel').onclick=async()=>{try{await api('/api/reconstruction/'+id+'/cancel',{method:'POST'});await poll();}catch(err){showError(err);}};poll().catch(showError);
+</script></html>

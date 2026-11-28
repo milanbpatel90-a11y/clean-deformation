@@ -103,8 +103,13 @@ class DeformationPipeline:
         measured,_=self.measurer.extract_from_images(image,mask=masks["front"],shape=style.shape,
                 material=style.material,components=masks.get("components"),
                 component_detections=masks.get("component_detections"))
-        measured=apply_calibration(measured,calibration,front_pixel_spans(masks["front"],masks.get("components")))
-        return measured.model_dump(mode="json")
+        measured=apply_calibration(measured,calibration,front_pixel_spans(masks["front"],masks.get("components"),image))
+        result=measured.model_dump(mode="json")
+        result["reference"]={"width":image.shape[1],"height":image.shape[0],"family":style.shape,
+            "focus_variance":float(cv2.Laplacian(cv2.cvtColor(image,cv2.COLOR_BGR2GRAY),cv2.CV_32F).var()),
+            "boxes":{name:cv2.boundingRect(mask) for name,mask in masks.get("components",{}).items() if mask.any()},
+            "production_template":None}
+        return result
 
     def run_from_images(
         self,
@@ -242,7 +247,7 @@ class DeformationPipeline:
             components=masks.get("components"), component_detections=masks.get("component_detections"),
         )
         measurements = apply_calibration(measurements, Calibration.with_frame_reference(calibration,known_frame_width_mm),
-                                         front_pixel_spans(masks["front"], masks.get("components")))
+                                         front_pixel_spans(masks["front"], masks.get("components"),front))
         require_confirmation(measurements)
         s3.finish(
             t,
@@ -419,7 +424,7 @@ class DeformationPipeline:
             extracted_views.append((view_type, measurements))
             
             if view_type == "front":
-                front_observations.append(front_pixel_spans(masks["front"], masks.get("components")))
+                front_observations.append(front_pixel_spans(masks["front"], masks.get("components"),img))
             if view_type == "front" and front_image is None:
                 front_image = img
                 front_lens_contour = lens_contour

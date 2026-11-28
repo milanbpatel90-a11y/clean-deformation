@@ -295,6 +295,12 @@ def _owner_exists(connection: sqlite3.Connection) -> bool:
     return row is not None
 
 
+def local_viewer_enabled(request: Request) -> bool:
+    return (os.getenv("JIGU_LOCAL_VIEWER") == "1" and request.client is not None
+            and request.client.host in {"127.0.0.1", "::1"}
+            and request.url.hostname in {"localhost", "127.0.0.1", "::1"})
+
+
 def get_current_user_optional(request: Request) -> dict | None:
     payload = _read_session_token(request.cookies.get(SESSION_COOKIE_NAME))
     if not payload:
@@ -309,6 +315,13 @@ def get_current_user_optional(request: Request) -> dict | None:
 
 def get_current_user(request: Request) -> dict:
     user = get_current_user_optional(request)
+    if local_viewer_enabled(request) and (request.url.path == "/api/deform" or
+            request.url.path.startswith(("/api/video-extraction/", "/api/rim-detection/", "/api/deform/", "/api/output/"))):
+        if request.method not in {"GET", "HEAD", "OPTIONS"} and (
+                request.headers.get("sec-fetch-site") == "cross-site"
+                or request.headers.get("origin",str(request.base_url).rstrip("/")) != str(request.base_url).rstrip("/")):
+            raise HTTPException(status_code=403, detail="Use the local workspace to make changes.")
+        return user or local_creator()
     if not user:
         raise HTTPException(
             status_code=401,
@@ -327,6 +340,10 @@ def require_roles(*roles: str):
         return user
 
     return dependency
+
+
+def local_creator():
+    return {"id": "-1", "role": "editor", "username": "local", "display_name": "Creator workspace"}
 
 
 class SetupRequest(BaseModel):
@@ -516,7 +533,10 @@ def logout(response: Response, user: dict = Depends(get_current_user)) -> dict:
 
 
 @auth_router.get("/me")
-def current_user_profile(user: dict = Depends(get_current_user)) -> dict:
+def current_user_profile(request: Request) -> dict:
+    if local_viewer_enabled(request) and not get_current_user_optional(request):
+        return {"user": local_creator(), "permissions": ROLE_PERMISSIONS["editor"], "local_preview": True}
+    user = get_current_user(request)
     return {
         "user": _public_user(user),
         "permissions": ROLE_PERMISSIONS.get(user["role"], []),

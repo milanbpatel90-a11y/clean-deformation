@@ -50,6 +50,7 @@ from __future__ import annotations
 
 import json
 import logging
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -123,7 +124,17 @@ class VideoExtractionPipeline:
 
         accepted = [c for c in candidates if not c.rejected]
         if not accepted:
+            review_images = []
+            for group in np.array_split(np.arange(len(candidates)), min(6,len(candidates))):
+                candidate = max((candidates[i] for i in group), key=lambda c: c.quality.overall_quality)
+                ok, png = cv2.imencode(".png", frame_lookup[candidate.frame_index][0])
+                if ok:
+                    name = f"extracted/review_{candidate.frame_index}.png"
+                    storage.save(job_id,name,png.tobytes())
+                    review_images.append(storage.local_url(job_id,name))
             report = ExtractionReport(
+                review_images=review_images,
+                rejection_counts=dict(Counter(reason for c in candidates for reason in c.rejection_reasons)),
                 job_id=job_id,
                 video_metadata=metadata,
                 candidates_sampled=len(candidates),

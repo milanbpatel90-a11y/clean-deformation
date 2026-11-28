@@ -18,6 +18,7 @@ from backend.auth import (
     csrf_token_is_valid,
     get_current_user,
     get_current_user_optional,
+    local_viewer_enabled,
     require_roles,
 )
 from backend.models import FrameMaterial, FrameShape, Measurements
@@ -85,6 +86,9 @@ pipeline = DeformationPipeline()
 library = TemplateLibrary()
 viewer_dir = Path(__file__).resolve().parents[2] / "viewer"
 
+from backend.api import reconstruction_routes, asset_access
+
+app.include_router(reconstruction_routes.router)
 app.include_router(auth_router)
 app.include_router(admin_router)
 app.include_router(rim_detection_routes.router)
@@ -102,19 +106,23 @@ def _pick_active_template(available: list[str]) -> str | None:
 def root(request: Request):
     """Send signed-in users to the viewer and everyone else to the login page."""
     return RedirectResponse(
-        url="/viewer/" if get_current_user_optional(request) else "/login",
+        url="/viewer/" if local_viewer_enabled(request) or get_current_user_optional(request) else "/login",
         status_code=303,
     )
 
 
 @app.get("/login", include_in_schema=False)
-def login_page():
+def login_page(request: Request):
+    if local_viewer_enabled(request):
+        return RedirectResponse("/viewer/", status_code=303)
     return FileResponse(viewer_dir / "login.html")
 
 
 @app.get("/viewer", include_in_schema=False)
 @app.get("/viewer/", include_in_schema=False)
-def viewer_page(user: dict = Depends(get_current_user)):
+def viewer_page(request: Request):
+    if not local_viewer_enabled(request):
+        get_current_user(request)
     return FileResponse(viewer_dir / "index.html")
 
 
@@ -122,6 +130,16 @@ def viewer_page(user: dict = Depends(get_current_user)):
 @app.get("/admin/", include_in_schema=False)
 def admin_page(user: dict = Depends(require_roles("owner"))):
     return FileResponse(viewer_dir / "admin.html")
+
+
+@app.get("/review/reconstruct", include_in_schema=False)
+def review_dashboard(user: dict = Depends(require_roles("owner","editor","operator"))):
+    return FileResponse(viewer_dir / "reconstruction.html", headers={"Cache-Control":"no-store"})
+
+
+@app.get("/owner/vto-acceptance", include_in_schema=False)
+def vto_acceptance(user: dict = Depends(require_roles("owner"))):
+    return FileResponse(viewer_dir / "vto_acceptance.html", headers={"Cache-Control":"no-store"})
 
 
 @app.get("/api")
@@ -247,7 +265,9 @@ async def deform_from_images(
             calibration=Calibration.model_validate_json(calibration_json) if calibration_json else None,
         )
         result["job_id"] = job_id
-        result["download_url"] = f"/api/output/{job_id}.glb"
+        asset_access.record(OUTPUT_DIR, f"{job_id}.glb", user["id"], result["template"], library.production_names())
+        result["preview_url"] = f"/api/preview/{job_id}.glb"
+        result["download_url"] = f"/api/output/{job_id}.glb" if user["role"] == "owner" else None
         result["created_by"] = user["username"]
         return result
     except ValueError as exc:
@@ -311,7 +331,9 @@ async def deform_from_multiple_images(
             template_override=template,
         )
         result["job_id"] = job_id
-        result["download_url"] = f"/api/output/{job_id}.glb"
+        asset_access.record(OUTPUT_DIR, f"{job_id}.glb", user["id"], result["template"], library.production_names())
+        result["preview_url"] = f"/api/preview/{job_id}.glb"
+        result["download_url"] = f"/api/output/{job_id}.glb" if user["role"] == "owner" else None
         result["images_used"] = len(image_paths)
         result["created_by"] = user["username"]
         return result
@@ -365,7 +387,9 @@ async def deform_from_measurements(
     try:
         result = await run_generation(pipeline.run_from_measurements, measurements, out_path, template)
         result["job_id"] = job_id
-        result["download_url"] = f"/api/output/{job_id}.glb"
+        asset_access.record(OUTPUT_DIR, f"{job_id}.glb", user["id"], result["template"], library.production_names())
+        result["preview_url"] = f"/api/preview/{job_id}.glb"
+        result["download_url"] = f"/api/output/{job_id}.glb" if user["role"] == "owner" else None
         result["created_by"] = user["username"]
         return result
     except ValueError as exc:
@@ -379,11 +403,18 @@ def download_output(
     filename: str,
     user: dict = Depends(require_roles("owner", "editor", "operator", "viewer")),
 ):
-    # Prevent path traversal
-    safe_name = Path(filename).name
-    if safe_name != filename or ".." in filename:
-        raise HTTPException(status_code=400, detail="Invalid filename")
-    path = OUTPUT_DIR / safe_name
-    if not path.exists() or not path.is_file():
-        raise HTTPException(status_code=404, detail="File not found")
-    return FileResponse(path, media_type="model/gltf-binary", filename=safe_name)
+    return official_asset(filename, user, download=True)
+
+
+@app.get("/api/preview/{filename}")
+def preview_output(filename: str, user: dict = Depends(get_current_user)):
+    return official_asset(filename, user, download=False)
+
+
+def official_asset(filename, user, download):
+    try:
+        path = asset_access.resolve(OUTPUT_DIR, filename, user, library.production_names(), download)
+    except KeyError:
+        raise HTTPException(404, "Unavailable asset")
+    return FileResponse(path, media_type="model/gltf-binary", filename=filename if download else None,
+                        headers={"Cache-Control": "private, no-store"})

@@ -101,7 +101,7 @@
 
     async function initialize() {
       const existing = await fetch('/api/auth/me', { credentials: 'same-origin' });
-      if (existing.ok) {
+      if (existing.ok && !(await existing.json()).local_preview) {
         window.location.replace('/viewer/');
         return;
       }

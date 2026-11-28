@@ -280,7 +280,9 @@ def job_file(job_id: str, relative_path: str, user: dict = Depends(_CAN_READ)):
     for a job the caller owns (or is an admin for). This is the private,
     authenticated/ownership-checked substitute for a public bucket URL (see
     `storage.py`'s docstring)."""
-    _authorize_job(job_id, user)
+    job = _authorize_job(job_id, user)
+    if relative_path.lower().endswith(".glb"):
+        _check_official_video_model(job, relative_path)
     if not _SAFE_RELATIVE.fullmatch(relative_path):
         raise HTTPException(status_code=400, detail="Invalid path.")
     storage = get_storage()
@@ -289,7 +291,24 @@ def job_file(job_id: str, relative_path: str, user: dict = Depends(_CAN_READ)):
     except StorageError:
         raise HTTPException(status_code=404, detail="File not found.")
     media_type = "application/json" if path.suffix == ".json" else "image/png" if path.suffix == ".png" else "application/octet-stream"
-    return FileResponse(path, media_type=media_type)
+    return FileResponse(path, media_type="model/gltf-binary" if relative_path=="model.glb" else media_type,
+                        headers={"Cache-Control":"private, no-store"})
+
+
+def _check_official_video_model(job, filename):
+    from backend.template_library.loader import TemplateLibrary
+    result=job.get("deform_result") or {}
+    if (filename!="model.glb" or job["status"]!="complete"
+            or result.get("template") not in TemplateLibrary().production_names()):
+        raise HTTPException(404,"Unavailable model")
+
+
+@router.get("/{job_id}/download")
+def official_video_download(job_id: str, user: dict=Depends(require_roles("owner"))):
+    job=_authorize_job(job_id,user)
+    _check_official_video_model(job,"model.glb")
+    return FileResponse(get_storage().open_path(job_id,"model.glb"),filename="model.glb",
+                        media_type="model/gltf-binary",headers={"Cache-Control":"private, no-store"})
 
 
 @router.post("/{job_id}/approve")
@@ -352,7 +371,10 @@ async def approve_frames(
         db.update_job(job_id, status="failed", error=f"{exc.__class__.__name__}: {exc}")
         raise HTTPException(status_code=500, detail="Model generation failed. See server logs for details.") from exc
 
-    result["download_url"] = storage.local_url(job_id, "model.glb")
+    # The historical URL serves an inline preview to authorized job members.
+    result["preview_url"] = storage.local_url(job_id, "model.glb")
+    result["download_url"] = result["preview_url"]
+    result["official_download_url"] = f"/api/video-extraction/{job_id}/download" if user["role"]=="owner" else None
     db.update_job(job_id, status="complete", progress_message="Model ready.", deform_result=result, selected_frames=frames)
     return {"message": "Approved and generated.", "job_id": job_id, "result": result}
 

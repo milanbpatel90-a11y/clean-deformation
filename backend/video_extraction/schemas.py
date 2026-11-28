@@ -142,6 +142,8 @@ class MeasurementsBundle(BaseModel):
 
 
 class ExtractionReport(BaseModel):
+    review_images: list[str] = Field(default_factory=list)
+    rejection_counts: dict[str, int] = Field(default_factory=dict)
     """Top-level report.json written for one job."""
 
     job_id: str

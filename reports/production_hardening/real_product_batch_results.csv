@@ -1,1 +1,0 @@
-product_id,input_images,segmentation_status,measurement_confidence,selected_template,matching_score,requested_mm,target_mm,actual_mm,ground_truth_error_mm,elapsed_seconds,quality_score,failures,output_glb,approval_status

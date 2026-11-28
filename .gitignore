@@ -1,3 +1,7 @@
+# Archived dead code (cleanup folder)
+../not usefull/
+not usefull/
+
 # Build artifacts and generated 3D output
 output/
 *.glb
@@ -31,3 +35,5 @@ data/*.db
 # Editors
 .vscode/
 .idea/
+
+!reports/production_hardening_phase4/samples/*.glb

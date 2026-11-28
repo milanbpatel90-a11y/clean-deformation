@@ -1,0 +1,40 @@
+{
+  "review_images": [
+    "/api/video-extraction/d25f97fb27c344408fdbaef6b85f78c4/files/extracted/review_30.png",
+    "/api/video-extraction/d25f97fb27c344408fdbaef6b85f78c4/files/extracted/review_500.png",
+    "/api/video-extraction/d25f97fb27c344408fdbaef6b85f78c4/files/extracted/review_690.png",
+    "/api/video-extraction/d25f97fb27c344408fdbaef6b85f78c4/files/extracted/review_950.png",
+    "/api/video-extraction/d25f97fb27c344408fdbaef6b85f78c4/files/extracted/review_1240.png",
+    "/api/video-extraction/d25f97fb27c344408fdbaef6b85f78c4/files/extracted/review_1550.png"
+  ],
+  "rejection_counts": {
+    "Frame rejected: too blurry.": 150,
+    "No glasses detected (or detection area outside the configured bounds).": 82,
+    "Frame rejected: excessive glare/reflection.": 6
+  },
+  "job_id": "d25f97fb27c344408fdbaef6b85f78c4",
+  "video_metadata": {
+    "width": 478,
+    "height": 850,
+    "fps": 30.136833185085084,
+    "frame_count": 2133,
+    "duration_sec": 70.77717777777778,
+    "codec_fourcc": "h264"
+  },
+  "candidates_sampled": 150,
+  "candidates_rejected": 150,
+  "selected_views": [],
+  "missing_views": [
+    "front",
+    "front_left_45",
+    "front_right_45",
+    "side_left",
+    "side_right",
+    "top"
+  ],
+  "warnings": [
+    "No candidate frame passed detection/quality checks. Try a brighter, steadier recording."
+  ],
+  "measurement_warnings": [],
+  "calibration_status": "estimated"
+}

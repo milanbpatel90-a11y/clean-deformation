@@ -214,8 +214,12 @@
 
   <fieldset id="product-dimensions">
     <legend>Verify product measurements (mm)</legend>
+    <a href="/review/reconstruct">Internal reconstruction dashboard</a>
     <button id="inspect-dimensions" type="button">Estimate from front photo</button>
     <output id="dimension-evidence"></output>
+    <canvas id="dimension-overlay" hidden style="width:100%;height:auto"></canvas>
+    <label class="field">Rim thickness (mm) <input type="number" id="rim-correction" min=".1" max="12" step=".1"></label>
+    <label class="field">Material <select id="material-correction"><option value="">Use estimate</option><option>metal</option><option>acetate</option><option>plastic</option><option>titanium</option><option>mixed</option></select></label>
     <label class="field">Frame width <input type="number" min="0.1" step="0.1" data-dimension="frame_width"></label>
     <label class="field">Lens width <input type="number" min="0.1" step="0.1" data-dimension="lens_width"></label>
     <label class="field">Lens height <input type="number" min="0.1" step="0.1" data-dimension="lens_height"></label>
@@ -345,7 +349,10 @@ changePasswordButton.addEventListener('click', async () => {
     alert(error.message);
   }
 });
-accountActions.append(changePasswordButton, logoutButton);
+if (!profileData.local_preview) {
+  accountActions.append(changePasswordButton, logoutButton);
+}
+if (profileData.local_preview) accountRole.textContent = 'Local workspace';
 accountBar.append(accountIdentity, accountActions);
 document.getElementById('sidebar').insertBefore(accountBar, document.getElementById('sidebar').firstChild);
 
@@ -599,7 +606,18 @@ document.getElementById('inspect-dimensions').addEventListener('click',async()=>
       const key=field.dataset.dimension;
       field.value=result[key];
       field.dataset.estimated=String(!Object.hasOwn(calibration,key));
-      notes.push(key.replaceAll('_',' ')+': '+result.measurement_evidence[key].source.replaceAll('_',' '));
+      notes.push(key.replaceAll('_',' ')+': '+result.measurement_evidence[key].source.replaceAll('_',' ')+' ('+Math.round(100*result.measurement_evidence[key].confidence)+'% confidence)');
+    }
+    const ref=result.reference;
+    if(ref){
+      notes.unshift(ref.family+' · '+ref.width+'×'+ref.height+' px · focus variance '+Math.round(ref.focus_variance));
+      notes.push('Front inspection only. Side and top geometry unverified. Commercial template eligibility pending.');
+      const canvas=document.getElementById('dimension-overlay');
+      const photo=await createImageBitmap(file);
+      canvas.width=photo.width;canvas.height=photo.height;canvas.hidden=false;
+      const ctx=canvas.getContext('2d');ctx.drawImage(photo,0,0);photo.close();
+      ctx.strokeStyle='#009870';ctx.lineWidth=Math.max(2,canvas.width/260);
+      for(const box of Object.values(ref.boxes)) ctx.strokeRect(...box);
     }
     output.textContent=notes.join(' · ');
     document.getElementById('dimensions-confirmed').checked=false;
@@ -644,6 +662,8 @@ document.getElementById('generate-btn').addEventListener('click', async () => {
   }
   const marking = document.getElementById('size-marking').value.trim();
   if (marking) calibration.size_marking = marking;
+  if(document.getElementById('rim-correction').value) calibration.rim_thickness=Number(document.getElementById('rim-correction').value);
+  if(document.getElementById('material-correction').value) calibration.material=document.getElementById('material-correction').value;
   form.append('calibration_json', JSON.stringify(calibration));
   form.append('color', document.getElementById('color-pick').value);
   const tpl = document.getElementById('template-input').value.trim();
@@ -672,14 +692,9 @@ document.getElementById('generate-btn').addEventListener('click', async () => {
 
     renderPipelineStages(data.pipeline);
 
-    const fullDownloadUrl = data.download_url.startsWith('http') 
-      ? data.download_url 
-      : `${API_BASE}${data.download_url}`;
-
-    downloadBtn.style.display = 'block';
-    downloadBtn.onclick = () => { window.location.href = fullDownloadUrl; };
-
-    loadGLB(fullDownloadUrl);
+    downloadBtn.style.display = data.download_url ? 'block' : 'none';
+    downloadBtn.onclick = data.download_url ? () => { window.location.href = API_BASE + data.download_url; } : null;
+    loadGLB(API_BASE + data.preview_url);
   } catch (err) {
     statusBox.className = 'error';
     statusBox.textContent = 'Network error: ' + err.message;
@@ -901,6 +916,21 @@ if (params.get('glb')) loadGLB(params.get('glb'));
   let currentFrames = [];
   let pollTimer = null;
 
+  const resumeId = new URLSearchParams(location.search).get('videoJob');
+  if (resumeId && /^[0-9a-f]{32}$/.test(resumeId)) {
+    currentJobId = resumeId;
+    fetch(`/api/video-extraction/${resumeId}/status`).then(async response => {
+      const job = await response.json();
+      if (!response.ok) throw new Error(job.detail || 'Could not open this video.');
+      if (currentJobId !== resumeId) return;
+      placeholder.textContent = job.original_filename;
+      calibrationBox.style.display = 'block';
+      if (job.status === 'awaiting_approval') await loadFrames();
+      else if (['processing','queued'].includes(job.status)) pollJobStatus();
+      else setStatus(job.error || job.progress_message || job.status, job.status === 'failed');
+    }).catch(error => setStatus(error.message, true));
+  }
+
   function setStatus(message, isError) {
     statusEl.textContent = message || '';
     statusEl.style.color = isError ? '#ff6b9d' : '#8888aa';
@@ -942,6 +972,9 @@ if (params.get('glb')) loadGLB(params.get('glb'));
       const data = await response.json();
       if (!response.ok) throw new Error(data.detail || 'Upload failed.');
       currentJobId = data.job_id;
+      const jobUrl = new URL(location.href);
+      jobUrl.searchParams.set('videoJob', currentJobId);
+      history.replaceState(null, '', jobUrl);
       progressInner.style.width = '40%';
       setStatus(`Uploaded. Job ${currentJobId.slice(0, 8)}... ready to process.`);
       calibrationBox.style.display = 'block';
@@ -1037,7 +1070,22 @@ if (params.get('glb')) loadGLB(params.get('glb'));
     approveBtn.disabled = true; // re-enabled only once the merchant selects at least one frame
     regenerateBtn.style.display = 'block';
     if (currentFrames.length === 0) {
-      setStatus('No usable frames were found. Try a brighter, steadier recording, then regenerate.', true);
+      const samples = report.review_images || [];
+      if (samples.length) missingViewsEl.textContent = 'Sampled video stills for manual review. Click an image to save it.';
+      for (const [index, url] of samples.entries()) {
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'reference-' + (index + 1) + '.png';
+        const img = document.createElement('img');
+        img.src = url;
+        img.alt = 'Video sample ' + (index + 1);
+        img.style.width = '100%';
+        link.append(img);
+        gallery.append(link);
+      }
+      setStatus('Extraction finished. None of the ' + report.candidates_sampled +
+        ' sampled frames passed the automatic checks. ' +
+        Object.entries(report.rejection_counts || {}).map(([reason,count]) => reason + ' (' + count + ')').join(' '), true);
     }
   }
 

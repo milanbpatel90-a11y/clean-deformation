@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Owner try-on acceptance</title>
+<style>body{font:1rem system-ui;max-width:55rem;margin:2rem auto;padding:1rem}label{display:block;margin:.8rem 0}iframe{width:100%;height:70vh;border:1px solid #aaa}button{padding:.6rem}</style>
+<h1>Owner try-on acceptance</h1>
+<p>Use a consenting participant and a physically measured pair. Record the device, browser and reference width. Camera access starts when you enable webcam try-on inside the viewer. Close the viewer to end the session.</p>
+<label>Device and browser <input id="device"></label><label>Measured frame width (mm) <input type="number" min="1" id="width"></label>
+<button id="open">Open try-on viewer</button> <button id="close">Close viewer</button><div id="session"></div>
+<fieldset id="checks"><legend>Observed on this device</legend></fieldset>
+<label>Observations <textarea id="notes"></textarea></label><button id="save">Save observation record locally</button>
+<script>
+const items=['Eligible model loaded with metre-based anchors','Frame scale compared to measured pair','Bridge rests on nose and eyes align','Temple direction follows yaw and pitch','Occlusion and transparent lenses match the face','Tracking remains stable during motion and reacquisition','Performance checked on the recorded device'];
+for(const item of items){const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';label.append(input,' '+item);checks.append(label);}
+function stop(){session.replaceChildren();}
+document.getElementById('open').onclick=()=>{stop();const viewer=document.createElement('iframe');viewer.title='Try-on viewer';viewer.allow='camera';viewer.src='/viewer/';session.append(viewer);};
+document.getElementById('close').onclick=stop;window.addEventListener('pagehide',stop);
+document.getElementById('save').onclick=()=>{const data={date:new Date().toISOString(),device:device.value,width_mm:Number(width.value)||null,notes:notes.value,observations:items.map((item,i)=>({item,observed:checks.querySelectorAll('input')[i].checked}))};
+const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='owner-vto-observations.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+</script></html>

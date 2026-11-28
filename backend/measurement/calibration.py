@@ -19,6 +19,8 @@ class Calibration(BaseModel):
     bridge_width: float | None = Field(None, gt=0)
     temple_length: float | None = Field(None, gt=0)
     source: Literal["merchant_provided","physically_measured"] = "merchant_provided"
+    rim_thickness: float | None = Field(None, gt=0, le=12)
+    material: Literal["metal","acetate","plastic","titanium","mixed"] | None = None
     size_marking: str | None = None
     marker_mm: float | None = Field(None,gt=0)
     marker_pixels: float | None = Field(None,gt=0)
@@ -85,10 +87,14 @@ def apply_calibration(base, calibration, pixels=None):
     for key in ("rim_thickness","temple_curve_angle","ear_bend_delta","nose_pad_height","nose_pad_angle","nose_pad_distance"):
         if values.get(key) is not None:
             evidence[key]=dict(source="template_assumed",confidence=0.,confidence_kind="heuristic")
+    for key in ("material","rim_thickness"):
+        if getattr(calibration,key) is not None:
+            values[key]=getattr(calibration,key)
+            evidence[key]=dict(source=calibration.source,confidence=1.0,confidence_kind="direct input")
     return Measurements(**(values|{"measurement_evidence":evidence}))
 
 
-def front_pixel_spans(mask,components):
+def front_pixel_spans(mask,components,image=None):
     """Use bilateral apertures only when their projected size and alignment agree."""
     if mask is None or not np.any(mask):
         return {}
@@ -106,6 +112,13 @@ def front_pixel_spans(mask,components):
     fx,_,fw,_=cv2.boundingRect(mask)
     if fx < x-.01*w and fx+fw > xx+ww+.01*w:
         spans["frame_width"]=fw
+        if image is not None:
+            from backend.geometry_fitting.observations import studio_foreground
+            foreground=studio_foreground(image)
+            if foreground is not None:
+                bx,_,bw,_=cv2.boundingRect(foreground)
+                if fx-.05*fw<=bx<=fx and fx+fw<=bx+bw<=fx+1.05*fw:
+                    spans["frame_width"]=bw
     return spans
 
 

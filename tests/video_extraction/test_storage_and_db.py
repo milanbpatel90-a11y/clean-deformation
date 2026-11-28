@@ -7,6 +7,17 @@ from backend.video_extraction.exceptions import StorageError
 from backend.video_extraction.storage import VideoExtractionStorage, get_storage
 
 
+def test_local_creator_can_reopen_uploaded_job():
+    from backend.auth import local_creator
+    from backend.api.video_extraction_routes import _authorize_job
+    from uuid import uuid4
+
+    creator = local_creator()
+    job_id = uuid4().hex
+    db.create_job(job_id, creator["id"], "capture.mp4")
+    assert _authorize_job(job_id, creator)["id"] == job_id
+
+
 def test_save_and_open_round_trip(tmp_path):
     storage = VideoExtractionStorage(root=tmp_path)
     storage.save("job1", "extracted/front_0.png", b"fake-png-bytes")
