@@ -79,6 +79,8 @@ PREFERRED_TEMPLATES = (
     "rectangle_plastic",
 )
 
+from backend.measurement.calibration import Calibration
+
 pipeline = DeformationPipeline()
 library = TemplateLibrary()
 viewer_dir = Path(__file__).resolve().parents[2] / "viewer"
@@ -182,6 +184,20 @@ def list_templates(user: dict = Depends(get_current_user)):
     }
 
 
+@app.post("/api/calibrate/front")
+async def inspect_measurements(front: UploadFile = File(...), calibration_json: str = Form("{}"),
+        user: dict = Depends(require_roles("owner", "editor", "operator"))):
+    from tempfile import TemporaryDirectory
+    try:
+        calibration=Calibration.model_validate_json(calibration_json)
+        with TemporaryDirectory(dir=OUTPUT_DIR) as directory:
+            path=Path(directory)/"front"
+            path.write_bytes(await _read_product_image(front))
+            return await run_generation(pipeline.inspect_front_measurements,path,calibration)
+    except ValueError as exc:
+        raise HTTPException(status_code=400,detail=str(exc)) from exc
+
+
 @app.post("/api/deform")
 async def deform_from_images(
     front: UploadFile = File(..., description="Front product image"),
@@ -190,6 +206,7 @@ async def deform_from_images(
     color: str = Form("#d9a7a2"),
     template: str | None = Form(None),
     known_frame_width_mm: float | None = Form(None, gt=0),
+    calibration_json: str | None = Form(None),
     user: dict = Depends(require_roles("owner", "editor", "operator")),
 ):
     """Upload up to 3 images (front, side, top), detect measurements, deform template, export GLB."""
@@ -227,6 +244,7 @@ async def deform_from_images(
             template_override=template,
             top_path=top_path,
             known_frame_width_mm=known_frame_width_mm,
+            calibration=Calibration.model_validate_json(calibration_json) if calibration_json else None,
         )
         result["job_id"] = job_id
         result["download_url"] = f"/api/output/{job_id}.glb"
@@ -248,6 +266,7 @@ async def deform_from_multiple_images(
     color: str = Form("#d9a7a2"),
     template: str | None = Form(None),
     known_frame_width_mm: float | None = Form(None, gt=0),
+    calibration_json: str | None = Form(None),
     user: dict = Depends(require_roles("owner", "editor", "operator")),
 ):
     """Upload multiple product images, classify views, fuse measurements, deform template, and export GLB."""
@@ -288,6 +307,7 @@ async def deform_from_multiple_images(
             out_path,
             color=color,
             known_frame_width_mm=known_frame_width_mm,
+            calibration=Calibration.model_validate_json(calibration_json) if calibration_json else None,
             template_override=template,
         )
         result["job_id"] = job_id
@@ -307,11 +327,11 @@ async def deform_from_multiple_images(
 
 @app.post("/api/deform/measurements")
 async def deform_from_measurements(
-    frame_width: float = Form(145),
-    lens_width: float = Form(54),
-    lens_height: float = Form(50),
-    bridge_width: float = Form(18),
-    temple_length: float = Form(140),
+    frame_width: float = Form(...,gt=0),
+    lens_width: float = Form(...,gt=0),
+    lens_height: float = Form(...,gt=0),
+    bridge_width: float = Form(...,gt=0),
+    temple_length: float = Form(...,gt=0),
     rim_thickness: float = Form(1.2),
     material: str = Form("metal"),
     shape: str = Form("rectangle"),

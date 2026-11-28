@@ -2,6 +2,7 @@
 output/
 *.glb
 !reports/production_hardening/candidates/*.glb
+!reports/production_hardening_phase3/samples/*.glb
 !templates/production/*/template.glb
 !templates/review/GT_001/geometry/template.glb
 

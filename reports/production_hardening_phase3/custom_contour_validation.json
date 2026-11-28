@@ -1,0 +1,302 @@
+{
+  "native_outline": {
+    "valid": true,
+    "geometry": {
+      "frame_width": 140.35845947265628,
+      "left_lens_width": 50.70952701568604,
+      "left_lens_height": 36.80024480819702,
+      "right_lens_width": 50.70952796936035,
+      "right_lens_height": 36.80024480819702,
+      "bridge_width": 15.630999565124513,
+      "left_contour_error": 1.732640487463623e-06,
+      "right_contour_error": 1.732640487463623e-06,
+      "left_seat": {
+        "gap_mm": 0.0,
+        "overlap_mm": 0.9493256586285924,
+        "aperture_area_mm2": 1440.1827343927955,
+        "samples": 256,
+        "depth_samples": 256,
+        "max_depth_gap_mm": 0.018981000000000137,
+        "max_insertion_mm": 0.0
+      },
+      "left_bridge_attachment_gap": 0.016382236425474744,
+      "left_hinge_contacts_verified": true,
+      "left_hinge_drift": 0.018364498151772594,
+      "left_temple_length": 141.84313455043133,
+      "right_seat": {
+        "gap_mm": 0.0,
+        "overlap_mm": 0.9535400763039603,
+        "aperture_area_mm2": 1440.1828399049673,
+        "samples": 256,
+        "depth_samples": 256,
+        "max_depth_gap_mm": 0.03788190000000036,
+        "max_insertion_mm": 0.0
+      },
+      "right_bridge_attachment_gap": 0.016382236425475635,
+      "right_hinge_contacts_verified": true,
+      "right_hinge_drift": 0.018385208967366902,
+      "right_temple_length": 141.8431347121845
+    },
+    "seconds": 9.218264600029215
+  },
+  "oval": {
+    "valid": false,
+    "reason": "Uncertified contact between LeftLens and LeftRim",
+    "seconds": 11.64717470004689
+  },
+  "rounded_rectangle_2.8": {
+    "valid": false,
+    "reason": "LeftRim: self-intersecting triangles 663, 752",
+    "seconds": 14.32102449995
+  },
+  "rounded_rectangle_3.5": {
+    "valid": false,
+    "reason": "Contour exceeds the calibrated family envelope",
+    "seconds": 0.16237399994861335
+  },
+  "browline_superellipse_2.0_0.2": {
+    "valid": true,
+    "geometry": {
+      "frame_width": 140.35845947265628,
+      "left_lens_width": 50.70300674438477,
+      "left_lens_height": 36.79798221588135,
+      "right_lens_width": 50.70300769805908,
+      "right_lens_height": 36.79924297332764,
+      "bridge_width": 15.630999565124513,
+      "left_contour_error": 0.02609863999069361,
+      "right_contour_error": 0.026098648805326273,
+      "left_seat": {
+        "gap_mm": 0.0,
+        "overlap_mm": 0.9606128237922938,
+        "aperture_area_mm2": 1435.3240850500144,
+        "samples": 256,
+        "depth_samples": 256,
+        "max_depth_gap_mm": 0.018723100000000326,
+        "max_insertion_mm": 0.0
+      },
+      "left_bridge_attachment_gap": 0.038558908687585304,
+      "left_hinge_contacts_verified": true,
+      "left_hinge_drift": 0.018364498151772594,
+      "left_temple_length": 141.84313455043133,
+      "right_seat": {
+        "gap_mm": 0.0,
+        "overlap_mm": 0.9575680661619582,
+        "aperture_area_mm2": 1435.3988423465164,
+        "samples": 256,
+        "depth_samples": 256,
+        "max_depth_gap_mm": 0.03826290000000032,
+        "max_insertion_mm": 0.0
+      },
+      "right_bridge_attachment_gap": 0.03855889405332768,
+      "right_hinge_contacts_verified": true,
+      "right_hinge_drift": 0.018385208967366902,
+      "right_temple_length": 141.8431347121845
+    },
+    "seconds": 3.8528406999539584
+  },
+  "browline_superellipse_2.0_0.45": {
+    "valid": true,
+    "geometry": {
+      "frame_width": 140.35845947265628,
+      "left_lens_width": 50.69263458251953,
+      "left_lens_height": 36.79781007766724,
+      "right_lens_width": 50.692635536193855,
+      "right_lens_height": 36.80078649520875,
+      "bridge_width": 15.630999565124513,
+      "left_contour_error": 0.039897828236992144,
+      "right_contour_error": 0.04035053935445617,
+      "left_seat": {
+        "gap_mm": 0.0,
+        "overlap_mm": 0.9714663843424991,
+        "aperture_area_mm2": 1424.5857180001485,
+        "samples": 256,
+        "depth_samples": 256,
+        "max_depth_gap_mm": 0.06978469999999959,
+        "max_insertion_mm": 0.0
+      },
+      "left_bridge_attachment_gap": 0.0666600892327718,
+      "left_hinge_contacts_verified": true,
+      "left_hinge_drift": 0.018364498151772594,
+      "left_temple_length": 141.84313455043133,
+      "right_seat": {
+        "gap_mm": 0.0,
+        "overlap_mm": 0.9703457914782443,
+        "aperture_area_mm2": 1424.745518577087,
+        "samples": 256,
+        "depth_samples": 256,
+        "max_depth_gap_mm": 0.08880189999999999,
+        "max_insertion_mm": 0.0
+      },
+      "right_bridge_attachment_gap": 0.06665983440694012,
+      "right_hinge_contacts_verified": true,
+      "right_hinge_drift": 0.018385208967366902,
+      "right_temple_length": 141.8431347121845
+    },
+    "seconds": 17.736537599936128
+  },
+  "browline_superellipse_2.8_0.2": {
+    "valid": true,
+    "geometry": {
+      "frame_width": 140.35845947265628,
+      "left_lens_width": 50.71832752227783,
+      "left_lens_height": 36.80705738067627,
+      "right_lens_width": 50.718328475952156,
+      "right_lens_height": 36.80758190155029,
+      "bridge_width": 15.630999565124513,
+      "left_contour_error": 0.012099570991417442,
+      "right_contour_error": 0.01209957992449392,
+      "left_seat": {
+        "gap_mm": 0.0,
+        "overlap_mm": 0.9588801539452044,
+        "aperture_area_mm2": 1459.838687744929,
+        "samples": 256,
+        "depth_samples": 256,
+        "max_depth_gap_mm": 0.018780099999999855,
+        "max_insertion_mm": 0.0
+      },
+      "left_bridge_attachment_gap": 0.014925554805045408,
+      "left_hinge_contacts_verified": true,
+      "left_hinge_drift": 0.018364498151772594,
+      "left_temple_length": 141.84313455043133,
+      "right_seat": {
+        "gap_mm": 0.0,
+        "overlap_mm": 0.9632203633493245,
+        "aperture_area_mm2": 1459.8545463580417,
+        "samples": 256,
+        "depth_samples": 256,
+        "max_depth_gap_mm": 0.03798869999999965,
+        "max_insertion_mm": 0.0
+      },
+      "right_bridge_attachment_gap": 0.014925556063087653,
+      "right_hinge_contacts_verified": true,
+      "right_hinge_drift": 0.018385208967366902,
+      "right_temple_length": 141.8431347121845
+    },
+    "seconds": 5.253241300000809
+  },
+  "browline_superellipse_2.8_0.45": {
+    "valid": true,
+    "geometry": {
+      "frame_width": 140.35845947265628,
+      "left_lens_width": 50.728394508361816,
+      "left_lens_height": 36.81581640243531,
+      "right_lens_width": 50.72839641571045,
+      "right_lens_height": 36.81696319580079,
+      "bridge_width": 15.630999565124513,
+      "left_contour_error": 0.026816451654033763,
+      "right_contour_error": 0.02681647228888799,
+      "left_seat": {
+        "gap_mm": 0.0,
+        "overlap_mm": 0.9696148464980362,
+        "aperture_area_mm2": 1484.7083034469445,
+        "samples": 256,
+        "depth_samples": 256,
+        "max_depth_gap_mm": 0.07062090000000021,
+        "max_insertion_mm": 0.0
+      },
+      "left_bridge_attachment_gap": 0.013132806272085499,
+      "left_hinge_contacts_verified": true,
+      "left_hinge_drift": 0.018364498151772594,
+      "left_temple_length": 141.84313455043133,
+      "right_seat": {
+        "gap_mm": 0.0,
+        "overlap_mm": 0.9698908707517859,
+        "aperture_area_mm2": 1484.7341387004321,
+        "samples": 256,
+        "depth_samples": 256,
+        "max_depth_gap_mm": 0.08936239999999973,
+        "max_insertion_mm": 0.0
+      },
+      "right_bridge_attachment_gap": 0.013132810923150414,
+      "right_hinge_contacts_verified": true,
+      "right_hinge_drift": 0.018385208967366902,
+      "right_temple_length": 141.8431347121845
+    },
+    "seconds": 12.22570569999516
+  },
+  "asymmetric_0.02": {
+    "valid": true,
+    "geometry": {
+      "frame_width": 140.35845947265628,
+      "left_lens_width": 50.709601402282715,
+      "left_lens_height": 36.79983425140381,
+      "right_lens_width": 50.70952796936035,
+      "right_lens_height": 36.80024480819702,
+      "bridge_width": 15.630999565124513,
+      "left_contour_error": 0.045543321108195034,
+      "right_contour_error": 1.732640487463623e-06,
+      "left_seat": {
+        "gap_mm": 0.0,
+        "overlap_mm": 0.9578902016723467,
+        "aperture_area_mm2": 1439.4907465416634,
+        "samples": 256,
+        "depth_samples": 256,
+        "max_depth_gap_mm": 0.01882779999999995,
+        "max_insertion_mm": 0.0
+      },
+      "left_bridge_attachment_gap": 0.023003517088103543,
+      "left_hinge_contacts_verified": true,
+      "left_hinge_drift": 0.018364498151772594,
+      "left_temple_length": 141.84313455043133,
+      "right_seat": {
+        "gap_mm": 0.0,
+        "overlap_mm": 0.9535400763039603,
+        "aperture_area_mm2": 1440.1828399049673,
+        "samples": 256,
+        "depth_samples": 256,
+        "max_depth_gap_mm": 0.03788190000000036,
+        "max_insertion_mm": 0.0
+      },
+      "right_bridge_attachment_gap": 0.016382236425475635,
+      "right_hinge_contacts_verified": true,
+      "right_hinge_drift": 0.018385208967366902,
+      "right_temple_length": 141.8431347121845
+    },
+    "seconds": 3.715750200091861
+  },
+  "asymmetric_0.08": {
+    "valid": true,
+    "geometry": {
+      "frame_width": 140.35845947265628,
+      "left_lens_width": 50.709842681884766,
+      "left_lens_height": 36.79847478866578,
+      "right_lens_width": 50.70952796936035,
+      "right_lens_height": 36.80024480819702,
+      "bridge_width": 15.630999565124513,
+      "left_contour_error": 0.18296304277642178,
+      "right_contour_error": 1.732640487463623e-06,
+      "left_seat": {
+        "gap_mm": 0.0,
+        "overlap_mm": 0.9588255967228558,
+        "aperture_area_mm2": 1436.1609557561042,
+        "samples": 256,
+        "depth_samples": 256,
+        "max_depth_gap_mm": 0.07003579999999987,
+        "max_insertion_mm": 0.0
+      },
+      "left_bridge_attachment_gap": 0.04256227379705173,
+      "left_hinge_contacts_verified": true,
+      "left_hinge_drift": 0.018364498151772594,
+      "left_temple_length": 141.84313455043133,
+      "right_seat": {
+        "gap_mm": 0.0,
+        "overlap_mm": 0.9535400763039603,
+        "aperture_area_mm2": 1440.1828399049673,
+        "samples": 256,
+        "depth_samples": 256,
+        "max_depth_gap_mm": 0.03788190000000036,
+        "max_insertion_mm": 0.0
+      },
+      "right_bridge_attachment_gap": 0.016382236425475635,
+      "right_hinge_contacts_verified": true,
+      "right_hinge_drift": 0.018385208967366902,
+      "right_temple_length": 141.8431347121845
+    },
+    "seconds": 11.607932700077072
+  },
+  "crossed": {
+    "valid": false,
+    "reason": "Contour must be a simple star-shaped lens loop",
+    "seconds": 0.1993430000729859
+  }
+}

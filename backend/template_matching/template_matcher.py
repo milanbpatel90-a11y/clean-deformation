@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import json
+from pathlib import Path
 
 from backend.template_library.loader import TemplateLibrary
 from backend.template_matching.feature_extractor import EyewearFeatureSet
@@ -28,6 +30,7 @@ class TemplateMatcher:
         self,
         features: EyewearFeatureSet,
         override: str | None = None,
+        measurements=None,
     ) -> TemplateMatchResult:
         names = self.library.production_names()
         if override is not None:
@@ -37,6 +40,15 @@ class TemplateMatcher:
         candidates = []
         for name in names:
             template = self.library.load(name)
+            if template.material != features.material:
+                continue
+            if measurements is not None:
+                spec=json.loads(Path(template.glb_path).with_name("descriptor.json").read_text())
+                if any(not lo<=getattr(measurements,key)<=hi for key,(lo,hi) in spec.get("safe_ranges",{}).items()):
+                    continue
+                if name=="browline_orange" and (not measurements.nose_pads or
+                        abs(measurements.rim_thickness-template.dimensions.rim_thickness)>.16):
+                    continue
             if template.profile.frame_family != features.frame_family or template.profile.rim_type != features.rim_type:
                 continue
             match = self.scorer.score(features, template)

@@ -26,6 +26,9 @@ from backend.fusion.measurement_fuser import MeasurementFuser
 from backend.fusion.opacity_detector import OpacityDetector
 
 
+from backend.measurement.calibration import Calibration, apply_calibration, front_pixel_spans, fuse_front_spans, require_confirmation
+
+
 class DeformationPipeline:
     """
     Full pipeline:
@@ -89,6 +92,20 @@ class DeformationPipeline:
         except Exception:
             return None
 
+    def inspect_front_measurements(self, path, calibration):
+        image=self._imread(path)
+        if image is None:
+            raise ValueError("Unreadable front reference")
+        masks=self.segmenter.segment(image)
+        if not masks["front"].any():
+            raise ValueError("No usable near-frontal eyewear mask")
+        style=self.classifier.classify_style(image,masks["front"])
+        measured,_=self.measurer.extract_from_images(image,mask=masks["front"],shape=style.shape,
+                material=style.material,components=masks.get("components"),
+                component_detections=masks.get("component_detections"))
+        measured=apply_calibration(measured,calibration,front_pixel_spans(masks["front"],masks.get("components")))
+        return measured.model_dump(mode="json")
+
     def run_from_images(
         self,
         front_path: Path | str,
@@ -98,6 +115,7 @@ class DeformationPipeline:
         template_override: str | None = None,
         top_path: Path | str | None = None,
         known_frame_width_mm: float | None = None,
+        calibration: Calibration | None = None,
     ) -> dict:
         front = self._imread(front_path)
         if front is None:
@@ -106,7 +124,7 @@ class DeformationPipeline:
         side = self._imread(side_path) if side_path else None
         top = self._imread(top_path) if top_path else None
 
-        return self.run_from_arrays(front, side, output_path, color, template_override, top=top, known_frame_width_mm=known_frame_width_mm)
+        return self.run_from_arrays(front, side, output_path, color, template_override, top=top, known_frame_width_mm=known_frame_width_mm, calibration=calibration)
 
     def run_from_measurements(
         self,
@@ -117,7 +135,7 @@ class DeformationPipeline:
     ) -> dict:
         style = self._style_from_measurements(measurements)
         features = self.feature_extractor.from_measurements(measurements, style)
-        match = self.matcher.match(features, template_name)
+        match = self.matcher.match(features, template_name, measurements=measurements)
         template_info = match.best.template
         template_name = template_info.name
 
@@ -131,7 +149,7 @@ class DeformationPipeline:
             measurements=measurements,
         )
         rim_pull = self.library.rim_pull_strength(template_name)
-        deformer = MeshDeformer(scene, template_info.dimensions, rim_pull_strength=rim_pull)
+        deformer = MeshDeformer(scene, template_info.dimensions, rim_pull_strength=rim_pull, continuous=True)
         deformed_ctx, quality = deformer.deform(ctx)
         if not quality.passed:
             raise ValueError("Geometry validation failed: " + ", ".join(quality.warnings))
@@ -183,6 +201,7 @@ class DeformationPipeline:
         template_override: str | None = None,
         top: np.ndarray | None = None,
         known_frame_width_mm: float | None = None,
+        calibration: Calibration | None = None,
     ) -> dict:
         report = PipelineReport()
 
@@ -222,6 +241,9 @@ class DeformationPipeline:
             known_frame_width_mm=known_frame_width_mm,
             components=masks.get("components"), component_detections=masks.get("component_detections"),
         )
+        measurements = apply_calibration(measurements, Calibration.with_frame_reference(calibration,known_frame_width_mm),
+                                         front_pixel_spans(masks["front"], masks.get("components")))
+        require_confirmation(measurements)
         s3.finish(
             t,
             frame_width=measurements.frame_width,
@@ -238,7 +260,7 @@ class DeformationPipeline:
 
         s5 = report.add("Template Scoring")
         t = s5.start()
-        match = self.matcher.match(features, template_override)
+        match = self.matcher.match(features, template_override, measurements=measurements)
         template_info = match.best.template
         template_name = template_info.name
         s5.finish(
@@ -264,8 +286,8 @@ class DeformationPipeline:
             measurements=measurements,
         )
         rim_pull = self.library.rim_pull_strength(template_name)
-        deformer = MeshDeformer(scene, template_info.dimensions, rim_pull_strength=rim_pull)
-        deformed_ctx, quality = deformer.deform(ctx, lens_contour)
+        deformer = MeshDeformer(scene, template_info.dimensions, rim_pull_strength=rim_pull, continuous=True)
+        deformed_ctx, quality = deformer.deform(ctx, None if descriptor.raw.get("hinge_surfaces_mm") else lens_contour)
         if not quality.passed:
             raise ValueError("Geometry validation failed: " + ", ".join(quality.warnings))
         deformed = deformed_ctx.template_scene
@@ -346,6 +368,7 @@ class DeformationPipeline:
         template_override: str | None = None,
         return_quality: bool = False,
         known_frame_width_mm: float | None = None,
+        calibration: Calibration | None = None,
     ) -> dict:
         """
         Run the full pipeline on 4-6 images:
@@ -366,6 +389,7 @@ class DeformationPipeline:
         
         extracted_views = []
         front_image = None
+        front_observations = []
         front_lens_contour = None
         
         for path in image_paths:
@@ -394,6 +418,8 @@ class DeformationPipeline:
             
             extracted_views.append((view_type, measurements))
             
+            if view_type == "front":
+                front_observations.append(front_pixel_spans(masks["front"], masks.get("components")))
             if view_type == "front" and front_image is None:
                 front_image = img
                 front_lens_contour = lens_contour
@@ -412,6 +438,10 @@ class DeformationPipeline:
         measurement_evidence = {view: [m.measurement_evidence for v, m in extracted_views if v == view]
                                 for view in sorted(view_types)}
 
+        references=Calibration.with_frame_reference(calibration,known_frame_width_mm)
+        fused_measurements = apply_calibration(fused_measurements, references, fuse_front_spans(front_observations,references))
+        require_confirmation(fused_measurements)
+
         # Detect lens opacity and dominant color
         lens_opacity, lens_color = opacity_detector.detect(front_image, front_lens_contour)
         fused_measurements.lens_color = lens_color
@@ -425,7 +455,7 @@ class DeformationPipeline:
         
         style = self._style_from_measurements(fused_measurements)
         features = self.feature_extractor.from_measurements(fused_measurements, style)
-        match = self.matcher.match(features, template_override)
+        match = self.matcher.match(features, template_override, measurements=fused_measurements)
         template_info = match.best.template
         template_name = template_info.name
         s2.finish(
@@ -451,8 +481,8 @@ class DeformationPipeline:
             measurements=fused_measurements,
         )
         rim_pull = self.library.rim_pull_strength(template_name)
-        deformer = MeshDeformer(scene, template_info.dimensions, rim_pull_strength=rim_pull)
-        deformed_ctx, quality = deformer.deform(ctx, front_lens_contour)
+        deformer = MeshDeformer(scene, template_info.dimensions, rim_pull_strength=rim_pull, continuous=True)
+        deformed_ctx, quality = deformer.deform(ctx, None if descriptor.raw.get("hinge_surfaces_mm") else front_lens_contour)
         if not quality.passed:
             raise ValueError("Geometry validation failed: " + ", ".join(quality.warnings))
         deformed = deformed_ctx.template_scene

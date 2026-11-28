@@ -26,6 +26,8 @@ class MeasurementFuser:
         by_view: dict[str, list[Measurements]] = {}
         for view_type, m in views:
             key = (view_type or "unknown").lower().strip()
+            if key in ("left_side", "right_side"):
+                key = "side"
             by_view.setdefault(key, []).append(m)
 
         any_ms = [m for ms_list in by_view.values() for m in ms_list]
@@ -44,7 +46,8 @@ class MeasurementFuser:
                         if val is None:
                             continue
                         try:
-                            pairs.append((float(val), w))
+                            score = m.measurement_evidence.get(attr, {}).get("confidence")
+                            pairs.append((float(val), w * (max(.01, float(score)) if score is not None else 1.)))
                         except (TypeError, ValueError):
                             continue
                 return pairs
@@ -52,7 +55,7 @@ class MeasurementFuser:
             # Views that can actually see the quantity are authoritative: pool them first and
             # only fall back to every view when none of them reported it.
             pairs = collect(preferred) if preferred else []
-            if not pairs:
+            if not preferred:
                 pairs = collect(None)
             if not pairs:
                 return None
@@ -99,6 +102,7 @@ class MeasurementFuser:
         rim_thickness = float(np.clip(rim_thickness, 0.5, 4.0))
 
         return Measurements(
+            measurement_evidence=base_ms.measurement_evidence.copy(),
             frame_width=round(frame_width, 1),
             lens_width=round(lens_width, 1),
             lens_height=round(lens_height, 1),

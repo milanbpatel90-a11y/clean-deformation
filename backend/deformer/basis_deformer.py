@@ -16,6 +16,22 @@ from backend.deformer.quality_checker import QualityReport
 
 
 class BasisDeformer:
+    def deform_for_review(self, measurements):
+        """Apply the registered basis, then correct shaft arc length in world millimetres."""
+        from backend.deformer.interface_geometry import arc_length, fit_temple_length, temple_centerline
+        from backend.deformer.scene import prepare_scene
+        scene,quality=self.deform(measurements)
+        world=prepare_scene(scene)
+        arcs={}
+        for side in ("Left","Right"):
+            arm=world.geometry[side+"Temple"]
+            pivot=world.geometry[side+"Hinge"].bounds.mean(0)
+            before=arc_length(temple_centerline(arm,96,pivot))
+            fit_temple_length(arm,measurements.temple_length,pivot)
+            arcs[side]=[before,arc_length(temple_centerline(arm,96,pivot))]
+        world.metadata.update(review_only=True,commercially_approved=False,vto_approved=False,physical_arc_mm=arcs)
+        return world,quality
+
     def __init__(self, root: Path):
         self.root = Path(root)
         descriptor_path = self.root / "metadata/template.json"

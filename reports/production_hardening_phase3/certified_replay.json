@@ -1,0 +1,142 @@
+[
+  {
+    "index": 3000,
+    "stratum": "phase2_replay",
+    "parameters": "{\"frame_width\": 140.4, \"lens_width\": 50.7, \"lens_height\": 36.8, \"bridge_width\": 15.63, \"temple_length\": 135, \"rim_thickness\": 2.7, \"temple_curve_angle\": 8.0, \"nose_pad_distance\": 20.4, \"nose_pad_angle\": 15.0, \"nose_pad_height\": 9.6, \"shape\": \"browline\", \"material\": \"plastic\"}",
+    "valid": true,
+    "geometry": "{\"frame_width\": 140.35845947265628, \"left_lens_width\": 50.70952701568604, \"left_lens_height\": 36.80024480819702, \"right_lens_width\": 50.70952796936035, \"right_lens_height\": 36.80024480819702, \"bridge_width\": 15.630999565124513, \"left_seat\": {\"gap_mm\": 0.0, \"overlap_mm\": 0.9493256586285924, \"aperture_area_mm2\": 1440.1827343927955, \"samples\": 256, \"depth_samples\": 256, \"max_depth_gap_mm\": 0.018981000000000137, \"max_insertion_mm\": 0.0}, \"left_bridge_attachment_gap\": 0.016382236425474744, \"left_hinge_contacts_verified\": true, \"left_hinge_drift\": 0.021146889017325348, \"left_temple_length\": 135.05746145944693, \"right_seat\": {\"gap_mm\": 0.0, \"overlap_mm\": 0.9535400763039603, \"aperture_area_mm2\": 1440.1828399049673, \"samples\": 256, \"depth_samples\": 256, \"max_depth_gap_mm\": 0.03788190000000036, \"max_insertion_mm\": 0.0}, \"right_bridge_attachment_gap\": 0.016382236425475635, \"right_hinge_contacts_verified\": true, \"right_hinge_drift\": 0.021163803021161914, \"right_temple_length\": 135.05746152849042}",
+    "khronos_errors": 0,
+    "sha256": "2437e45662acf37b0ec3385fe04651b46c259efa58e605573e2bd2ddc4780870",
+    "seconds": 12.421
+  },
+  {
+    "index": 3001,
+    "stratum": "phase2_replay",
+    "parameters": "{\"frame_width\": 140.4, \"lens_width\": 50.7, \"lens_height\": 36.8, \"bridge_width\": 15.63, \"temple_length\": 140, \"rim_thickness\": 2.7, \"temple_curve_angle\": 8.0, \"nose_pad_distance\": 20.4, \"nose_pad_angle\": 15.0, \"nose_pad_height\": 9.6, \"shape\": \"browline\", \"material\": \"plastic\"}",
+    "valid": true,
+    "geometry": "{\"frame_width\": 140.35845947265628, \"left_lens_width\": 50.70952701568604, \"left_lens_height\": 36.80024480819702, \"right_lens_width\": 50.70952796936035, \"right_lens_height\": 36.80024480819702, \"bridge_width\": 15.630999565124513, \"left_seat\": {\"gap_mm\": 0.0, \"overlap_mm\": 0.9493256586285924, \"aperture_area_mm2\": 1440.1827343927955, \"samples\": 256, \"depth_samples\": 256, \"max_depth_gap_mm\": 0.018981000000000137, \"max_insertion_mm\": 0.0}, \"left_bridge_attachment_gap\": 0.016382236425474744, \"left_hinge_contacts_verified\": true, \"left_hinge_drift\": 0.01821536187656892, \"left_temple_length\": 140.0408307262686, \"right_seat\": {\"gap_mm\": 0.0, \"overlap_mm\": 0.9535400763039603, \"aperture_area_mm2\": 1440.1828399049673, \"samples\": 256, \"depth_samples\": 256, \"max_depth_gap_mm\": 0.03788190000000036, \"max_insertion_mm\": 0.0}, \"right_bridge_attachment_gap\": 0.016382236425475635, \"right_hinge_contacts_verified\": true, \"right_hinge_drift\": 0.018235782220505103, \"right_temple_length\": 140.04083105099107}",
+    "khronos_errors": 0,
+    "sha256": "277f7f0d8bc85a36d213b325f7556efc95b1027652d464204467dff268ccc57e",
+    "seconds": 6.45
+  },
+  {
+    "index": 3002,
+    "stratum": "phase2_replay",
+    "parameters": "{\"frame_width\": 140.4, \"lens_width\": 50.7, \"lens_height\": 36.8, \"bridge_width\": 15.63, \"temple_length\": 145, \"rim_thickness\": 2.7, \"temple_curve_angle\": 8.0, \"nose_pad_distance\": 20.4, \"nose_pad_angle\": 15.0, \"nose_pad_height\": 9.6, \"shape\": \"browline\", \"material\": \"plastic\"}",
+    "valid": true,
+    "geometry": "{\"frame_width\": 140.35845947265628, \"left_lens_width\": 50.70952701568604, \"left_lens_height\": 36.80024480819702, \"right_lens_width\": 50.70952796936035, \"right_lens_height\": 36.80024480819702, \"bridge_width\": 15.630999565124513, \"left_seat\": {\"gap_mm\": 0.0, \"overlap_mm\": 0.9493256586285924, \"aperture_area_mm2\": 1440.1827343927955, \"samples\": 256, \"depth_samples\": 256, \"max_depth_gap_mm\": 0.018981000000000137, \"max_insertion_mm\": 0.0}, \"left_bridge_attachment_gap\": 0.016382236425474744, \"left_hinge_contacts_verified\": true, \"left_hinge_drift\": 0.020196512671184153, \"left_temple_length\": 145.02558533302704, \"right_seat\": {\"gap_mm\": 0.0, \"overlap_mm\": 0.9535400763039603, \"aperture_area_mm2\": 1440.1828399049673, \"samples\": 256, \"depth_samples\": 256, \"max_depth_gap_mm\": 0.03788190000000036, \"max_insertion_mm\": 0.0}, \"right_bridge_attachment_gap\": 0.016382236425475635, \"right_hinge_contacts_verified\": true, \"right_hinge_drift\": 0.0202162777537916, \"right_temple_length\": 145.0255847102204}",
+    "khronos_errors": 0,
+    "sha256": "43ab53cd4a859bc654de2d0b110f1147f1e25d0935aba8c3b8e747425bdc52c0",
+    "seconds": 6.015
+  },
+  {
+    "index": 3003,
+    "stratum": "phase2_replay",
+    "parameters": "{\"frame_width\": 140.4, \"lens_width\": 50.7, \"lens_height\": 36.8, \"bridge_width\": 15.63, \"temple_length\": 150, \"rim_thickness\": 2.7, \"temple_curve_angle\": 8.0, \"nose_pad_distance\": 20.4, \"nose_pad_angle\": 15.0, \"nose_pad_height\": 9.6, \"shape\": \"browline\", \"material\": \"plastic\"}",
+    "valid": true,
+    "geometry": "{\"frame_width\": 140.35845947265628, \"left_lens_width\": 50.70952701568604, \"left_lens_height\": 36.80024480819702, \"right_lens_width\": 50.70952796936035, \"right_lens_height\": 36.80024480819702, \"bridge_width\": 15.630999565124513, \"left_seat\": {\"gap_mm\": 0.0, \"overlap_mm\": 0.9493256586285924, \"aperture_area_mm2\": 1440.1827343927955, \"samples\": 256, \"depth_samples\": 256, \"max_depth_gap_mm\": 0.018981000000000137, \"max_insertion_mm\": 0.0}, \"left_bridge_attachment_gap\": 0.016382236425474744, \"left_hinge_contacts_verified\": true, \"left_hinge_drift\": 0.025979696030480292, \"left_temple_length\": 150.01611443697675, \"right_seat\": {\"gap_mm\": 0.0, \"overlap_mm\": 0.9535400763039603, \"aperture_area_mm2\": 1440.1828399049673, \"samples\": 256, \"depth_samples\": 256, \"max_depth_gap_mm\": 0.03788190000000036, \"max_insertion_mm\": 0.0}, \"right_bridge_attachment_gap\": 0.016382236425475635, \"right_hinge_contacts_verified\": true, \"right_hinge_drift\": 0.02599664341174829, \"right_temple_length\": 150.01611425559068}",
+    "khronos_errors": 0,
+    "sha256": "71f845a10dd570f3e45eb37734d6a13f6327e355aa047039883eca5d7f898bea",
+    "seconds": 6.385
+  },
+  {
+    "index": 3004,
+    "stratum": "phase2_replay",
+    "parameters": "{\"frame_width\": 140.4, \"lens_width\": 50.7, \"lens_height\": 36.8, \"bridge_width\": 15.63, \"temple_length\": 141.843, \"rim_thickness\": 2.7, \"temple_curve_angle\": 8.0, \"nose_pad_distance\": 20.4, \"nose_pad_angle\": 15.0, \"nose_pad_height\": 9.6, \"shape\": \"browline\", \"material\": \"plastic\"}",
+    "valid": true,
+    "geometry": "{\"frame_width\": 140.35845947265628, \"left_lens_width\": 50.70952701568604, \"left_lens_height\": 36.80024480819702, \"right_lens_width\": 50.70952796936035, \"right_lens_height\": 36.80024480819702, \"bridge_width\": 15.630999565124513, \"left_seat\": {\"gap_mm\": 0.0, \"overlap_mm\": 0.9493256586285924, \"aperture_area_mm2\": 1440.1827343927955, \"samples\": 256, \"depth_samples\": 256, \"max_depth_gap_mm\": 0.018981000000000137, \"max_insertion_mm\": 0.0}, \"left_bridge_attachment_gap\": 0.016382236425474744, \"left_hinge_contacts_verified\": true, \"left_hinge_drift\": 0.018364498151772594, \"left_temple_length\": 141.84313455043133, \"right_seat\": {\"gap_mm\": 0.0, \"overlap_mm\": 0.9535400763039603, \"aperture_area_mm2\": 1440.1828399049673, \"samples\": 256, \"depth_samples\": 256, \"max_depth_gap_mm\": 0.03788190000000036, \"max_insertion_mm\": 0.0}, \"right_bridge_attachment_gap\": 0.016382236425475635, \"right_hinge_contacts_verified\": true, \"right_hinge_drift\": 0.018385208967366902, \"right_temple_length\": 141.8431347121845}",
+    "khronos_errors": 0,
+    "sha256": "3b7f7e48049bc508708213cd83449c2d66adb8e6e579915499fbb5847fa07f1e",
+    "seconds": 4.718
+  },
+  {
+    "index": 3005,
+    "stratum": "phase2_replay",
+    "parameters": "{\"frame_width\": 144, \"lens_width\": 50.7, \"lens_height\": 36.8, \"bridge_width\": 15.63, \"temple_length\": 145, \"rim_thickness\": 2.7, \"temple_curve_angle\": 10, \"nose_pad_distance\": 20.4, \"nose_pad_angle\": 15.0, \"nose_pad_height\": 9.6, \"shape\": \"browline\", \"material\": \"plastic\"}",
+    "valid": true,
+    "geometry": "{\"frame_width\": 144.00000000000003, \"left_lens_width\": 50.70000171661377, \"left_lens_height\": 36.80000019073486, \"right_lens_width\": 50.69999885559081, \"right_lens_height\": 36.80000019073486, \"bridge_width\": 15.630000114440916, \"left_seat\": {\"gap_mm\": 0.0, \"overlap_mm\": 0.9492736911471906, \"aperture_area_mm2\": 1439.904465500513, \"samples\": 256, \"depth_samples\": 256, \"max_depth_gap_mm\": 0.01898069999999974, \"max_insertion_mm\": 0.0}, \"left_bridge_attachment_gap\": 0.016382236119863176, \"left_hinge_contacts_verified\": true, \"left_hinge_drift\": 0.11228684706474555, \"left_temple_length\": 145.02512325062355, \"right_seat\": {\"gap_mm\": 0.0, \"overlap_mm\": 0.9536314711668779, \"aperture_area_mm2\": 1439.904538078398, \"samples\": 256, \"depth_samples\": 256, \"max_depth_gap_mm\": 0.03788249999999982, \"max_insertion_mm\": 0.0}, \"right_bridge_attachment_gap\": 0.016382236119863176, \"right_hinge_contacts_verified\": true, \"right_hinge_drift\": 0.11228434637389798, \"right_temple_length\": 145.02512276498922}",
+    "khronos_errors": 0,
+    "sha256": "cb6765999a7b202023ec31c967d9f75fba2286bb9bf13c5f42489f71a01adc4f",
+    "seconds": 6.27
+  },
+  {
+    "index": 3006,
+    "stratum": "phase2_replay",
+    "parameters": "{\"frame_width\": 144, \"lens_width\": 51.7, \"lens_height\": 37.8, \"bridge_width\": 16.63, \"temple_length\": 145, \"rim_thickness\": 2.7, \"temple_curve_angle\": 10, \"nose_pad_distance\": 20.4, \"nose_pad_angle\": 15.0, \"nose_pad_height\": 9.6, \"shape\": \"browline\", \"material\": \"plastic\"}",
+    "valid": true,
+    "geometry": "{\"frame_width\": 144.00000000000003, \"left_lens_width\": 51.70000171661377, \"left_lens_height\": 37.80000019073486, \"right_lens_width\": 51.69999885559082, \"right_lens_height\": 37.80000019073486, \"bridge_width\": 16.6299991607666, \"left_seat\": {\"gap_mm\": 0.0, \"overlap_mm\": 0.9737404176089031, \"aperture_area_mm2\": 1508.2026959459984, \"samples\": 256, \"depth_samples\": 256, \"max_depth_gap_mm\": 0.01896679999999984, \"max_insertion_mm\": 0.0}, \"left_bridge_attachment_gap\": 0.016382913194688004, \"left_hinge_contacts_verified\": true, \"left_hinge_drift\": 0.02776154112154513, \"left_temple_length\": 145.02512308752364, \"right_seat\": {\"gap_mm\": 0.0, \"overlap_mm\": 0.9818584927481266, \"aperture_area_mm2\": 1508.202774679422, \"samples\": 256, \"depth_samples\": 256, \"max_depth_gap_mm\": 0.037880699999999656, \"max_insertion_mm\": 0.0}, \"right_bridge_attachment_gap\": 0.016382913194688004, \"right_hinge_contacts_verified\": true, \"right_hinge_drift\": 0.0277591903600036, \"right_temple_length\": 145.02512343020868}",
+    "khronos_errors": 0,
+    "sha256": "de78b04c28a8ede9f35a2e18ff5bbcd40079b29c089ad9d531499d0e62aaf1ea",
+    "seconds": 6.41
+  },
+  {
+    "index": 3007,
+    "stratum": "phase2_replay",
+    "parameters": "{\"frame_width\": 141.4, \"lens_width\": 50.7, \"lens_height\": 36.8, \"bridge_width\": 15.63, \"temple_length\": 141.843, \"rim_thickness\": 2.7, \"temple_curve_angle\": 8.0, \"nose_pad_distance\": 20.4, \"nose_pad_angle\": 15.0, \"nose_pad_height\": 9.6, \"shape\": \"browline\", \"material\": \"plastic\"}",
+    "valid": true,
+    "geometry": "{\"frame_width\": 141.39999389648438, \"left_lens_width\": 50.70000171661377, \"left_lens_height\": 36.80000019073486, \"right_lens_width\": 50.69999885559081, \"right_lens_height\": 36.80000019073486, \"bridge_width\": 15.630000114440916, \"left_seat\": {\"gap_mm\": 0.0, \"overlap_mm\": 0.9492832886082069, \"aperture_area_mm2\": 1439.903132845748, \"samples\": 256, \"depth_samples\": 256, \"max_depth_gap_mm\": 0.018981000000000137, \"max_insertion_mm\": 0.0}, \"left_bridge_attachment_gap\": 0.016382236119863176, \"left_hinge_contacts_verified\": true, \"left_hinge_drift\": 0.03648424883796223, \"left_temple_length\": 141.84313280149544, \"right_seat\": {\"gap_mm\": 0.0, \"overlap_mm\": 0.953603072453797, \"aperture_area_mm2\": 1439.9032053923522, \"samples\": 256, \"depth_samples\": 256, \"max_depth_gap_mm\": 0.037882599999999655, \"max_insertion_mm\": 0.0}, \"right_bridge_attachment_gap\": 0.016382236119863176, \"right_hinge_contacts_verified\": true, \"right_hinge_drift\": 0.03648788922080326, \"right_temple_length\": 141.84313322216585}",
+    "khronos_errors": 0,
+    "sha256": "097e8ec29aa22c466b5f883379f011c440e0073b6d8b51e21443d2e9bcf8b159",
+    "seconds": 4.981
+  },
+  {
+    "index": 3008,
+    "stratum": "phase2_replay",
+    "parameters": "{\"frame_width\": 140.4, \"lens_width\": 51.7, \"lens_height\": 36.8, \"bridge_width\": 15.63, \"temple_length\": 141.843, \"rim_thickness\": 2.7, \"temple_curve_angle\": 8.0, \"nose_pad_distance\": 20.4, \"nose_pad_angle\": 15.0, \"nose_pad_height\": 9.6, \"shape\": \"browline\", \"material\": \"plastic\"}",
+    "valid": true,
+    "geometry": "{\"frame_width\": 140.39999389648438, \"left_lens_width\": 51.70000171661377, \"left_lens_height\": 36.80000019073486, \"right_lens_width\": 51.69999885559082, \"right_lens_height\": 36.80000019073486, \"bridge_width\": 15.630000114440916, \"left_seat\": {\"gap_mm\": 0.0, \"overlap_mm\": 0.9527419714018037, \"aperture_area_mm2\": 1468.3016636237635, \"samples\": 256, \"depth_samples\": 256, \"max_depth_gap_mm\": 0.018904299999999985, \"max_insertion_mm\": 0.0}, \"left_bridge_attachment_gap\": 0.016382236119863176, \"left_hinge_contacts_verified\": true, \"left_hinge_drift\": 0.05683058619745788, \"left_temple_length\": 141.84313270226855, \"right_seat\": {\"gap_mm\": 0.0, \"overlap_mm\": 0.9475016292684315, \"aperture_area_mm2\": 1468.3017354284286, \"samples\": 256, \"depth_samples\": 256, \"max_depth_gap_mm\": 0.037889199999999956, \"max_insertion_mm\": 0.0}, \"right_bridge_attachment_gap\": 0.016382236119863176, \"right_hinge_contacts_verified\": true, \"right_hinge_drift\": 0.05683102450227136, \"right_temple_length\": 141.84313277958086}",
+    "khronos_errors": 0,
+    "sha256": "fc398823bade1ffec44eb25224052204e160928c75fc012e6a5be0dce1ae50d8",
+    "seconds": 5.204
+  },
+  {
+    "index": 3009,
+    "stratum": "phase2_replay",
+    "parameters": "{\"frame_width\": 140.4, \"lens_width\": 50.7, \"lens_height\": 37.8, \"bridge_width\": 15.63, \"temple_length\": 141.843, \"rim_thickness\": 2.7, \"temple_curve_angle\": 8.0, \"nose_pad_distance\": 20.4, \"nose_pad_angle\": 15.0, \"nose_pad_height\": 9.6, \"shape\": \"browline\", \"material\": \"plastic\"}",
+    "valid": true,
+    "geometry": "{\"frame_width\": 140.39999389648438, \"left_lens_width\": 50.70000171661377, \"left_lens_height\": 37.80000019073486, \"right_lens_width\": 50.69999885559081, \"right_lens_height\": 37.80000019073486, \"bridge_width\": 15.630000114440916, \"left_seat\": {\"gap_mm\": 0.0, \"overlap_mm\": 0.9700804113202847, \"aperture_area_mm2\": 1479.0303762161714, \"samples\": 256, \"depth_samples\": 256, \"max_depth_gap_mm\": 0.018916600000000283, \"max_insertion_mm\": 0.0}, \"left_bridge_attachment_gap\": 0.01638233608374328, \"left_hinge_contacts_verified\": true, \"left_hinge_drift\": 0.018371945734854296, \"left_temple_length\": 141.8431342241166, \"right_seat\": {\"gap_mm\": 0.0, \"overlap_mm\": 0.9795964188269127, \"aperture_area_mm2\": 1479.0304557116406, \"samples\": 256, \"depth_samples\": 256, \"max_depth_gap_mm\": 0.03787439999999975, \"max_insertion_mm\": 0.0}, \"right_bridge_attachment_gap\": 0.01638233608374328, \"right_hinge_contacts_verified\": true, \"right_hinge_drift\": 0.018392656566664296, \"right_temple_length\": 141.84313429806537}",
+    "khronos_errors": 0,
+    "sha256": "d0d3aa1f5bf92c2899682d3516432328739b80d042df3ce84a589829640a2eef",
+    "seconds": 5.199
+  },
+  {
+    "index": 3010,
+    "stratum": "phase2_replay",
+    "parameters": "{\"frame_width\": 140.4, \"lens_width\": 50.7, \"lens_height\": 36.8, \"bridge_width\": 16.630000000000003, \"temple_length\": 141.843, \"rim_thickness\": 2.7, \"temple_curve_angle\": 8.0, \"nose_pad_distance\": 20.4, \"nose_pad_angle\": 15.0, \"nose_pad_height\": 9.6, \"shape\": \"browline\", \"material\": \"plastic\"}",
+    "valid": true,
+    "geometry": "{\"frame_width\": 140.39999389648438, \"left_lens_width\": 50.70000171661377, \"left_lens_height\": 36.80000019073486, \"right_lens_width\": 50.69999885559081, \"right_lens_height\": 36.80000019073486, \"bridge_width\": 16.6299991607666, \"left_seat\": {\"gap_mm\": 0.0, \"overlap_mm\": 0.9492910189850903, \"aperture_area_mm2\": 1439.9020266592067, \"samples\": 256, \"depth_samples\": 256, \"max_depth_gap_mm\": 0.01898130000000009, \"max_insertion_mm\": 0.0}, \"left_bridge_attachment_gap\": 0.01638281323432929, \"left_hinge_contacts_verified\": true, \"left_hinge_drift\": 0.028662604232015623, \"left_temple_length\": 141.84313463767808, \"right_seat\": {\"gap_mm\": 0.0, \"overlap_mm\": 0.9535801984088058, \"aperture_area_mm2\": 1439.902099179846, \"samples\": 256, \"depth_samples\": 256, \"max_depth_gap_mm\": 0.037882699999999936, \"max_insertion_mm\": 0.0}, \"right_bridge_attachment_gap\": 0.01638281323432929, \"right_hinge_contacts_verified\": true, \"right_hinge_drift\": 0.028664593022979964, \"right_temple_length\": 141.8431347357589}",
+    "khronos_errors": 0,
+    "sha256": "fb33dcabcc40d10181d335d3745de5393d607ea5001232a7f975e3308707c575",
+    "seconds": 4.801
+  },
+  {
+    "index": 3011,
+    "stratum": "phase2_replay",
+    "parameters": "{\"frame_width\": 140.4, \"lens_width\": 50.7, \"lens_height\": 36.8, \"bridge_width\": 15.63, \"temple_length\": 141.843, \"rim_thickness\": 2.7, \"temple_curve_angle\": 9, \"nose_pad_distance\": 20.4, \"nose_pad_angle\": 15.0, \"nose_pad_height\": 9.6, \"shape\": \"browline\", \"material\": \"plastic\"}",
+    "valid": true,
+    "geometry": "{\"frame_width\": 140.35845947265628, \"left_lens_width\": 50.70952701568604, \"left_lens_height\": 36.80024480819702, \"right_lens_width\": 50.70952796936035, \"right_lens_height\": 36.80024480819702, \"bridge_width\": 15.630999565124513, \"left_seat\": {\"gap_mm\": 0.0, \"overlap_mm\": 0.9493256586285924, \"aperture_area_mm2\": 1440.1827343927955, \"samples\": 256, \"depth_samples\": 256, \"max_depth_gap_mm\": 0.018981000000000137, \"max_insertion_mm\": 0.0}, \"left_bridge_attachment_gap\": 0.016382236425474744, \"left_hinge_contacts_verified\": true, \"left_hinge_drift\": 0.01328458498111, \"left_temple_length\": 141.8435890012494, \"right_seat\": {\"gap_mm\": 0.0, \"overlap_mm\": 0.9535400763039603, \"aperture_area_mm2\": 1440.1828399049673, \"samples\": 256, \"depth_samples\": 256, \"max_depth_gap_mm\": 0.03788190000000036, \"max_insertion_mm\": 0.0}, \"right_bridge_attachment_gap\": 0.016382236425475635, \"right_hinge_contacts_verified\": true, \"right_hinge_drift\": 0.013291411808120697, \"right_temple_length\": 141.8435896803777}",
+    "khronos_errors": 0,
+    "sha256": "1497c519ba1a0122878548159679ffbd1e0815777b2caa9065ded98d9be4cef2",
+    "seconds": 4.955
+  },
+  {
+    "index": 3012,
+    "stratum": "phase2_replay",
+    "parameters": "{\"frame_width\": 140.4, \"lens_width\": 50.7, \"lens_height\": 36.8, \"bridge_width\": 12, \"temple_length\": 135, \"rim_thickness\": 2.7, \"temple_curve_angle\": 8.0, \"nose_pad_distance\": 20.4, \"nose_pad_angle\": 15.0, \"nose_pad_height\": 9.6, \"shape\": \"browline\", \"material\": \"plastic\"}",
+    "valid": true,
+    "geometry": "{\"frame_width\": 140.39999389648438, \"left_lens_width\": 50.69999933242798, \"left_lens_height\": 36.80000019073486, \"right_lens_width\": 50.700000286102295, \"right_lens_height\": 36.80000019073486, \"bridge_width\": 12.0, \"left_seat\": {\"gap_mm\": 0.0, \"overlap_mm\": 0.9492738456658854, \"aperture_area_mm2\": 1439.904483017629, \"samples\": 256, \"depth_samples\": 256, \"max_depth_gap_mm\": 0.018981000000000137, \"max_insertion_mm\": 0.0}, \"left_bridge_attachment_gap\": 0.016382236099627336, \"left_hinge_contacts_verified\": true, \"left_hinge_drift\": 0.11316985802334396, \"left_temple_length\": 135.0574609027792, \"right_seat\": {\"gap_mm\": 0.0, \"overlap_mm\": 0.9536316095976055, \"aperture_area_mm2\": 1439.9045493073086, \"samples\": 256, \"depth_samples\": 256, \"max_depth_gap_mm\": 0.03788290000000005, \"max_insertion_mm\": 0.0}, \"right_bridge_attachment_gap\": 0.016382236099627336, \"right_hinge_contacts_verified\": true, \"right_hinge_drift\": 0.11317212122221403, \"right_temple_length\": 135.05746155917228}",
+    "khronos_errors": 0,
+    "sha256": "9037e10ebf64ecb7678849be0281ad655d94c7e71d4733850e09af84f615d4be",
+    "seconds": 6.43
+  },
+  {
+    "index": 3013,
+    "stratum": "phase2_replay",
+    "parameters": "{\"frame_width\": 140.4, \"lens_width\": 50.7, \"lens_height\": 36.8, \"bridge_width\": 22, \"temple_length\": 160, \"rim_thickness\": 2.7, \"temple_curve_angle\": 8.0, \"nose_pad_distance\": 20.4, \"nose_pad_angle\": 15.0, \"nose_pad_height\": 9.6, \"shape\": \"browline\", \"material\": \"plastic\"}",
+    "valid": true,
+    "geometry": "{\"frame_width\": 140.39999389648438, \"left_lens_width\": 50.699999809265144, \"left_lens_height\": 36.80000019073486, \"right_lens_width\": 50.70000076293945, \"right_lens_height\": 36.80000019073486, \"bridge_width\": 22.0, \"left_seat\": {\"gap_mm\": 0.0, \"overlap_mm\": 0.9493136654432238, \"aperture_area_mm2\": 1439.8986437804322, \"samples\": 256, \"depth_samples\": 256, \"max_depth_gap_mm\": 0.018982400000000066, \"max_insertion_mm\": 0.0}, \"left_bridge_attachment_gap\": 0.01638261219914825, \"left_hinge_contacts_verified\": true, \"left_hinge_drift\": 0.18595496221716898, \"left_temple_length\": 160.00483030995096, \"right_seat\": {\"gap_mm\": 0.0, \"overlap_mm\": 0.9535137846440483, \"aperture_area_mm2\": 1439.8987118670234, \"samples\": 256, \"depth_samples\": 256, \"max_depth_gap_mm\": 0.037883200000000006, \"max_insertion_mm\": 0.0}, \"right_bridge_attachment_gap\": 0.01638261219914825, \"right_hinge_contacts_verified\": true, \"right_hinge_drift\": 0.18595176478684425, \"right_temple_length\": 160.00482995149508}",
+    "khronos_errors": 0,
+    "sha256": "569858c8e7f7b006a9f46aabd14436d3795b4821dd5ab9a4fac7ec562593cd57",
+    "seconds": 6.592
+  }
+]

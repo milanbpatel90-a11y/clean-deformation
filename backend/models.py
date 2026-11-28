@@ -56,6 +56,7 @@ class BridgeType(str, Enum):
 
 
 class Measurements(BaseModel):
+    ear_bend_delta: float = Field(default=0,ge=-3,le=3,allow_inf_nan=False)
     measurement_evidence: dict[str, dict[str, Any]] = Field(default_factory=dict)
     frame_width: float = Field(..., gt=0, allow_inf_nan=False, description="Total frame width in mm")
     lens_width: float = Field(..., gt=0, allow_inf_nan=False, description="Single lens width in mm")

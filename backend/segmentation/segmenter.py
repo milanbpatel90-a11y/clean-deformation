@@ -7,6 +7,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+from backend.segmentation.apertures import propose_apertures
 
 try:
     from ultralytics import YOLO
@@ -75,7 +76,16 @@ class GlassesSegmenter:
                 mask = np.zeros(image.shape[:2], dtype=np.uint8)
                 for component in result["masks"].values():
                     mask = cv2.bitwise_or(mask, component)
+                geometry_assisted = False
+                if not {"left_lens","right_lens"} <= result["masks"].keys():
+                    proposal = propose_apertures(image)
+                    if proposal:
+                        geometry_assisted = True
+                        for name,region in proposal.items():
+                            result["masks"].setdefault(name,region)
+                            mask = cv2.bitwise_or(mask,region)
                 return {"front": mask, "side": mask, "full": mask, "model_type": self.model_type,
+                        "geometry_assisted": geometry_assisted, "requires_image_review": geometry_assisted,
                         "components": result["masks"], "component_detections": result["detections"],
                         "detections": len(result["detections"])}
             return self._segment_yolo(image)

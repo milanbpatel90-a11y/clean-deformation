@@ -6,7 +6,8 @@ const deps = path.resolve('output/gltf-validation/node_modules');
 const { chromium } = require(path.join(deps, 'playwright-core'));
 const validator = require(path.join(deps, 'gltf-validator'));
 const phase2 = process.argv.includes('--phase2');
-const root = path.resolve(phase2 ? 'reports/production_hardening_phase2' : 'reports/production_hardening');
+const phase3 = process.argv.includes('--phase3');
+const root = path.resolve(phase3 ? 'reports/production_hardening_phase3' : phase2 ? 'reports/production_hardening_phase2' : 'reports/production_hardening');
 const previews = path.join(root, 'previews');
 const three = path.join(deps, 'three');
 const html = `<style>*{margin:0}canvas{display:block}</style><script type="importmap">
@@ -39,7 +40,9 @@ window.renderView=(view)=>{
 (async () => {
   fs.mkdirSync(previews, {recursive:true});
   const files = new Map();
-  if (phase2) {
+  if (phase3) {
+    for (const name of fs.readdirSync(path.join(root,'samples')).filter(n=>n.endsWith('.glb'))) files.set(name,path.join(root,'samples',name));
+  } else if (phase2) {
     for (const name of fs.readdirSync(root).filter(n=>n.endsWith('.glb'))) files.set(name,path.join(root,name));
   } else {
     for (const name of fs.readdirSync(path.join(root, 'candidates')).filter(n=>n.endsWith('.glb'))) {
@@ -89,12 +92,12 @@ window.renderView=(view)=>{
         if(url.hostname !== 'viewer.local') return route.fulfill({body:'',contentType:'text/javascript',headers:{'Access-Control-Allow-Origin':'*'}});
         if(url.pathname === '/') return route.fulfill({path:path.resolve('viewer/index.html'),contentType:'text/html'});
         if(url.pathname === '/api/auth/me') return route.fulfill({json:{user:{role:'viewer',username:'local-test',display_name:'Local reviewer'},permissions:[]}});
-        if(url.pathname === '/model.glb') return route.fulfill({path:files.get(phase2 ? 'browline_combined_review.glb' : 'after_browline_orange.glb')});
+        if(url.pathname === '/model.glb') return route.fulfill({path:files.get(phase3 ? 'browline_2.glb' : phase2 ? 'browline_combined_review.glb' : 'after_browline_orange.glb')});
         return route.fulfill({status:404,body:''});
       });
       await viewer.goto('http://viewer.local/?glb=/model.glb');
       await viewer.getByText('Loaded · Drag to rotate · Scroll to zoom',{exact:true}).waitFor();
-      if (phase2) {
+      if (phase2 || phase3) {
         await viewer.locator('#tryon-btn').click();
         await viewer.getByText('Try-on requires an approved model with calibrated landmarks',{exact:true}).waitFor();
       }

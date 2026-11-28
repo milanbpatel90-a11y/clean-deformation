@@ -1,0 +1,62 @@
+{
+  "seed": 2703,
+  "trials": 1100,
+  "passed": 1092,
+  "rejected": 8,
+  "strata": {
+    "native": 1,
+    "endpoint": 16,
+    "pairwise": 112,
+    "invalid": 8,
+    "random": 963
+  },
+  "rejections": [
+    {
+      "index": "129",
+      "reason": "frame_width outside calibrated range [140.4, 144]"
+    },
+    {
+      "index": "130",
+      "reason": "lens_width outside calibrated range [50.7, 51.7]"
+    },
+    {
+      "index": "131",
+      "reason": "lens_height outside calibrated range [36.8, 37.8]"
+    },
+    {
+      "index": "132",
+      "reason": "bridge_width outside calibrated range [12, 22]"
+    },
+    {
+      "index": "133",
+      "reason": "temple_length outside calibrated range [135, 160]"
+    },
+    {
+      "index": "134",
+      "reason": "temple_curve_angle outside calibrated range [8.0, 10]"
+    },
+    {
+      "index": "135",
+      "reason": "1 validation error for Measurements\near_bend_delta\n  Input should be less than or equal to 3 [type=less_than_equal, input_value=4, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.14/v/less_than_equal"
+    },
+    {
+      "index": "136",
+      "reason": "Brow wall adjustment exceeds 0.16 mm"
+    }
+  ],
+  "maxima_mm": {
+    "frame_width": 0.041541,
+    "bridge_width": 0.001,
+    "lens_width": 0.009528,
+    "lens_height": 0.000245,
+    "temple_length": 0.059752,
+    "hinge_gap": 0.245423,
+    "bridge_attachment_gap": 0.016383,
+    "max_insertion_mm": 0.0,
+    "max_depth_gap_mm": 0.037889,
+    "gap_mm": 0.0
+  },
+  "median_worker_seconds": 7.468,
+  "khronos_errors": 0,
+  "scope": "Finite sample, runtime validation required on every export. Parallel trial timings include serialization and validation."
+}

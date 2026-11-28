@@ -15,6 +15,7 @@ from backend.deformer.lens_deformer import LensDeformer
 from backend.deformer.rim_deformer import RimDeformer, fit_calibrated_front, fit_outer_frame_width
 from backend.deformer.temple_deformer import TempleDeformer
 from backend.deformer.interface_geometry import bind_interfaces, fit_temple_length
+from backend.deformer.continuous import apply_contours, ear_bend, adjust_brow_wall
 from backend.deformer.symmetry import SymmetrySolver
 from backend.deformer.smoother import MeshSmoother
 from backend.deformer.quality_checker import QualityChecker, QualityReport
@@ -29,8 +30,10 @@ class MeshDeformer:
         template_scene: trimesh.Scene,
         template_dims: TemplateDimensions,
         rim_pull_strength: float = 0.65,
+        continuous: bool = False,
     ):
         self.template_scene = template_scene
+        self.continuous = continuous
         self.template_dims = template_dims
         self.rim_pull_strength = float(np.clip(rim_pull_strength, 0.0, 1.0))
 
@@ -51,7 +54,7 @@ class MeshDeformer:
         lens_contour: LensContour | None = None,
     ) -> tuple[DeformationContext, QualityReport]:
         verified = context.descriptor.raw.get("verified_configurations")
-        if verified:
+        if verified and not self.continuous:
             if lens_contour is not None or not any(all(np.isclose(getattr(context.measurements,key),value,
                     rtol=0,atol=1e-6) for key,value in row.items()) for row in verified):
                 raise ValueError("Unsupported parameter combination or custom contour for the calibrated template")
@@ -67,8 +70,11 @@ class MeshDeformer:
             for key in dimensions
         )
         calibrated_front = context.descriptor.raw.get("front_parameterization") == "split_full_front_v1"
-        if not native and calibrated_front and lens_contour is None:
+        native = native and context.measurements.ear_bend_delta == 0
+        if not native and calibrated_front and (lens_contour is None or self.continuous):
             for key in ("rim_thickness", "nose_pad_height", "nose_pad_angle", "nose_pad_distance"):
+                if self.continuous and key=="rim_thickness":
+                    continue
                 value = getattr(context.measurements, key)
                 if value is not None and not np.isclose(value, getattr(self.template_dims, key)):
                     raise ValueError(f"Uncalibrated {key} change for {context.template_info.name}")
@@ -76,10 +82,17 @@ class MeshDeformer:
                                   atol=1e-9,rtol=0) for key in
                    ("frame_width","lens_width","lens_height","bridge_width")):
                 fit_calibrated_front(context)
+            if lens_contour is not None:
+                apply_contours(context,lens_contour)
+            wall_delta=context.measurements.rim_thickness-self.template_dims.rim_thickness
+            if self.continuous and abs(wall_delta)>1e-6:
+                context.template_scene.metadata["brow_wall_targets_mm"]=adjust_brow_wall(context,wall_delta)
             for side in ("Left", "Right"):
                 arm = context.mesh(side + "Temple")
                 pivot = context.mesh(side + "Hinge").bounds.mean(axis=0)
-                if not np.isclose(context.measurements.temple_length, self.template_dims.temple_length):
+                if context.measurements.ear_bend_delta:
+                    ear_bend(arm,context.measurements.ear_bend_delta)
+                if context.measurements.ear_bend_delta or not np.isclose(context.measurements.temple_length, self.template_dims.temple_length):
                     fit_temple_length(arm, context.measurements.temple_length,pivot)
                 angle = context.measurements.temple_curve_angle - self.template_dims.temple_curve_angle
                 if angle:

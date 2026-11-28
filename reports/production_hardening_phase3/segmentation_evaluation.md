@@ -1,0 +1,7 @@
+# Real-photo segmentation
+
+The pilot reused all ten Phase 2 reference groups and the existing six-class eyewear checkpoint. On the ten primary images the semantic checkpoint returned rim masks for reference groups 1, 2, 3, 6, 8 and 9 in this run. OpenCV contributed bilateral aperture proposals to the first three. The other photographs in each group were processed as documented in the CSV.
+
+The fallback looks for two closed contours with plausible eyewear proportions, comparable projected areas and heights, horizontal separation and near-horizontal alignment. Its output is marked geometry-assisted and requires image review. It cannot recover a transparent aperture without a visible boundary. It deliberately declines cluttered or oblique images without a qualifying pair. Reference groups 5, 7 and 10 still had no usable frontal observation. Group 4 had a missing primary mask and at least one usable alternate view. No low-confidence nose-pad, bridge or temple masks were substituted.
+
+The pilot images have no independently annotated anatomical masks. Precision, recall and mask IoU are therefore unavailable. The existing local training set supplies class-0 polygons only. The Phase 2 component training preflight still rejects it for six-class training. No model was retrained and no synthetic labels were counted as real ground truth. The small sample supports the measurement comparison for the merchant card. It cannot establish detection reliability across clear acetate, thin metal, transparent lenses and dark products.

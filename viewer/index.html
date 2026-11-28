@@ -212,6 +212,18 @@
     <input type="text" id="template-input" placeholder="auto-detect" />
   </div>
 
+  <fieldset id="product-dimensions">
+    <legend>Verify product measurements (mm)</legend>
+    <button id="inspect-dimensions" type="button">Estimate from front photo</button>
+    <output id="dimension-evidence"></output>
+    <label class="field">Frame width <input type="number" min="0.1" step="0.1" data-dimension="frame_width"></label>
+    <label class="field">Lens width <input type="number" min="0.1" step="0.1" data-dimension="lens_width"></label>
+    <label class="field">Lens height <input type="number" min="0.1" step="0.1" data-dimension="lens_height"></label>
+    <label class="field">Bridge width <input type="number" min="0.1" step="0.1" data-dimension="bridge_width"></label>
+    <label class="field">Temple length <input type="number" min="0.1" step="0.1" data-dimension="temple_length"></label>
+    <label class="field">Size marking <input id="size-marking" placeholder="50-18-145"></label>
+    <label><input type="checkbox" id="dimensions-confirmed"> I verified the five dimensions against the product.</label>
+  </fieldset>
   <button id="generate-btn" disabled>Generate 3D Mesh</button>
   <button id="tryon-btn" style="margin-top: 8px; width: 100%; padding: 10px; border-radius: 6px; border: none; background: #8be9fd; color: #1a1a2e; font-weight: 700; font-size: 14px; cursor: pointer; transition: background .2s;">Enable Webcam Try-On</button>
 
@@ -550,10 +562,56 @@ function renderPipelineStages(stages) {
 const statusBox = document.getElementById('status-box');
 const downloadBtn = document.getElementById('download-btn');
 
+document.getElementById('product-dimensions').addEventListener('input',event=>{
+  if(event.target.id!=='dimensions-confirmed') document.getElementById('dimensions-confirmed').checked=false;
+  if(event.target.dataset.dimension) delete event.target.dataset.estimated;
+});
+for (const id of ['input-front','input-multi']) {
+  document.getElementById(id).addEventListener('change',()=>{
+    document.getElementById('dimensions-confirmed').checked=false;
+    document.getElementById('dimension-evidence').textContent='';
+    document.getElementById('size-marking').value='';
+    for(const input of document.querySelectorAll('[data-dimension]')) {
+      input.value='';
+      delete input.dataset.estimated;
+    }
+  });
+}
+document.getElementById('inspect-dimensions').addEventListener('click',async()=>{
+  const file=document.getElementById('input-front').files[0];
+  const output=document.getElementById('dimension-evidence');
+  if(!file){output.textContent='Choose a front photo first.';return;}
+  const form=new FormData();
+  form.append('front',file);
+  const calibration={};
+  for(const field of document.querySelectorAll('[data-dimension]')){
+    if(field.value && field.dataset.estimated!=='true') calibration[field.dataset.dimension]=Number(field.value);
+  }
+  const marking=document.getElementById('size-marking').value.trim();
+  if(marking) calibration.size_marking=marking;
+  form.append('calibration_json',JSON.stringify(calibration));
+  try {
+    const response=await fetch('/api/calibrate/front',{method:'POST',body:form,headers:{'X-CSRF-Token':readCookie('defirmation_csrf')}});
+    const result=await response.json();
+    if(!response.ok) throw Error(result.detail || 'Measurement failed');
+    const notes=[];
+    for(const field of document.querySelectorAll('[data-dimension]')){
+      const key=field.dataset.dimension;
+      field.value=result[key];
+      field.dataset.estimated=String(!Object.hasOwn(calibration,key));
+      notes.push(key.replaceAll('_',' ')+': '+result.measurement_evidence[key].source.replaceAll('_',' '));
+    }
+    output.textContent=notes.join(' · ');
+    document.getElementById('dimensions-confirmed').checked=false;
+  } catch(error){output.textContent=error.message;}
+});
 document.getElementById('generate-btn').addEventListener('click', async () => {
   const frontFile = document.getElementById('input-front').files[0];
   const multiFiles = document.getElementById('input-multi').files;
   if (!frontFile && (!multiFiles || multiFiles.length === 0)) return;
+  if (!document.getElementById('dimensions-confirmed').checked) {
+    statusBox.textContent='Verify the product dimensions before generating.';return;
+  }
 
   const btn = document.getElementById('generate-btn');
   btn.disabled = true;
@@ -580,6 +638,13 @@ document.getElementById('generate-btn').addEventListener('click', async () => {
     if (topFile) form.append('top', topFile);
   }
 
+  const calibration = {};
+  for (const input of document.querySelectorAll('[data-dimension]')) {
+    if (input.value) calibration[input.dataset.dimension] = Number(input.value);
+  }
+  const marking = document.getElementById('size-marking').value.trim();
+  if (marking) calibration.size_marking = marking;
+  form.append('calibration_json', JSON.stringify(calibration));
   form.append('color', document.getElementById('color-pick').value);
   const tpl = document.getElementById('template-input').value.trim();
   if (tpl) form.append('template', tpl);
@@ -642,6 +707,12 @@ function onResults(results) {
   
   if (results.multiFaceLandmarks && results.multiFaceLandmarks.length > 0) {
     const landmarks = results.multiFaceLandmarks[0];
+    if (![168,234,454,10,152].every(i => landmarks[i] &&
+        [landmarks[i].x,landmarks[i].y,landmarks[i].z].every(Number.isFinite))) {
+      if (currentModel) currentModel.visible = false;
+      overlayStatus.textContent = 'Tracking lost';
+      return;
+    }
     
     // Landmark 168: Nose Bridge
     // Landmark 234: Left Temple; Landmark 454: Right Temple
@@ -668,6 +739,7 @@ function onResults(results) {
       const v_up = p_forehead.clone().sub(p_chin).normalize();
       const v_dir = new THREE.Vector3().crossVectors(v_width, v_up).normalize();
       const v_orthogonal_up = new THREE.Vector3().crossVectors(v_dir, v_width).normalize();
+      if (face_width < 1e-6 || v_dir.lengthSq() < .5) return;
       
       const m_rot = new THREE.Matrix4().makeBasis(v_width, v_orthogonal_up, v_dir);
       currentModel.rotation.setFromRotationMatrix(m_rot);

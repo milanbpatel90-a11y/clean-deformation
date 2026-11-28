@@ -50,6 +50,22 @@ def validate_bytes(data, expected, target, interfaces=None):
     if "Bridge" in meshes:
         actual["bridge_width"] = meshes["Bridge"].extents[0] * 1000
         checks.append(("bridge_width", target.bridge_width, 0.5))
+    for side,(x,thickness) in expected.metadata.get("brow_wall_targets_mm",{}).items():
+        from backend.deformer.continuous import brow_section
+        rim=meshes[side+"Rim"].copy()
+        rim.apply_scale(1000)
+        bottom,top=brow_section(rim,x)
+        key=side.lower()+"_brow_wall"
+        actual[key]=top-bottom
+        checks.append((key,thickness,.04))
+    for side,points in expected.metadata.get("requested_optical_loops_mm",{}).items():
+        from backend.deformer.interface_geometry import projected_surface
+        lens=meshes[side+"Lens"].copy()
+        lens.apply_scale(1000)
+        discrepancy=projected_surface(lens).exterior.hausdorff_distance(Polygon(points).exterior)
+        key=side.lower()+"_contour_error"
+        actual[key]=float(discrepancy)
+        checks.append((key,0,.5))
     for key, requested, tolerance in checks:
         if not np.isfinite(requested) or abs(actual[key] - requested) > tolerance:
             raise ValueError(f"{key}: measured {actual[key]:.3f} mm, target {requested:.3f} mm")
@@ -133,6 +149,11 @@ def validate_interfaces(scene, target, contract):
                     binding = bindings[key]
                     return np.asarray(binding["weights"]) @ points(binding)
                 gaps = [np.linalg.norm(bound(key)-bound(key+"_hardware")) for key in ("rim","arm")]
+                if "bridge" in bindings:
+                    bridge_gap=float(np.linalg.norm(bound("bridge")-bound("bridge_rim")))
+                    if not np.isfinite(bridge_gap) or bridge_gap>.5:
+                        raise ValueError(f"{side}: bridge attachment gap {bridge_gap:.3f} mm")
+                    actual[side.lower()+"_bridge_attachment_gap"]=bridge_gap
                 arm = scene.geometry[side+"Temple"].copy()
                 arm.apply_scale(1000)
                 pivot = scene.geometry[side+"Hinge"].bounds.mean(0)*1000

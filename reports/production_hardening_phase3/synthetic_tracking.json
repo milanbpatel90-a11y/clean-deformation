@@ -1,0 +1,41 @@
+{
+  "source": "analytic synthetic landmarks",
+  "results": [
+    {
+      "yaw": 0,
+      "pitch": 0,
+      "scale": 1,
+      "anchor_error": 0,
+      "rotation_error": 0
+    },
+    {
+      "yaw": -0.4,
+      "pitch": 0,
+      "scale": 0.9,
+      "anchor_error": 0,
+      "rotation_error": 0
+    },
+    {
+      "yaw": 0.4,
+      "pitch": 0,
+      "scale": 1.1,
+      "anchor_error": 0,
+      "rotation_error": 0
+    },
+    {
+      "yaw": 0,
+      "pitch": 0.25,
+      "scale": 0.85,
+      "anchor_error": 0,
+      "rotation_error": 2.9802322387695312e-8
+    },
+    {
+      "yaw": 0,
+      "pitch": -0.25,
+      "scale": 1.15,
+      "anchor_error": 0,
+      "rotation_error": 2.9802322387695312e-8
+    }
+  ],
+  "lost_pose_hidden": true
+}

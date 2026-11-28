@@ -107,7 +107,7 @@ def bind_interfaces(context, landmarks):
     for side in ("Left", "Right"):
         contact = {}
         for key, spec in landmarks[side].items():
-            name = side+spec["part"]
+            name = "Bridge" if spec["part"]=="Bridge" else side+spec["part"]
             source = trimesh.Trimesh(context.original_vertices[name], context.mesh(name).faces, process=False)
             points, distance, faces = trimesh.proximity.closest_point_naive(source,[spec["point_mm"]])
             if distance[0] > .03:
