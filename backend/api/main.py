@@ -88,6 +88,43 @@ app.include_router(rim_detection_routes.router)
 app.include_router(video_extraction_routes.router)
 
 
+def _validate_color(color: str) -> None:
+    """Validate color is a valid hex string (#RRGGBB)."""
+    import re
+    if not re.match(r'^#[0-9A-Fa-f]{6}$', color):
+        raise ValueError(f"Invalid color format: '{color}'. Expected #RRGGBB hex string.")
+
+
+def _validate_measurements(
+    frame_width: float | None = None,
+    lens_width: float | None = None,
+    lens_height: float | None = None,
+    bridge_width: float | None = None,
+    temple_length: float | None = None,
+) -> None:
+    """Validate numeric measurements are within sane ranges."""
+    if frame_width is not None and not (95 <= frame_width <= 185):
+        raise ValueError(f"frame_width {frame_width}mm outside valid range [95-185mm]")
+    if lens_width is not None and not (20 <= lens_width <= 80):
+        raise ValueError(f"lens_width {lens_width}mm outside valid range [20-80mm]")
+    if lens_height is not None and not (20 <= lens_height <= 80):
+        raise ValueError(f"lens_height {lens_height}mm outside valid range [20-80mm]")
+    if bridge_width is not None and not (8 <= bridge_width <= 32):
+        raise ValueError(f"bridge_width {bridge_width}mm outside valid range [8-32mm]")
+    if temple_length is not None and not (100 <= temple_length <= 180):
+        raise ValueError(f"temple_length {temple_length}mm outside valid range [100-180mm]")
+
+
+def _validate_template_exists(template: str | None) -> None:
+    """Validate template name exists in library."""
+    if template is not None:
+        available = library.list_templates()
+        if template not in available:
+            raise ValueError(
+                f"Template '{template}' not found. Available templates: {', '.join(available)}"
+            )
+
+
 def _pick_active_template(available: list[str]) -> str | None:
     for name in PREFERRED_TEMPLATES:
         if name in available:
@@ -151,8 +188,20 @@ def health():
     """Liveness + basic readiness for production monitoring."""
     available = library.list_templates()
     active = _pick_active_template(available)
+    
+    # Check if worker can actually deform
+    worker_ready = False
+    try:
+        worker_ready = (
+            len(available) > 0  # At least 1 template available
+            and pipeline is not None  # Pipeline initialized
+        )
+    except Exception:
+        worker_ready = False
+    
     return {
-        "status": "ok",
+        "liveness": "ok",  # Renamed from "status"
+        "worker_ready": worker_ready,
         "version": "1.2.0",
         "templates_available": len(available),
         "active_template": active,
@@ -182,6 +231,14 @@ async def deform_from_images(
     user: dict = Depends(require_roles("owner", "editor", "operator")),
 ):
     """Upload up to 3 images (front, side, top), detect measurements, deform template, export GLB."""
+    
+    # Validate parameters
+    try:
+        _validate_color(color)
+        _validate_template_exists(template)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    
     job_id = uuid.uuid4().hex[:12]
     work_dir = OUTPUT_DIR / f"_upload_{job_id}"
     work_dir.mkdir(parents=True, exist_ok=True)
@@ -241,6 +298,14 @@ async def deform_from_multiple_images(
     user: dict = Depends(require_roles("owner", "editor", "operator")),
 ):
     """Upload multiple product images, classify views, fuse measurements, deform template, and export GLB."""
+    
+    # Validate parameters
+    try:
+        _validate_color(color)
+        _validate_template_exists(template)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    
     job_id = uuid.uuid4().hex[:12]
     work_dir = OUTPUT_DIR / f"_upload_multi_{job_id}"
     work_dir.mkdir(parents=True, exist_ok=True)
@@ -312,6 +377,21 @@ async def deform_from_measurements(
     user: dict = Depends(require_roles("owner", "editor", "operator")),
 ):
     """Deform template directly from known measurements (no images required)."""
+    
+    # Validate parameters
+    try:
+        _validate_color(color)
+        _validate_template_exists(template)
+        _validate_measurements(
+            frame_width=frame_width,
+            lens_width=lens_width,
+            lens_height=lens_height,
+            bridge_width=bridge_width,
+            temple_length=temple_length,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    
     try:
         measurements = Measurements(
             frame_width=frame_width,
