@@ -73,6 +73,7 @@ class GlassesSegmenter:
             labels = class_names.values() if isinstance(class_names, dict) else class_names
             if {"left_lens", "right_lens"} <= set(labels):
                 result = self.segment_detailed(image)
+                model_fallback = result.get("model_fallback", False)
                 mask = np.zeros(image.shape[:2], dtype=np.uint8)
                 for component in result["masks"].values():
                     mask = cv2.bitwise_or(mask, component)
@@ -84,11 +85,28 @@ class GlassesSegmenter:
                         for name,region in proposal.items():
                             result["masks"].setdefault(name,region)
                             mask = cv2.bitwise_or(mask,region)
+                if not mask.any():
+                    # Model (and geometry assist) found nothing usable on this image —
+                    # fall back to the classical detector rather than reporting no eyewear.
+                    fallback = self._segment_opencv(image)
+                    return {"front": fallback["full"], "side": fallback["full"], "full": fallback["full"],
+                            "model_type": self.model_type, "geometry_assisted": geometry_assisted,
+                            "requires_image_review": True, "model_fallback": True,
+                            "components": result["masks"], "component_detections": result["detections"],
+                            "detections": len(result["detections"])}
                 return {"front": mask, "side": mask, "full": mask, "model_type": self.model_type,
-                        "geometry_assisted": geometry_assisted, "requires_image_review": geometry_assisted,
+                        "geometry_assisted": geometry_assisted,
+                        "requires_image_review": geometry_assisted or model_fallback,
+                        "model_fallback": model_fallback,
                         "components": result["masks"], "component_detections": result["detections"],
                         "detections": len(result["detections"])}
-            return self._segment_yolo(image)
+            result = self._segment_yolo(image)
+            if not result["full"].any():
+                fallback = self._segment_opencv(image)
+                fallback["model_fallback"] = True
+                return fallback
+            result["model_fallback"] = False
+            return result
         return self._segment_opencv(image)
 
 
@@ -133,6 +151,13 @@ class GlassesSegmenter:
                     "class_id": class_id, "class_name": class_name, "confidence": confidence,
                     "bbox": [max(0, x1), max(0, y1), min(width, x2), min(height, y2)],
                 })
+        if not masks:
+            # The trained eyewear model produced no usable detections on this image —
+            # fall back to the classical detector so downstream stages still get a mask.
+            fallback = self._segment_opencv(image)
+            if fallback["full"].any():
+                return {"model_type": self.model_type, "masks": {"rim": fallback["full"]}, "detections": [],
+                        "semantic_model_available": True, "model_fallback": True}
         return {"model_type": self.model_type, "masks": masks, "detections": detections, "semantic_model_available": True}
 
     def _segment_yolo(self, image: np.ndarray) -> dict[str, np.ndarray]:
