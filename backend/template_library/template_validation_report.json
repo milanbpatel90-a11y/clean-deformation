@@ -1,0 +1,20 @@
+{
+  "valid_templates": [
+    "acetate_black",
+    "browline_metal",
+    "browline_orange",
+    "cat_eye_gold",
+    "clubmaster_brown",
+    "geometric_metal",
+    "oversized_clear",
+    "plastic_tortoise",
+    "rectangle_metal",
+    "rectangle_plastic",
+    "rimless_titanium",
+    "round_wire_metal",
+    "slim_rectangle_steel"
+  ],
+  "invalid_templates": [],
+  "total_valid": 13,
+  "total_invalid": 0
+}

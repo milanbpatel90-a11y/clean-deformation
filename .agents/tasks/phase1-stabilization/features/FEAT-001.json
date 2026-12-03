@@ -1,0 +1,29 @@
+{
+  "id": "FEAT-001",
+  "type": "fix",
+  "description": "Fix critical API bugs in backend/api/rim_detection_routes.py and backend/api/main.py: replace invalid cv2.COLOR_BGR2BGR constant with cv2.IMREAD_COLOR on line 358, add upload size limit (10MB), add decoded image resolution limits (4096x4096), wrap internal errors to prevent sensitive details from reaching clients, separate liveness and readiness checks in /api/health endpoint, add parameter validation.",
+  "status": "completed",
+  "steps": [
+    "Fix backend/api/rim_detection_routes.py line 358: change cv2.imdecode(nparr, cv2.COLOR_BGR2BGR) to cv2.imdecode(nparr, cv2.IMREAD_COLOR). This is an invalid OpenCV constant causing runtime errors.",
+    "Add upload size validation in rim_detection_routes.py calibrate_template endpoint: reject files > 10MB (10 * 1024 * 1024 bytes) before processing with HTTPException 413.",
+    "Add decoded image resolution validation in rim_detection_routes.py: after cv2.imdecode, check image.shape and reject images > 4096x4096 with HTTPException 400.",
+    "Wrap exception handling in rim_detection_routes.py calibrate_template endpoint: catch generic Exception, log full traceback to logger.error, but return HTTPException(500, 'Internal processing error') without exposing stack traces to client.",
+    "Update backend/api/main.py /api/health endpoint: add worker_ready boolean field that checks if pipeline can actually deform (verify template library has at least 1 template, deformation pipeline initialized). Rename existing check to 'liveness'.",
+    "Add Form parameter validation in backend/api/main.py deform endpoints: validate color is valid hex string (#RRGGBB), template name exists in library, numeric measurements are within sane ranges (frame_width 95-185mm, lens_width 20-80mm, lens_height 20-80mm, bridge_width 8-32mm, temple_length 100-180mm)."
+  ],
+  "acceptance_criteria": [
+    "Line 358 of backend/api/rim_detection_routes.py uses cv2.IMREAD_COLOR instead of cv2.COLOR_BGR2BGR",
+    "Upload size validation rejects files > 10MB with status 413",
+    "Image resolution validation rejects images > 4096x4096 with status 400",
+    "Exception handling does not expose internal stack traces to API clients",
+    "/api/health returns both 'liveness' and 'worker_ready' fields with appropriate checks",
+    "Invalid measurement parameters are rejected with status 400 and descriptive error messages"
+  ],
+  "verification": [
+    "Run pytest tests/ -v to confirm all 79 tests still pass",
+    "Manually start server with 'python -m uvicorn backend.api.main:app --reload' and test /api/health returns worker_ready field",
+    "Test calibrate_template endpoint rejects oversized uploads and malformed images"
+  ],
+  "blocked_reason": null,
+  "findings": "All 6 steps completed successfully. Fixed critical OpenCV bug (cv2.COLOR_BGR2BGR → cv2.IMREAD_COLOR) in rim_detection_routes.py line 358. Added upload size validation (10MB limit), image resolution validation (4096x4096 limit), and proper exception wrapping to prevent sensitive error details from reaching clients. Updated /api/health endpoint to separate liveness and worker_ready checks. Added comprehensive Form parameter validation for all deform endpoints: color hex validation (#RRGGBB format), template existence checks, and numeric measurement range validation (frame_width 95-185mm, lens_width 20-80mm, lens_height 20-80mm, bridge_width 8-32mm, temple_length 100-180mm). All 79 tests pass with 1 skipped."
+}

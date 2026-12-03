@@ -346,16 +346,29 @@ async def apply_rim_detection_to_template(
         # Run rim detection first
         contents = await file.read()
         
-        # Create temporary file
-        with tempfile.NamedTemporaryFile(suffix=".jpg", delete=False) as tmp:
-            tmp.write(contents)
-            tmp_path = tmp.name
+        # Step 2: Upload size validation - reject files > 10MB
+        MAX_UPLOAD_SIZE = 10 * 1024 * 1024  # 10MB
+        if len(contents) > MAX_UPLOAD_SIZE:
+            raise HTTPException(
+                status_code=413,
+                detail=f"File too large: {len(contents)} bytes exceeds {MAX_UPLOAD_SIZE} bytes limit"
+            )
         
-        # Reopen as UploadFile-like
-        from fastapi import File as FastAPIFile
-        
+        # Decode image directly from buffer
         nparr = np.frombuffer(contents, np.uint8)
-        image = cv2.imdecode(nparr, cv2.COLOR_BGR2BGR)
+        image = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
+        
+        if image is None:
+            raise HTTPException(status_code=400, detail="Invalid image file")
+        
+        # Step 3: Image resolution validation - reject images > 4096x4096
+        h, w = image.shape[:2]
+        MAX_RESOLUTION = 4096
+        if w > MAX_RESOLUTION or h > MAX_RESOLUTION:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Image resolution too large: {w}x{h} exceeds {MAX_RESOLUTION}x{MAX_RESOLUTION} limit"
+            )
         
         engine = get_rim_engine()
         mask = engine.get_glasses_mask(image)
@@ -379,9 +392,14 @@ async def apply_rim_detection_to_template(
             },
         })
     
+    except HTTPException:
+        # Re-raise HTTPExceptions as-is
+        raise
     except Exception as e:
-        logger.error(f"Template calibration failed: {e}")
-        raise HTTPException(status_code=500, detail=str(e))
+        # Step 4: Wrap internal errors to prevent sensitive details from reaching clients
+        import traceback
+        logger.error(f"Template calibration failed: {e}\n{traceback.format_exc()}")
+        raise HTTPException(status_code=500, detail="Internal processing error")
 
 
 @router.get("/status")

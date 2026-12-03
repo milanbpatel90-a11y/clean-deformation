@@ -1,0 +1,73 @@
+{
+  "template": "geometric_metal",
+  "target_measurements": {
+    "frame_width": 150.0,
+    "bridge_width": 20.0,
+    "temple_length": 145.0,
+    "lens_width": 56.0,
+    "lens_height": 42.0
+  },
+  "before": {
+    "frame_width": 127.62097930908203,
+    "bridge_width": 20.50055980682373,
+    "temple_length": 10.703872680664062,
+    "lens_width": 51.357123374938965,
+    "lens_height": 40.35362005233765
+  },
+  "after": {
+    "frame_width": 135.6261124216955,
+    "bridge_width": 20.665343831456823,
+    "temple_length": 12.374857173201939,
+    "lens_width": 55.116411884691836,
+    "lens_height": 41.422616920838934
+  },
+  "deltas": {
+    "frame_width": 8.005133112613464,
+    "bridge_width": 0.16478402463309294,
+    "temple_length": 1.670984492537876,
+    "lens_width": 3.7592885097528708,
+    "lens_height": 1.0689968685012872
+  },
+  "checks": {
+    "frame_width_changed": true,
+    "bridge_width_changed": true,
+    "temple_length_changed": true,
+    "lens_width_changed": true,
+    "lens_height_changed": true,
+    "lens_seating_Left": true,
+    "lens_seating_Right": true,
+    "hinge_attachment_Left": true,
+    "hinge_attachment_Right": true,
+    "symmetry_rim": true,
+    "symmetry_lens": true,
+    "symmetry_temple": true,
+    "no_collision_Frame_vs_LeftLens": true,
+    "no_collision_Frame_vs_RightLens": true,
+    "no_collision_Frame_vs_LeftTemple": true,
+    "no_collision_Frame_vs_RightTemple": true,
+    "export_matches_deformation": true
+  },
+  "quality_score": 99.0,
+  "symmetry": {
+    "rim_width_diff": 0.0015526896006008428,
+    "lens_width_diff": 1.0295725161313385e-07,
+    "temple_length_diff": 0.05778816903811901,
+    "rim_width_pass": true,
+    "lens_width_pass": true,
+    "temple_length_pass": true
+  },
+  "lens_seating": {
+    "Left": true,
+    "Right": true
+  },
+  "hinge_attachment": {
+    "Left": true,
+    "Right": true
+  },
+  "mesh_intersections": {
+    "Frame_vs_LeftLens": false,
+    "Frame_vs_RightLens": false,
+    "Frame_vs_LeftTemple": false,
+    "Frame_vs_RightTemple": false
+  }
+}
