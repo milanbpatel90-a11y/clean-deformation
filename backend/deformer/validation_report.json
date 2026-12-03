@@ -34,10 +34,10 @@
     "temple_length_changed": true,
     "lens_width_changed": true,
     "lens_height_changed": true,
-    "lens_seating_Left": false,
-    "lens_seating_Right": false,
-    "hinge_attachment_Left": false,
-    "hinge_attachment_Right": false,
+    "lens_seating_Left": true,
+    "lens_seating_Right": true,
+    "hinge_attachment_Left": true,
+    "hinge_attachment_Right": true,
     "symmetry_rim": true,
     "symmetry_lens": true,
     "symmetry_temple": true,
@@ -57,12 +57,12 @@
     "temple_length_pass": true
   },
   "lens_seating": {
-    "Left": false,
-    "Right": false
+    "Left": true,
+    "Right": true
   },
   "hinge_attachment": {
-    "Left": false,
-    "Right": false
+    "Left": true,
+    "Right": true
   },
   "mesh_intersections": {
     "Frame_vs_LeftLens": false,

@@ -342,6 +342,7 @@ async def apply_rim_detection_to_template(
         }
     """
     
+    tmp_path = None
     try:
         # Run rim detection first
         contents = await file.read()
@@ -407,6 +408,13 @@ async def apply_rim_detection_to_template(
         import traceback
         logger.error(f"Template calibration failed: {e}\n{traceback.format_exc()}")
         raise HTTPException(status_code=500, detail="Internal processing error")
+    finally:
+        # Clean up temporary file
+        if tmp_path and Path(tmp_path).exists():
+            try:
+                Path(tmp_path).unlink()
+            except Exception as e:
+                logger.warning(f"Failed to clean up temporary file {tmp_path}: {e}")
 
 
 @router.get("/status")
