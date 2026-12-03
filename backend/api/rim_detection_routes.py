@@ -342,7 +342,6 @@ async def apply_rim_detection_to_template(
         }
     """
     
-    tmp_path = None
     try:
         # Run rim detection first
         contents = await file.read()
@@ -355,14 +354,7 @@ async def apply_rim_detection_to_template(
                 detail=f"File too large: {len(contents)} bytes exceeds {MAX_UPLOAD_SIZE} bytes limit"
             )
         
-        # Create temporary file
-        with tempfile.NamedTemporaryFile(suffix=".jpg", delete=False) as tmp:
-            tmp.write(contents)
-            tmp_path = tmp.name
-        
-        # Reopen as UploadFile-like
-        from fastapi import File as FastAPIFile
-        
+        # Decode image directly from buffer
         nparr = np.frombuffer(contents, np.uint8)
         image = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
         
@@ -408,13 +400,6 @@ async def apply_rim_detection_to_template(
         import traceback
         logger.error(f"Template calibration failed: {e}\n{traceback.format_exc()}")
         raise HTTPException(status_code=500, detail="Internal processing error")
-    finally:
-        # Clean up temporary file
-        if tmp_path and Path(tmp_path).exists():
-            try:
-                Path(tmp_path).unlink()
-            except Exception as e:
-                logger.warning(f"Failed to clean up temporary file {tmp_path}: {e}")
 
 
 @router.get("/status")
