@@ -1,0 +1,22 @@
+# Private datasets, weights and derived assets must not be committed.
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.glb
+*.gltf
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.zip
+*.tar.gz
+.env
+.env.*
+__pycache__/
+.pytest_cache/
+node_modules/
+images/
+masks/
+outputs/
+runs/

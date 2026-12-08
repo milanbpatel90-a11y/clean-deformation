@@ -1,0 +1,9 @@
+{
+  "products": 43,
+  "statuses": {
+    "diagnostic_export": 41,
+    "rejected": 2
+  },
+  "production_ready": false,
+  "note": "Aggregate only; original report includes individual product results and remains in original private package."
+}

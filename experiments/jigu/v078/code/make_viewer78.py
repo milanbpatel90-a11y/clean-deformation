@@ -1,0 +1,7 @@
+import sys,base64
+from pathlib import Path
+base=Path(__file__).parent
+s=(base/'viewer_template.html').read_text().replace('V7.7','V7.8').replace('Front-guided mesh · procedural tortoiseshell','Image-guided diagnostic mesh · sampled palette').replace('canvas,#photo{','canvas,#photo,#video{').replace('#photo{display:none}','#photo,#video{display:none}').replace('<canvas id="cv">','<video id="video" autoplay muted playsinline></video><canvas id="cv">')
+s=s.replace('</section></main>','</section><section><strong>Automatic frontal preview (experimental)</strong><p>Uses MediaPipe Face Landmarker in your browser. Internet is needed to load the model and WASM; camera and photo processing are local. No full head pose or face/ear occlusion. Enter measured PD above; the default is an estimate.</p><button id="autoPhoto">Auto-align uploaded photo</button> <button id="startCam">Start camera</button> <button id="stopCam">Stop camera</button><p id="autoStatus" role="status">Automatic inference not started.</p></section></main>').replace('No face tracking, occlusion masking, automatic calibration or live-camera fitting. Manual preview only.','Manual mode available; automatic frontal alignment in next section. No verified physical fit or occlusion.')
+s=s.replace('</script></html>',(base/'auto78.js').read_text()+'\n</script></html>')
+s=s.replace('__MODEL__',base64.b64encode(Path(sys.argv[1]).read_bytes()).decode());Path(sys.argv[2]).write_text(s)

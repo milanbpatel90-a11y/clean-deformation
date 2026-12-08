@@ -1,0 +1,26 @@
+"""Reopen GLB bytes and compare fitting-image foreground. No independent ground truth."""
+from v81 import *
+from audit8 import render,photo_tile,unpack
+from PIL import Image,ImageDraw
+from collections import Counter
+
+def audit(root):
+ root=Path(root);folder=root/'v81_report';s=json.loads((folder/'summary.json').read_text());rows=s['results'];result=[];tile=(300,135);mont=Image.new('RGB',(tile[0]*4,(tile[1]+27)*len(rows)+30),'white');d=ImageDraw.Draw(mont)
+ for i,t in enumerate(['Catalog front','Actual GLB front','Catalog side','Actual GLB side']):d.text((i*tile[0]+10,10),t,fill='black')
+ # Compare original fitting proxy from V8 only on matched catalog front and transparent apertures.
+ prior={r['group']:r for r in json.loads((root/'v8_baseline_refined_export_audit.json').read_text())['results']};old_summary={r['product_group']:r for r in json.loads((root/'v8_baseline_refined_summary.json').read_text())['results']};jrow=0
+ for r in rows:
+  if r['status']!='diagnostic_export':continue
+  group=r['product_group'];pdir=folder/group.replace('/','_');path=pdir/'diagnostic.glb';j=unpack(path);scene=trimesh.load(path,force='scene');meta=json.loads(path.with_suffix('.fit.json').read_text());nodes={x['name']:x for x in j['nodes']};assert sha(path)==meta['glb_sha256'];assert np.allclose(nodes['LM_BridgeFit']['translation'],meta['bridge_anchor_m']);assert len(scene.geometry)==9;assert all(g.is_watertight and g.is_winding_consistent and np.isfinite(g.vertices).all() and (g.area_faces>0).all() and len(g.split(only_watertight=False))==1 for g in scene.geometry.values());src=root/('additional' if r['benchmark_set']=='additional_archived' else 'fresh');front=ORIGINAL_OBSERVE(src/r['front']);front['ai_mask']=cv2.imread(str(root/'ai_masks'/Path(r['front']).with_suffix('.png')),0)//255
+  if front['pair'] is None:front['pair']=opaque_pair(front)
+  assert front['pair'] is not None and front['pair']['source']==r['lens_source'];value=proxy_parts(scene.geometry,front);prev=prior[group]['front_frame_foreground_iou_outside_fitted_lens'] if group in prior and old_summary[group]['front']==r['front'] and r['lens_source']=='enclosed_apertures' else None
+  # Record actual material separation and original model fitting metadata.
+  selected=r['attempts'][-1];assert not selected.get('missing_attachments') and selected['mesh_screen']['unexpected_cross_component_flags']==selected['mesh_screen']['intra_component_flags']==0
+  v={'group':group,'set':r['benchmark_set'],'category':r['category'],'front_correct':r['front_correct'],'side_correct':r['side_correct'],'template':r['selected_template'],'sha256':sha(path),'vertices':sum(len(g.vertices) for g in scene.geometry.values()),'triangles':sum(len(g.faces) for g in scene.geometry.values()),'watertight_components':len(scene.geometry),'anchor_matches':True,'front_proxy_iou':value,'v8_same_front_proxy':prev,'lens_fitting_iou':selected['fitting_iou_after'],'lens_source':r['lens_source'],'side_method':r['side_profile']['method'],'endpiece_selected':r['temple_details']['Left']['endpiece_extension_selected'],'baseline_candidate_proxy':r['temple_details']['Left']['baseline_outer_proxy'],'extension_candidate_proxy':r['temple_details']['Left']['candidate_outer_proxy'],'expected_attachment_surface_contacts':selected['expected_contact_pairs'],'material_evidence':j['extras'].get('material_evidence_v81',{}),'actual_glb_materials':len(j['materials'])};result.append(v)
+  tiles=[photo_tile(src/r['front'],tile),render(scene,j,False,tile),photo_tile(src/r['side'],tile),render(scene,j,True,tile)];
+  for i,im in enumerate(tiles):mont.paste(im,(i*tile[0],30+jrow*(tile[1]+27)))
+  d.text((10,30+jrow*(tile[1]+27)+tile[1]+4),f"{group} | {v['template']} | foreground proxy {value:.3f} | view labels: {'match' if v['front_correct'] and v['side_correct'] else 'mismatch'}",fill='black');jrow+=1
+ if result:mont.crop((0,0,mont.width,30+jrow*(tile[1]+27))).save(folder/'mesh_comparison.jpg',quality=90)
+ matched=[v for v in result if v['v8_same_front_proxy'] is not None];summary={'exports':len(result),'products':len(rows),'same_front_v8_pairs':len(matched),'mean_proxy_same_front_v8':float(np.mean([r['v8_same_front_proxy'] for r in matched])) if matched else None,'mean_proxy_same_front_v81':float(np.mean([r['front_proxy_iou'] for r in matched])) if matched else None,'same_front_proxy_improved':sum(r['front_proxy_iou']>r['v8_same_front_proxy'] for r in matched),'all_export_mean_proxy':float(np.mean([r['front_proxy_iou'] for r in result])) if result else None,'template_histogram':dict(Counter(r['template'] for r in result)),'correct_front_and_side_exports':sum(r['front_correct'] and r['side_correct'] for r in result),'endpiece_selected':sum(r['endpiece_selected'] for r in result),'results':result,'official_khronos_validator_run':False,'independent_physical_accuracy':False,'note':'Same-front image fitting overlap only, not independent accuracy. Opaque contours are inferred. Additional archived groups not previously V8 or V7 geometry pilot or V6.3 checkpoint training manifest; not a prospective blind commercial test.'};write(folder/'export_audit.json',summary);return summary
+if __name__=='__main__':
+ import sys;print(json.dumps({k:v for k,v in audit(sys.argv[1] if len(sys.argv)>1 else '.').items() if k!='results'},indent=2))

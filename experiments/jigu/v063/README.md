@@ -1,0 +1,1 @@
+V6.3: run notebook on T4 with training ZIP. Offline boundary pass covers cached eyeglasses teachers only. New labels are weak; no independent masks or GPU result. Review original-only HTML independently, export completed JSON and run benchmark cell. Test suite: five tests passed; all 109 original known-label masks preserved. No SAM3 benchmark or instance separation implemented.
