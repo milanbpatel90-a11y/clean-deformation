@@ -1,0 +1,202 @@
+TAP version 13
+# Subtest: startup and waiting for a face disable start and export
+ok 1 - startup and waiting for a face disable start and export
+  ---
+  duration_ms: 1.130908
+  type: 'test'
+  ...
+# Subtest: accepted tracking pose enables benchmark, not export
+ok 2 - accepted tracking pose enables benchmark, not export
+  ---
+  duration_ms: 0.225655
+  type: 'test'
+  ...
+# Subtest: active recording stays cancellable even after tracking loss
+ok 3 - active recording stays cancellable even after tracking loss
+  ---
+  duration_ms: 0.323886
+  type: 'test'
+  ...
+# Subtest: completed or interrupted report is exportable even after camera stops
+ok 4 - completed or interrupted report is exportable even after camera stops
+  ---
+  duration_ms: 0.150243
+  type: 'test'
+  ...
+# Subtest: app wires readiness to accepted pose, conceal and capture completion; DOM ids exist
+ok 5 - app wires readiness to accepted pose, conceal and capture completion; DOM ids exist
+  ---
+  duration_ms: 0.926546
+  type: 'test'
+  ...
+# Subtest: GLB binary payload, meshes, accessors, materials unchanged
+ok 6 - GLB binary payload, meshes, accessors, materials unchanged
+  ---
+  duration_ms: 6.418069
+  type: 'test'
+  ...
+# Subtest: metadata valid; reject arbitrary units/status
+ok 7 - metadata valid; reject arbitrary units/status
+  ---
+  duration_ms: 0.616422
+  type: 'test'
+  ...
+# Subtest: frontal basis right handed, correct depth and PD
+ok 8 - frontal basis right handed, correct depth and PD
+  ---
+  duration_ms: 0.577302
+  type: 'test'
+  ...
+# Subtest: anchor maps exactly and sizes stay distinct
+ok 9 - anchor maps exactly and sizes stay distinct
+  ---
+  duration_ms: 1.998977
+  type: 'test'
+  ...
+# Subtest: yaw and roll preserve pose scale
+ok 10 - yaw and roll preserve pose scale
+  ---
+  duration_ms: 1.177608
+  type: 'test'
+  ...
+# Subtest: pitch changes pose, not product scale
+ok 11 - pitch changes pose, not product scale
+  ---
+  duration_ms: 1.631713
+  type: 'test'
+  ...
+# Subtest: reject extreme yaw, degenerate, invalid PD and offset
+ok 12 - reject extreme yaw, degenerate, invalid PD and offset
+  ---
+  duration_ms: 1.454667
+  type: 'test'
+  ...
+# Subtest: normalized landmark mapping accounts for aspect and depth sign
+ok 13 - normalized landmark mapping accounts for aspect and depth sign
+  ---
+  duration_ms: 0.887556
+  type: 'test'
+  ...
+# Subtest: time-based filtering, fresh tracking timeout
+ok 14 - time-based filtering, fresh tracking timeout
+  ---
+  duration_ms: 0.652547
+  type: 'test'
+  ...
+# Subtest: face triangles parse exact ordered cycles and reject corrupted topology
+ok 15 - face triangles parse exact ordered cycles and reject corrupted topology
+  ---
+  duration_ms: 1.014769
+  type: 'test'
+  ...
+# Subtest: 720p to 480p keeps aspect; no upscaling
+ok 16 - 720p to 480p keeps aspect; no upscaling
+  ---
+  duration_ms: 6.57255
+  type: 'test'
+  ...
+# Subtest: paired baseline and adaptive remain identical to original classes
+ok 17 - paired baseline and adaptive remain identical to original classes
+  ---
+  duration_ms: 89.291557
+  type: 'test'
+  ...
+# Subtest: fixed capture excludes warmup, uses common sample sets, and no raw poses exported
+ok 18 - fixed capture excludes warmup, uses common sample sets, and no raw poses exported
+  ---
+  duration_ms: 118.486578
+  type: 'test'
+  ...
+# Subtest: raw drift proxy rejects motion even if a filter smooths it
+ok 19 - raw drift proxy rejects motion even if a filter smooths it
+  ---
+  duration_ms: 74.418316
+  type: 'test'
+  ...
+# Subtest: missing observations reduce coverage and invalidate report
+ok 20 - missing observations reduce coverage and invalidate report
+  ---
+  duration_ms: 124.843204
+  type: 'test'
+  ...
+# Subtest: interruption is not reported as completed
+ok 21 - interruption is not reported as completed
+  ---
+  duration_ms: 48.009898
+  type: 'test'
+  ...
+# Subtest: outlier acceptance counts do not bias paired comparisons
+ok 22 - outlier acceptance counts do not bias paired comparisons
+  ---
+  duration_ms: 86.799611
+  type: 'test'
+  ...
+# Subtest: render interpolation endpoints and shared physical scale
+ok 23 - render interpolation endpoints and shared physical scale
+  ---
+  duration_ms: 1.352853
+  type: 'test'
+  ...
+# Subtest: mask local roundtrip and display interpolation preserve shared rigid frame
+ok 24 - mask local roundtrip and display interpolation preserve shared rigid frame
+  ---
+  duration_ms: 7.573168
+  type: 'test'
+  ...
+# Subtest: quaternion roundtrip and shortest arc including sign flip
+ok 25 - quaternion roundtrip and shortest arc including sign flip
+  ---
+  duration_ms: 3.931766
+  type: 'test'
+  ...
+# Subtest: acquisition requires two coherent observations; loss hides then reacquires
+ok 26 - acquisition requires two coherent observations; loss hides then reacquires
+  ---
+  duration_ms: 1.877173
+  type: 'test'
+  ...
+# Subtest: isolated landmark jump rejected and ordinary sample resumes
+ok 27 - isolated landmark jump rejected and ordinary sample resumes
+  ---
+  duration_ms: 1.304434
+  type: 'test'
+  ...
+# Subtest: persistent coherent jump reacquires instead of freezing
+ok 28 - persistent coherent jump reacquires instead of freezing
+  ---
+  duration_ms: 1.993405
+  type: 'test'
+  ...
+# Subtest: invalid pose clears state and duplicate timestamp ignored
+ok 29 - invalid pose clears state and duplicate timestamp ignored
+  ---
+  duration_ms: 0.433693
+  type: 'test'
+  ...
+# Subtest: mask follows filtered pose and preserves local scaled distances
+ok 30 - mask follows filtered pose and preserves local scaled distances
+  ---
+  duration_ms: 3.811637
+  type: 'test'
+  ...
+# Subtest: steady scale preserves different product widths and offset
+ok 31 - steady scale preserves different product widths and offset
+  ---
+  duration_ms: 0.57645
+  type: 'test'
+  ...
+# Subtest: aggregate capture excludes raw samples and reports inference duration separately
+ok 32 - aggregate capture excludes raw samples and reports inference duration separately
+  ---
+  duration_ms: 2.837477
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 670.408009
