@@ -1,0 +1,7 @@
+# Offline GLB inspection and regression tests (Linux, Python 3.12)
+-r requirements.txt
+networkx>=3.2
+python-fcl==0.7.0.11
+pytest>=8
+httpx
+httpx2
