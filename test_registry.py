@@ -1,58 +1,37 @@
-"""Quick test of template registry."""
+"""Smoke tests for the repository's review assets and generator CLI."""
+import json
 
-from template_registry import list_templates, get_template_assets, TemplateBundle
+import trimesh
 
-print("=" * 60)
-print("TEMPLATE REGISTRY TEST")
-print("=" * 60)
-print()
+from scripts import generate_template
+from template_registry import TemplateBundle, list_templates
 
-# List templates
-templates = list_templates()
-print(f"Found {len(templates)} template(s): {templates}")
-print()
 
-# Get assets
-if "GT_001" in templates:
-    assets = get_template_assets("GT_001")
-    print("GT_001 assets:")
-    print(f"  Root: {assets['root']}")
-    print(f"  GLB: {assets['glb']}")
-    print(f"  Basis: {assets['basis']}")
-    print(f"  Landmarks: {assets['landmarks_json']}")
-    print()
-    
-    # Load bundle
-    print("Loading GT_001 bundle...")
+def test_review_assets():
+    assert "GT_001" in list_templates()
+    for template_id in list_templates():
+        report = TemplateBundle.load(template_id).validate()
+        assert report["valid"], report["errors"]
+
+
+def test_generate_missing_template_without_overwriting_existing(tmp_path, monkeypatch):
+    monkeypatch.setattr(generate_template, "TEMPLATES_DIR", tmp_path)
+    generate_template.main()
+    metadata = json.loads((tmp_path / "geometric_metal.json").read_text())
+    path = tmp_path / metadata["glb_file"]
+    scene = trimesh.load_scene(path, process=False)
+    assert set(scene.geometry) == set(metadata["parts"])
+    assert {"LeftLens", "RightLens", "LeftTemple", "RightTemple", "Bridge"} <= scene.geometry.keys()
+    path.write_bytes(b"existing asset")
+    generate_template.main()
+    assert path.read_bytes() == b"existing asset"
+
+
+def test_review_digest_rejects_changed_geometry(tmp_path):
     bundle = TemplateBundle.load("GT_001")
-    print(f"  {bundle}")
-    print(f"  Template ID: {bundle.metadata.template_id}")
-    print(f"  Version: {bundle.metadata.template_version}")
-    print(f"  Description: {bundle.metadata.description}")
-    print()
-    
-    # Validate
-    print("Validating...")
+    changed = tmp_path / "template.glb"
+    changed.write_bytes(bundle.assets["glb"].read_bytes() + b"changed")
+    bundle.assets["glb"] = changed
     report = bundle.validate()
-    
-    if report['valid']:
-        print("  ✓ Template is valid!")
-    else:
-        print("  ✗ Validation errors:")
-        for error in report['errors']:
-            print(f"      - {error}")
-    
-    if report['warnings']:
-        print("  ⚠ Warnings:")
-        for warning in report['warnings']:
-            print(f"      - {warning}")
-    
-    print()
-    print("Note: Validation errors are expected until Gold_Template.zip is extracted.")
-else:
-    print("GT_001 not found!")
-
-print()
-print("=" * 60)
-print("TEST COMPLETE")
-print("=" * 60)
+    assert not report["valid"]
+    assert "Stale glb digest" in report["errors"]
