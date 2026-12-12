@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {benchmarkState} from '../benchmark-ui.mjs';
+import fs from 'node:fs';
+const state=(extra={})=>benchmarkState({active:false,tracking:false,recording:false,report:null,...extra});
+test('startup and waiting for a face disable start and export',()=>{assert.equal(state().recordDisabled,true);assert.equal(state({active:true}).recordDisabled,true);assert.equal(state({active:true}).exportDisabled,true)});
+test('accepted tracking pose enables benchmark, not export',()=>{const s=state({active:true,tracking:true});assert.equal(s.recordDisabled,false);assert.equal(s.exportDisabled,true)});
+test('active recording stays cancellable even after tracking loss',()=>{const s=state({active:true,recording:true,report:{}});assert.equal(s.recordDisabled,false);assert.equal(s.exportDisabled,true);assert.equal(s.label,'Cancel benchmark')});
+test('completed or interrupted report is exportable even after camera stops',()=>{assert.equal(state({report:{completed:false}}).exportDisabled,false);assert.equal(state({active:true,tracking:true,report:{completed:true}}).recordDisabled,false)});
+test('app wires readiness to accepted pose, conceal and capture completion; DOM ids exist',()=>{const s=fs.readFileSync(new URL('../app.mjs',import.meta.url),'utf8');const h=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');assert.match(s,/rig\.visible=true;syncBenchmark\(\)/);assert.match(s,/function conceal\(\).*syncBenchmark\(\)/);assert.match(s,/function controlsLock\(v\).*syncBenchmark\(\)/);for(const id of ['benchmarkReady','renderError','record','export','livePerf'])assert.ok(h.includes(`id="${id}"`));assert.match(s,/perf\.ms\+=end-began;updatePerf\(end\)/)});
