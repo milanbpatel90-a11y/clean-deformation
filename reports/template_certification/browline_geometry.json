@@ -1,0 +1,65 @@
+{
+  "template": "browline_orange",
+  "version": "1.0",
+  "scope": "Only the ordered descriptor configurations. CAD geometry, no optical or live fit claim.",
+  "geometry_verdict": "PASS",
+  "cases": 14,
+  "negative_probes": 12,
+  "checks": {
+    "same_bundle": true,
+    "all_declared_cases": true,
+    "export_and_reload": true,
+    "format_clean": true,
+    "outside_range": true,
+    "frame_width": true,
+    "bridge_width": true,
+    "left_lens_width": true,
+    "left_lens_height": true,
+    "left_temple_length": true,
+    "left_hinge_drift": true,
+    "right_lens_width": true,
+    "right_lens_height": true,
+    "right_temple_length": true,
+    "right_hinge_drift": true
+  },
+  "limits_mm": {
+    "frame_width": 0.5,
+    "bridge_width": 0.5,
+    "left_lens_width": 0.5,
+    "left_lens_height": 0.5,
+    "left_temple_length": 1.0,
+    "left_hinge_drift": 0.3,
+    "right_lens_width": 0.5,
+    "right_lens_height": 0.5,
+    "right_temple_length": 1.0,
+    "right_hinge_drift": 0.3
+  },
+  "worst_mm": {
+    "frame_width": 0.04154052734372726,
+    "bridge_width": 0.0009995651245127135,
+    "left_lens_width": 0.00952701568603942,
+    "left_lens_height": 0.00024480819702432655,
+    "left_temple_length": 0.05746145944692671,
+    "left_hinge_drift": 0.1859549622171548,
+    "right_lens_width": 0.00952796936034872,
+    "right_lens_height": 0.00024480819702432655,
+    "right_temple_length": 0.057461559172281795,
+    "right_hinge_drift": 0.1859517647868301
+  },
+  "bundle_sha256": {
+    "constraints.json": "8f9d169e58504e5022a54ea19821e21197e763f5d63626c86e7a6bbf1aeaf3df",
+    "descriptor.json": "8a3a42fcb4b4249172f86129e5b689a01a6e7cb921b898910878d9d18df214e2",
+    "landmarks.json": "0d05a40adfe5dfe1fae90e175065f8c8a3028709f924383d0a3af8ef413d5b65",
+    "metadata.json": "ef3fc8b5c9a10b0e0111c907d2d35ba867b16ad16ce54c1f426c8a32d51de9eb",
+    "preview.webp": "0ad7fb4ac3231df066b4d7f780003cad5c32143243930c325081e39b8bfd33d6",
+    "template.glb": "fffb8ba18cae4ddaf5607e17ee404bbb1f68662eb0ab0aa0091cf0a4014e95ab"
+  },
+  "evidence_sha256": "e6d1d3d5223ad90aa2a0cecf253cd47ee178ce68bf663e4f06306c4da414d2d7",
+  "audit_sha256": "01d5212adbae7daf42ee80c2b42b05a34b0ee53b80bd0a1b4dc477af2848cb40",
+  "production_approved": false,
+  "outstanding": [
+    "rights evidence",
+    "measured real products",
+    "live VTO"
+  ]
+}

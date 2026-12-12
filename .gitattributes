@@ -1,3 +1,7 @@
 templates/production/**/*.json text eol=lf
 *.glb binary
 *.npz binary
+
+scripts/audit_templates.py text eol=lf
+reports/template_certification/*.json text eol=lf
+reports/template_certification/*.csv text eol=lf
