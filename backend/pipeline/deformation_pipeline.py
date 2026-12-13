@@ -154,7 +154,8 @@ class DeformationPipeline:
             measurements=measurements,
         )
         rim_pull = self.library.rim_pull_strength(template_name)
-        deformer = MeshDeformer(scene, template_info.dimensions, rim_pull_strength=rim_pull, continuous=True)
+        deformer = MeshDeformer(scene, template_info.dimensions, rim_pull_strength=rim_pull,
+                                continuous="verified_configurations" not in descriptor.raw)
         deformed_ctx, quality = deformer.deform(ctx)
         if not quality.passed:
             raise ValueError("Geometry validation failed: " + ", ".join(quality.warnings))
@@ -291,7 +292,8 @@ class DeformationPipeline:
             measurements=measurements,
         )
         rim_pull = self.library.rim_pull_strength(template_name)
-        deformer = MeshDeformer(scene, template_info.dimensions, rim_pull_strength=rim_pull, continuous=True)
+        deformer = MeshDeformer(scene, template_info.dimensions, rim_pull_strength=rim_pull,
+                                continuous="verified_configurations" not in descriptor.raw)
         deformed_ctx, quality = deformer.deform(ctx, None if descriptor.raw.get("hinge_surfaces_mm") else lens_contour)
         if not quality.passed:
             raise ValueError("Geometry validation failed: " + ", ".join(quality.warnings))
@@ -374,6 +376,8 @@ class DeformationPipeline:
         return_quality: bool = False,
         known_frame_width_mm: float | None = None,
         calibration: Calibration | None = None,
+        review_observer=None,
+        view_roles: list[str] | None = None,
     ) -> dict:
         """
         Run the full pipeline on 4-6 images:
@@ -397,7 +401,11 @@ class DeformationPipeline:
         front_observations = []
         front_lens_contour = None
         
-        for path in image_paths:
+        if view_roles is not None:
+            if (len(view_roles) != len(image_paths) or 'front' not in view_roles
+                    or any(v not in {'front','side','top','folded','perspective'} for v in view_roles)):
+                raise ValueError("Expected one valid role per photo including a front")
+        for index,path in enumerate(image_paths):
             img = self._imread(path)
             if img is None:
                 continue
@@ -405,7 +413,8 @@ class DeformationPipeline:
             masks = self.segmenter.segment(img)
             if not np.any(masks["front"]):
                 continue
-            view_type = view_classifier.classify_view(img, masks["front"])
+            view_type = (view_roles[index] if view_roles is not None
+                         else view_classifier.classify_view(img, masks["front"]))
             
             style = self.classifier.classify_style(img, masks["front"])
             measurements, lens_contour = self.measurer.extract_from_images(
@@ -445,6 +454,8 @@ class DeformationPipeline:
 
         references=Calibration.with_frame_reference(calibration,known_frame_width_mm)
         fused_measurements = apply_calibration(fused_measurements, references, fuse_front_spans(front_observations,references))
+        if review_observer is not None:
+            review_observer(fused_measurements.model_dump(mode="json"), [v for v,_ in extracted_views])
         require_confirmation(fused_measurements)
 
         # Detect lens opacity and dominant color
@@ -486,7 +497,8 @@ class DeformationPipeline:
             measurements=fused_measurements,
         )
         rim_pull = self.library.rim_pull_strength(template_name)
-        deformer = MeshDeformer(scene, template_info.dimensions, rim_pull_strength=rim_pull, continuous=True)
+        deformer = MeshDeformer(scene, template_info.dimensions, rim_pull_strength=rim_pull,
+                                continuous="verified_configurations" not in descriptor.raw)
         deformed_ctx, quality = deformer.deform(ctx, None if descriptor.raw.get("hinge_surfaces_mm") else front_lens_contour)
         if not quality.passed:
             raise ValueError("Geometry validation failed: " + ", ".join(quality.warnings))

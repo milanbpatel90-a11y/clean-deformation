@@ -1,0 +1,130 @@
+{
+  "original_v6_1": {
+    "iou": 0.0,
+    "intersection": 0,
+    "union": 1320,
+    "TP": 0,
+    "FP": 1,
+    "FN": 2
+  },
+  "original_v6_pooled": {
+    "iou": 0.10242518059855521,
+    "intersection": 794,
+    "union": 7752,
+    "TP": 3,
+    "FP": 3,
+    "FN": 3
+  },
+  "original_v7_1": {
+    "iou": 0.45196003074558033,
+    "intersection": 588,
+    "union": 1301,
+    "TP": 1,
+    "FP": 0,
+    "FN": 1
+  },
+  "original_v7_pooled": {
+    "iou": 0.3561643835616438,
+    "intersection": 2834,
+    "union": 7957,
+    "TP": 5,
+    "FP": 0,
+    "FN": 1
+  },
+  "independent_v6_1": {
+    "iou": 0.0,
+    "intersection": 0,
+    "union": 1536,
+    "TP": 0,
+    "FP": 1,
+    "FN": 2
+  },
+  "independent_v6_pooled": {
+    "iou": 0.12664144224348986,
+    "intersection": 1138,
+    "union": 8986,
+    "TP": 3,
+    "FP": 3,
+    "FN": 3
+  },
+  "independent_v7_1": {
+    "iou": 0.34996919285274186,
+    "intersection": 568,
+    "union": 1623,
+    "TP": 1,
+    "FP": 0,
+    "FN": 1
+  },
+  "independent_v7_pooled": {
+    "iou": 0.34808874075617124,
+    "intersection": 3342,
+    "union": 9601,
+    "TP": 5,
+    "FP": 0,
+    "FN": 1
+  },
+  "original_v6_2": {
+    "iou": 0.15915449176251165,
+    "intersection": 512,
+    "union": 3217,
+    "TP": 1,
+    "FP": 1,
+    "FN": 1
+  },
+  "original_v7_2": {
+    "iou": 0.4404096834264432,
+    "intersection": 1892,
+    "union": 4296,
+    "TP": 2,
+    "FP": 0,
+    "FN": 0
+  },
+  "independent_v6_2": {
+    "iou": 0.10689388071262587,
+    "intersection": 414,
+    "union": 3873,
+    "TP": 1,
+    "FP": 1,
+    "FN": 1
+  },
+  "independent_v7_2": {
+    "iou": 0.316884551647947,
+    "intersection": 1721,
+    "union": 5431,
+    "TP": 2,
+    "FP": 0,
+    "FN": 0
+  },
+  "original_v6_3": {
+    "iou": 0.08771384136858476,
+    "intersection": 282,
+    "union": 3215,
+    "TP": 2,
+    "FP": 1,
+    "FN": 0
+  },
+  "original_v7_3": {
+    "iou": 0.15,
+    "intersection": 354,
+    "union": 2360,
+    "TP": 2,
+    "FP": 0,
+    "FN": 0
+  },
+  "independent_v6_3": {
+    "iou": 0.20240424937098128,
+    "intersection": 724,
+    "union": 3577,
+    "TP": 2,
+    "FP": 1,
+    "FN": 0
+  },
+  "independent_v7_3": {
+    "iou": 0.4134275618374558,
+    "intersection": 1053,
+    "union": 2547,
+    "TP": 2,
+    "FP": 0,
+    "FN": 0
+  }
+}

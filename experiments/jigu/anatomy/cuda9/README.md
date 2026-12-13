@@ -1,0 +1,9 @@
+# Jigu V9 CUDA — verified research checkpoint
+
+The uploaded run records CUDA, 38 training products, 4 product folds and a threshold of 0.60. Its source matches the supplied V9 notebook. All 55 single-image and 12 combined masks were rescored against the original reference crops. The 17 validation, test and external predictions were reproduced on CPU with zero differing pixels. The 38 cross-validation predictions come from temporary fold models, so the final checkpoint cannot reproduce those. The 12 combined masks were checked with the original product scores.
+
+Folded sunglasses with the three-view check scored 65.52% pooled IoU for V9 CUDA, 71.62% for V9 CPU and 55.84% for V8 CUDA. Only two of seven products show separate pads. Five open-temple photos scored 58.89%, 57.06% and 59.96% respectively. All labels are AI references and the same examples have informed earlier development. This does not establish production readiness. No checkpoint has been promoted.
+
+The comparison CSV reports per-photo IoU as a percent. Correct absence means both masks are empty. outputs denotes the single-image model and combined includes the product check. sensitivity.csv compares frozen weights at the two observed cutoffs as an exploratory diagnostic. cuda9 identifies V9 CUDA and v9 identifies V9 CPU. The original cutoff and weights were preserved.
+
+Use Python 3.12, torch, opencv-python-headless, numpy, joblib and scikit-learn 1.8.0. Use only trusted model files. Run python predict.py angled.jpg side.jpg folded.jpg output.png on centered matching 2:1 photos. Output is a folded-view binary PNG with 1 for pad material. No wearer side is assigned. The product gate is carried forward from V7. To check metrics in a working copy run python score.py. The CUDA archive did not contain new eyeglasses transfer results.

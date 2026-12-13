@@ -1,0 +1,65 @@
+file,sha256,duplicate_of,errors,warnings,issues,instances,vertices,triangles,finite,zero_area
+templates/browline_orange.glb,835803d0dd723bd20589b0b5ec863c682e039f8b4224469a61d1d9e1272ea7f0,,0,0,[],12,3529,4690,True,2
+templates/cat_eye_gold.glb,dcc4445d6e36378ef3e0bdccc44214bdd83895b9600dcfde1203f5a178355078,,0,0,[],10,2032,3088,True,0
+templates/geometric_metal.glb,ae27c88122aad6340c0dbf5a18e37f39f3d482280ff6d3801732c58679055190,,0,6,['MESH_PRIMITIVE_GENERATED_TANGENT_SPACE'],8,74721,118488,True,0
+templates/oversized_clear.glb,8754a0ed8ee5192406f141e559de618011dd4937d797182a7d051f7bba6f1490,,0,0,[],10,1808,3402,True,0
+templates/production/browline_orange/template.glb,fffb8ba18cae4ddaf5607e17ee404bbb1f68662eb0ab0aa0091cf0a4014e95ab,,0,0,[],11,12553,4870,True,0
+templates/raw/ar_glasses.glb,09f16650530cee9a79a580cf76b1d24f7d7906a66a1d7494f6ffd1bc2e1d3665,,0,1,['KHR_MATERIALS_EMISSIVE_STRENGTH_ZERO_FACTOR'],13,191511,354144,True,0
+templates/raw/black_glasses (1).glb,d2e3119ca47ddeecb01cf768d48c896b4eae1dd935d37082e596d4b8f2134eea,,0,0,[],8,171466,86904,True,0
+templates/raw/black_glasses (2).glb,32d43cf4b38a20488ca2a2b9f0fef3f0eae953da0c63e8476e3c418a525c371d,,0,0,[],1,1882,3252,True,0
+templates/raw/black_glasses.glb,b51b7ad7f7e05498a90669603957040e93df9020ba05e63485f026c289646193,,0,0,[],3,67899,120640,True,0
+templates/raw/cartoon_glasses.glb,2aca54b12ab39bc7247a428b06640946aaeb0bae8a1fc2b56769ca137700dec7,,0,2,"['MULTIPLE_EXTENSIONS', 'KHR_MATERIALS_EMISSIVE_STRENGTH_ZERO_FACTOR']",3,6432,11186,True,0
+templates/raw/cat_eye_glasses.glb,c4d5b66383472ec1f67201ef85c1c491bc3061e30b53f5bcd2ec13a3a7e76bd8,,0,0,[],3,7864,4114,True,0
+templates/raw/glasses (1).glb,6dbc1a2c379244c063afe0e0332521f092b30ce8dfde921a8b8fcc7af9fb7b1a,,0,0,[],1,48451,87000,True,0
+templates/raw/glasses (10).glb,6c1e456fd1950460c324cfe5f6de5d7fa2c569ee87da550aa8c317ed98c5a333,,0,0,[],4,5316,4948,True,0
+templates/raw/glasses (11).glb,15be86fbe71622f2ca9834455a531dc42ad924c26f88287210e22afe1685fb10,,0,0,[],1,4313,5787,True,0
+templates/raw/glasses (12).glb,f555368362e5c943361bffa94189b09621284c7429c953c31bfcf78b31fbcc6e,,0,0,[],1,1610,2438,True,0
+templates/raw/glasses (13).glb,a686c28785dd449e7efe585a9e8ebcd8f67acac9692a4081293672f3ec93a4cf,,0,0,[],6,32277,52435,True,0
+templates/raw/glasses (14).glb,6b4fb57fa75a7b4891ac071376b880a7314f34e3f8371284b19dfd041ee43ca6,,0,0,[],11,55527,84608,True,0
+templates/raw/glasses (15).glb,6b4fb57fa75a7b4891ac071376b880a7314f34e3f8371284b19dfd041ee43ca6,templates/raw/glasses (14).glb,0,0,[],11,55527,84608,True,0
+templates/raw/glasses (16).glb,5ab4edf440882071f403a2d02956630919d37913ea9ec7d232fb8ec09088cefa,,0,0,[],15,4248,5408,True,0
+templates/raw/glasses (17).glb,4bb6bbfea4351fbc46a8cb487b8c12bb4b8bc69c77f4302c287a6f1697fcce32,,0,0,[],4,20661,25184,True,0
+templates/raw/glasses (18).glb,a904ee53aaf22534f12f5fca2ed9e2d79077f59411730c33bf1b2257a3b2841e,,0,869,"['NODE_SKINNED_MESH_NON_ROOT', 'ACCESSOR_JOINTS_USED_ZERO_WEIGHT']",2,289,382,True,0
+templates/raw/glasses (19).glb,cc3b955020ec7cac678b25e6285c0edfbc23e52588779b2df86e0caf287735ec,,0,0,[],5,15665,26320,True,0
+templates/raw/glasses (2).glb,d4f2eed2671c530d86e366b68b375245af7c7153ca830cb9e8dd7f3a26934b9d,,0,0,[],3,984,1004,True,0
+templates/raw/glasses (20).glb,cc3b955020ec7cac678b25e6285c0edfbc23e52588779b2df86e0caf287735ec,templates/raw/glasses (19).glb,0,0,[],5,15665,26320,True,0
+templates/raw/glasses (21).glb,3554f6e3c4074564579756b28b6b020bae79107edf6613f21f00f7c0541e82ce,,0,0,[],1,8289,9730,True,0
+templates/raw/glasses (22).glb,d6f73dce71ecaad8b614789753675697237a9d43bce88476624a34a47e2dfb94,,0,0,[],5,10184,14874,True,0
+templates/raw/glasses (23).glb,d6f73dce71ecaad8b614789753675697237a9d43bce88476624a34a47e2dfb94,templates/raw/glasses (22).glb,0,0,[],5,10184,14874,True,0
+templates/raw/glasses (24).glb,acbcdd61a4e33b94478684fc58cbe8712d4330aeb0c3719d6a55f78beffab48e,,0,0,[],5,10184,14874,True,0
+templates/raw/glasses (25).glb,09ef06aebe333311e61ae05fc5424bc964eeba777c9adac32d840ae4307dcb80,,0,0,[],4,5852,6884,True,0
+templates/raw/glasses (3).glb,630c14f9bd2616c6d9b5068003ad6df0d6f009f88b8a62d167c6af7187fd0231,,0,0,[],7,120165,60626,True,0
+templates/raw/glasses (4).glb,630c14f9bd2616c6d9b5068003ad6df0d6f009f88b8a62d167c6af7187fd0231,templates/raw/glasses (3).glb,0,0,[],7,120165,60626,True,0
+templates/raw/glasses (5).glb,56ec0019bffbd3d7d22b5162558d0d73ed83d22b516a12a82e34f6b2f9bd3b2a,,0,0,[],3,157397,274548,True,0
+templates/raw/glasses (6).glb,98fffec2aa822765025abcbffd88c9b9fffd86f9588a4d5484ac76f599162437,,0,0,[],4,73558,118488,True,0
+templates/raw/glasses (7).glb,b3f12d49716f94a26dfc7ff199f7297684cbf3b69a288cbc2bf37fce5ef46301,,0,0,[],6,89873,47760,True,0
+templates/raw/glasses (8).glb,d453d7f317806954388a696286f8950d1be3bc8fa45a5a0bb615544d73d40004,,0,0,[],8,11289,15756,True,0
+templates/raw/glasses (9).glb,1f3048fdaca5bf8a33e96b9461abc2d6eb1992b7ec36910fe7d2ba00bcd8adbb,,0,0,[],4,6508,10236,True,0
+templates/raw/glasses-2.glb,4102133c6ad3a5bec3f54a0e1cadc2527a11473e0b7a8a70cb5f0cc1ef41af3e,,0,0,[],5,16163,26588,True,0
+templates/raw/glasses.glb,ae05f0452c60e25111d9da8c4209dbbe3a4201bcfeff97be3994e122011e165e,,0,0,[],17,22120,36575,True,0
+templates/raw/glasses_-_beginning_to_see.glb,42f99c5d9e7d7cf76b98f465534c5df724f7394e1a49ab609d1d473248f173a8,,0,0,[],3,3563,4054,True,0
+templates/raw/glasses_08.glb,bbf2bfdaa56fb65f524356283f2c57ac00272c1f1741b5f8501431e0ab8f8d50,,0,0,[],11,112805,209577,True,0
+templates/raw/glasses_1.0.glb,c8607279a1efbaa66ecbcf6b7f423ba55cafd87950c4a69125dc4f8c18ba3ad1,,0,0,[],9,439213,239430,True,0
+templates/raw/glasses_2.glb,0fd63ab8d6d0d55832a1c367281bd749d7d9be83a11c19460f42f3ec576356e1,,0,0,[],15,150684,77359,True,0
+templates/raw/glasses_3.glb,0a091d19e1d2f9d9da50c2b3367aacb17c6d7bbac89a6d65e3a273f3ec2fca37,,0,0,[],6,195300,214972,True,0
+templates/raw/glasses_4.glb,11d1dc69d0e485fe8c193a1596f52bedc6cfb5bb45e774e875561239c257eb16,,0,0,[],7,79552,152340,True,0
+templates/raw/glasses_cad.glb,8d7ecab858cd8fd0652415790f976db3717f3bcf55e4ce6e6fc62341f50b1f6b,,0,0,[],5,198865,329439,True,0
+templates/raw/glasses_lentes_circulares.glb,136acae9641ebc8bdfc0b9274483275301658d5a952abb0446952405d7d1e72c,,0,0,[],4,15303,13976,True,0
+templates/raw/glasses_low-poly_model_download.glb,39ac98ab5e25b22c67b7553b553e0288303996eaf2578be3fb94eae95118f9fb,,0,0,[],3,4390,4948,True,0
+templates/raw/glasses_project.glb,aee17f7e0ca17293f19ca862d3c79a496f3e085eddeb2db5dc5ea854d727b04c,,0,0,[],9,3912,5560,True,0
+templates/raw/glasses_rigel.glb,0faf52f8e810518c6c0d5ec2da41af76ca84e776f53c5ecc4f24298744663960,,0,0,[],13,33892,57880,True,0
+templates/raw/hipster_glasses_eyewear_spectacles.glb,0ae20b762343c7ea8bad865434bbec72d855b103a4deefd178da88a99a5de947,,0,0,[],11,219170,345656,True,0
+templates/raw/lentes_-_glasses.glb,3c4b85b603847123bade643fdea94feb2e2c1713afea9f48d11a4e82229304ab,,0,0,[],7,342913,171456,True,0
+templates/raw/metal_round_glasses.glb,db5370c9b07a3ac6960605f942cc0e1d83b257cd46cbfad102cdf69a65a556f4,,0,0,[],20,12014,16407,True,0
+templates/raw/nerd_glasses.glb,ce1c4953154a115d3d8cce3c466610d2b870e9e510cda48c610a47d57d01eb32,,4,0,['ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE'],4,664,432,True,0
+templates/raw/oakley_glasses.glb,815416cd2f071036fbd42e8c1adf435e5000e24e5d675c2ead03f0a140c7e0c4,,0,0,[],1,1358,1990,True,0
+templates/raw/ray_ban_glasses_subject_visualization.glb,8ff7caee2c34c5c5b042deb36e10218e76c3a87cf5ace3d2ad4b27509a2831a9,,0,0,[],7,5236,5880,True,0
+templates/raw/sun_glasses (1).glb,2d1e821035aa6bb35866a694e4b5f197ae197da2f03d9fb152d095ad54578489,,0,0,[],2,7155,3668,True,0
+templates/raw/sun_glasses.glb,f4307eb8aad6e43f5037b816cab3c607df74a4adac97d953791d2d2d9f5814dd,,0,0,[],2,1258,1452,True,0
+templates/raw/sun_glasses_fbx_346kb.glb,54d108bc17f75d380a93450582b578c8705147597edd6c8ad428f40c6460f247,,0,0,[],2,8158,14256,True,0
+templates/raw/transparent_glasses_with_baked_textures.glb,fedd6f4294f2c536f7f383c5a54786925c99255c8f58bd70fa2c1db3a45bc8f1,,0,0,[],1,3754,5256,True,0
+templates/rectangle_metal.glb,7c6a5bf6be28a9871a1c4a0e1dfb0bf1434687ad3a7bd0cf504d32b4bd0c3d99,,0,0,[],12,51686,102016,True,0
+templates/rectangle_plastic.glb,fe053393d72f2123799b0908619c6a1aa5e3491a84826ed70df1b9e9bd303a02,,0,0,[],7,17790,30180,True,0
+templates/review/GT_001/geometry/template.glb,d630cf4d6112b017bec952c3ec7bfd7bb128352cb682f2faa144e3eb359e3a5a,,0,0,[],13,185686,162304,True,0
+templates/round_wire_metal.glb,43a749ac5e862b9dd8dc678a65bb609f6e8c159e8cbca5aedaaac8ae95c46abc,,0,0,[],10,1847,3427,True,0
+templates/slim_rectangle_steel.glb,70e65ec0d2aab1b352e3b4d2c9149db98f5a870beb9cb910dc6f6d4fcb95c49e,,0,0,[],10,65724,129136,True,0

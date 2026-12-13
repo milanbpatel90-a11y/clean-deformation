@@ -28,7 +28,7 @@ from backend.api import rim_detection_routes, video_extraction_routes
 
 
 app = FastAPI(
-    title="Defirmation API",
+    title="Jigu Deformation API",
     description="Eyewear template deformation and virtual try-on — protected with role-based accounts",
     version="1.2.0",
 )
@@ -167,20 +167,43 @@ def api_info():
     }
 
 
+def generation_status():
+    """Report operational dependencies without exposing local paths."""
+    from tempfile import TemporaryFile
+    blockers = []
+    try:
+        available = library.production_names()
+    except (ValueError, KeyError, TypeError, OSError, AttributeError, RuntimeError):
+        available = []
+        blockers.append("invalid_template_registry")
+    if not available and not blockers:
+        blockers.append("no_approved_template")
+    try:
+        with TemporaryFile(dir=OUTPUT_DIR) as probe:
+            probe.write(b"1")
+            probe.flush()
+    except OSError:
+        blockers.append("output_unavailable")
+    return {
+        "templates_available": len(available),
+        "generation_ready": not blockers,
+        "blockers": blockers,
+        "active_template": _pick_active_template(available),
+        "preferred_templates": [t for t in PREFERRED_TEMPLATES if t in available],
+    }
+
+
 @app.get("/api/health")
 def health():
-    """Liveness + basic readiness for production monitoring."""
-    available = library.production_names()
-    active = _pick_active_template(available)
-    return {
-        "status": "ok",
-        "version": "1.2.0",
-        "templates_available": len(available),
-        "generation_ready": bool(available),
-        "active_template": active,
-        "preferred_templates": [t for t in PREFERRED_TEMPLATES if t in available],
-        "output_dir": str(OUTPUT_DIR),
-    }
+    """Keep liveness separate from generation readiness."""
+    return {"status": "ok", "version": app.version, **generation_status()}
+
+
+@app.get("/api/ready")
+def ready():
+    """Downstream job dispatchers should require HTTP 200 here."""
+    status = generation_status()
+    return JSONResponse(status, status_code=200 if status["generation_ready"] else 503)
 
 
 async def _read_product_image(upload):

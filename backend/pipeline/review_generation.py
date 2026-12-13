@@ -44,7 +44,7 @@ def export_review(scene,destination,measurements,name):
     with TemporaryDirectory(dir=destination.parent) as folder:
         staged=Path(folder)/"candidate.glb"
         GLBExporter().export(scene,staged,measurements,name)
-        validator=root/"output/gltf-validation/node_modules/gltf-validator"
+        validator=root/"node_modules/gltf-validator"
         command="require(process.argv[1]).validateBytes(new Uint8Array(require('fs').readFileSync(process.argv[2]))).then(r=>console.log(r.issues.numErrors))"
         result=subprocess.run(["node","-e",command,str(validator),str(staged)],capture_output=True,text=True,timeout=60)
         if result.returncode or result.stdout.strip()!="0":

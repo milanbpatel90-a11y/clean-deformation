@@ -156,34 +156,23 @@ class TestTemplateIntegration:
         assert constraints is not None
 
 
-# Integration test placeholder for deformation engine
-class TestDeformationEngineIntegration:
-    """
-    Integration tests with deformation engine.
-    
-    These tests will be enabled once Gold Template is extracted
-    and deformation engine is connected to TemplateBundle.
-    """
-    
-    @pytest.mark.skip(reason="Awaiting Gold Template extraction and engine integration")
-    def test_deformation_with_template(self):
-        """Test deformation using template bundle."""
-        from backend.deformer.engine import DeformationEngine
-        
-        bundle = TemplateBundle.load("GT_001")
-        engine = DeformationEngine(template=bundle)
-        
-        result = engine.deform(params={
-            "frame_width": 145,
-            "lens_width": 58,
-            "lens_height": 37,
-            "bridge_width": 18,
-            "temple_length": 155,
-        })
-        
-        assert result is not None
-        assert "vertices" in result
-        assert "faces" in result
+def test_deformation_with_template():
+    """Run the real basis engine against the registered review geometry."""
+    import numpy as np
+    from backend.deformer.basis_deformer import BasisDeformer
+    from backend.models import Measurements
+
+    bundle = TemplateBundle.load("GT_001")
+    assert bundle.validate()["valid"]
+    assert bundle.get_vertices().shape[1] == bundle.get_faces().shape[1] == 3
+    target = Measurements(frame_width=145, lens_width=58, lens_height=37,
+                          bridge_width=18, temple_length=155)
+    scene, quality = BasisDeformer(bundle.root).deform(target)
+    assert quality.passed
+    for name, width in (("Frame", 145), ("LeftLens", 58), ("RightLens", 58)):
+        mesh = scene.geometry[name]
+        assert len(mesh.faces) > 0 and np.isfinite(mesh.vertices).all()
+        assert mesh.extents[0] == pytest.approx(width, abs=.5)
 
 
 if __name__ == "__main__":
