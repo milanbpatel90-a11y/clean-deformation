@@ -14,6 +14,6 @@
   },
   "technical_certification": {
     "scope": "14 enumerated CAD configurations",
-    "evidence": "reports/production_hardening_phase2/browline_certification.json"
+    "evidence": "reports/template_certification/browline_geometry.json"
   }
 }

@@ -296,7 +296,7 @@ def _owner_exists(connection: sqlite3.Connection) -> bool:
 
 
 def local_viewer_enabled(request: Request) -> bool:
-    return (os.getenv("JIGU_LOCAL_VIEWER") == "1" and request.client is not None
+    return (not IS_PRODUCTION and os.getenv("JIGU_LOCAL_VIEWER") == "1" and request.client is not None
             and request.client.host in {"127.0.0.1", "::1"}
             and request.url.hostname in {"localhost", "127.0.0.1", "::1"})
 

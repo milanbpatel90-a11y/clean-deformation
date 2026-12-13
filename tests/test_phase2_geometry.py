@@ -14,12 +14,22 @@ from backend.segmentation import segmenter
 from backend.pipeline.deformation_pipeline import DeformationPipeline
 from backend.template_library.loader import TemplateLibrary
 
-REVIEW = Path("reports/production_hardening_phase2/browline_review.glb")
-
 
 @pytest.fixture(scope="module")
 def review():
-    return prepare_scene(trimesh.load_scene(REVIEW, process=False), scale=1000)
+    # Generate the serialized review mesh from the authenticated source on every run.
+    from tempfile import TemporaryDirectory
+    from backend.models import Measurements
+    from backend.pipeline.review_generation import generate_review
+
+    info = TemplateLibrary().load("browline_orange")
+    target = Measurements(**info.dimensions.model_dump(), shape=info.shape, material=info.material)
+    root = Path(__file__).resolve().parents[1] / "output/internal-review"
+    root.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=root) as temp:
+        path = Path(temp) / "browline_review.glb"
+        generate_review(target, path)
+        return prepare_scene(trimesh.load_scene(path, process=False), scale=1000)
 
 
 @pytest.mark.parametrize("length", [135, 140, 145, 150])
@@ -86,12 +96,23 @@ def test_self_declared_license_cannot_enable_release(tmp_path):
         TemplateLibrary(tmp_path).production_names()
 
 
-def test_pilot_photo_mask_is_in_source_coordinates():
-    path = Path.home()/"Desktop"/"glasses sample"/"000407_f_3.avif"
-    if not path.is_file():
-        pytest.skip("Local pilot reference not installed")
+# Exercise the checked-in anatomical checkpoint on non-square real video frames.
+# Include the original pilot photograph when the local dataset is installed.
+ROOT = Path(__file__).resolve().parents[1]
+FRAMES = ROOT / "storage/video_extraction/d25f97fb27c344408fdbaef6b85f78c4/extracted"
+PILOT = Path.home() / "Desktop/glasses sample/000407_f_3.avif"
+REFERENCES = [FRAMES / "review_1240.png", FRAMES / "review_1550.png"]
+if PILOT.is_file():
+    REFERENCES.append(PILOT)
+
+
+@pytest.mark.parametrize("path", REFERENCES, ids=lambda path: path.name)
+def test_pilot_photo_mask_is_in_source_coordinates(path):
     image = DeformationPipeline._imread(path)
-    result = segmenter.GlassesSegmenter().segment_detailed(image)
+    assert image is not None
+    detector = segmenter.GlassesSegmenter(ROOT / "models/best.pt")
+    result = detector.segment_detailed(image)
+    assert result["semantic_model_available"]
     assert result["masks"]["rim"].shape == image.shape[:2]
     assert result["masks"]["rim"].any()
 

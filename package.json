@@ -1,0 +1,10 @@
+{
+  "name": "jigu-geometry",
+  "private": true,
+  "dependencies": {
+    "gltf-validator": "2.0.0-dev.3.10"
+  },
+  "devDependencies": {
+    "three": "0.162.0"
+  }
+}

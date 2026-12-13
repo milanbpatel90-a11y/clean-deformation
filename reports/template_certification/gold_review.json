@@ -1,0 +1,71 @@
+{
+  "bundle": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "template_id": "GT_001",
+    "version": "1.2.0"
+  },
+  "source": "d630cf4d6112b017bec952c3ec7bfd7bb128352cb682f2faa144e3eb359e3a5a",
+  "basis": "c963815ce3e52684c5a2c954d59b98ad2bcbcadad5feb7ef4361ab19aeaa5ea0",
+  "native_passed": true,
+  "dimensions": {
+    "measured_mm": {
+      "frame_width": 145.33226013183594,
+      "lens_width": 55.75033617019653,
+      "lens_height": 36.52241039276123,
+      "bridge_width": 13.11630916595459,
+      "temple_length": 155.0194118095274
+    },
+    "maximum_error_mm": 0.0,
+    "minimum_jacobian": 1.0,
+    "basis_calibration_matrix": [
+      [
+        1.1091572498520323,
+        -0.24120221368559058,
+        0.0,
+        -0.151402356968566
+      ],
+      [
+        3.550277171002762e-17,
+        1.0007114545143494,
+        -0.0,
+        -1.446888012426686e-16
+      ],
+      [
+        0.0,
+        0.0,
+        1.0108861820324668,
+        0.0
+      ],
+      [
+        -1.1091572498520321,
+        1.2926925339191617,
+        0.0,
+        1.1514023569708964
+      ]
+    ],
+    "basis_coefficients": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "bridge_definition": "horizontal gap between lens bounding boxes",
+    "maximum_edge_stretch_ratio": 1.0000000000004383,
+    "minimum_edge_stretch_ratio": 0.9999999999992583,
+    "minimum_triangle_area_mm2": 0.00011586120897900781,
+    "continuous_map_orientation_preserved": true
+  },
+  "before_after_temple_arc_mm": {
+    "Left": [
+      156.99235758813518,
+      155.0705121408163
+    ],
+    "Right": [
+      156.99237272921968,
+      155.07051226362185
+    ]
+  },
+  "production_approved": false
+}

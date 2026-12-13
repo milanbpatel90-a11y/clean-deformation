@@ -154,7 +154,8 @@ class DeformationPipeline:
             measurements=measurements,
         )
         rim_pull = self.library.rim_pull_strength(template_name)
-        deformer = MeshDeformer(scene, template_info.dimensions, rim_pull_strength=rim_pull, continuous=True)
+        deformer = MeshDeformer(scene, template_info.dimensions, rim_pull_strength=rim_pull,
+                                continuous="verified_configurations" not in descriptor.raw)
         deformed_ctx, quality = deformer.deform(ctx)
         if not quality.passed:
             raise ValueError("Geometry validation failed: " + ", ".join(quality.warnings))
@@ -291,7 +292,8 @@ class DeformationPipeline:
             measurements=measurements,
         )
         rim_pull = self.library.rim_pull_strength(template_name)
-        deformer = MeshDeformer(scene, template_info.dimensions, rim_pull_strength=rim_pull, continuous=True)
+        deformer = MeshDeformer(scene, template_info.dimensions, rim_pull_strength=rim_pull,
+                                continuous="verified_configurations" not in descriptor.raw)
         deformed_ctx, quality = deformer.deform(ctx, None if descriptor.raw.get("hinge_surfaces_mm") else lens_contour)
         if not quality.passed:
             raise ValueError("Geometry validation failed: " + ", ".join(quality.warnings))
@@ -486,7 +488,8 @@ class DeformationPipeline:
             measurements=fused_measurements,
         )
         rim_pull = self.library.rim_pull_strength(template_name)
-        deformer = MeshDeformer(scene, template_info.dimensions, rim_pull_strength=rim_pull, continuous=True)
+        deformer = MeshDeformer(scene, template_info.dimensions, rim_pull_strength=rim_pull,
+                                continuous="verified_configurations" not in descriptor.raw)
         deformed_ctx, quality = deformer.deform(ctx, None if descriptor.raw.get("hinge_surfaces_mm") else front_lens_contour)
         if not quality.passed:
             raise ValueError("Geometry validation failed: " + ", ".join(quality.warnings))
