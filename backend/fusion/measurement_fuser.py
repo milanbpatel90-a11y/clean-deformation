@@ -101,8 +101,13 @@ class MeasurementFuser:
         temple_length = float(np.clip(temple_length, 115.0, 160.0))
         rim_thickness = float(np.clip(rim_thickness, 0.5, 4.0))
 
+        evidence = base_ms.measurement_evidence.copy()
+        for key in ("temple_length", "temple_curve_angle"):
+            if any(m.measurement_evidence.get(key, {}).get("source") == "estimated_from_side"
+                   for m in by_view.get("side", [])):
+                evidence[key] = {"source": "estimated_from_side", "confidence": None}
         return Measurements(
-            measurement_evidence=base_ms.measurement_evidence.copy(),
+            measurement_evidence=evidence,
             frame_width=round(frame_width, 1),
             lens_width=round(lens_width, 1),
             lens_height=round(lens_height, 1),

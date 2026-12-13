@@ -9,7 +9,7 @@ from scripts.audit_templates import ROOT,T,validate_format,digest
 from backend.exporter.final_validation import validate_bytes,validate_intersections
 from backend.deformer.interface_geometry import temple_centerline,arc_length
 
-OUT=ROOT/'output/internal-review/replacements'
+OUT=ROOT/'output/internal-review/mount-review'
 # superellipse power, primary colour, minimum outer wall on temple side
 STYLES={
  'acetate_black':(3.5,'272427',4),'browline_metal':(2.6,'545562',3),
@@ -47,9 +47,63 @@ def arm(x,start,length,angle,width):
     m=tm.Trimesh(vs,fs,process=False)
     m.fix_normals()
     return m
+def fit_mounts(scene):
+    """Millimetre-space static mounting geometry. Preserve the authored arm curve."""
+    meshes=scene.geometry
+    anchors={'NoseBridge':meshes['Bridge'].bounds.mean(0)}
+    for side in ('Left','Right'):
+        hinge=meshes[side+'Hinge']
+        arm_mesh=meshes[side+'Temple']
+        front=meshes.get(side+'Rim',meshes.get('Frame'))
+        face_z=front.bounds[0,2]
+        arm_z=arm_mesh.bounds[1,2]
+        if face_z-arm_z<1:raise ValueError('Insufficient hinge depth')
+        # Keep a small non-intersecting clearance on both ends of the connector.
+        z=hinge.vertices[:,2]
+        hinge.vertices[:,2]=np.where(z>z.mean(),face_z-.01,arm_z+.01)
+        center=hinge.bounds.mean(0)
+        root=arm_mesh.vertices[np.isclose(arm_mesh.vertices[:,2],arm_z)].mean(0)
+        arm_mesh.apply_translation([*(center[:2]-root[:2]),0])
+        anchors[side+'Hinge']=center
+        anchors[side+'TempleRoot']=arm_mesh.vertices[np.isclose(arm_mesh.vertices[:,2],arm_z)].mean(0)
+        anchors[side+'LensCenter']=meshes[side+'Lens'].bounds.mean(0)
+    scene.metadata.update(anchors={k:(v*.001).tolist() for k,v in anchors.items()},
+                          anchor_units='m',vto_approved=False,production_approved=False)
+
+def verify_mounts(scene):
+    """Check attachment faces, anchor registration and handedness after GLB reload in mm."""
+    metadata=scene.metadata
+    if metadata.get('anchor_units')!='m' or metadata.get('vto_approved') is not False:
+        raise ValueError('Unverified anchor metadata')
+    m=scene.geometry
+    out={}
+    for side,sign in [('Left',1),('Right',-1)]:
+        h=m[side+'Hinge']
+        arm_mesh=m[side+'Temple']
+        root=arm_mesh.vertices[np.isclose(arm_mesh.vertices[:,2],arm_mesh.bounds[1,2])].mean(0)
+        pivot=h.bounds.mean(0)
+        if pivot[0]*sign<=0:raise ValueError('Wrong hinge side')
+        for label,point in [('Hinge',pivot),('TempleRoot',root)]:
+            a=np.asarray(metadata['anchors'][side+label])*1000
+            if a.shape!=(3,) or not np.isfinite(a).all() or np.linalg.norm(a-point)>.001:
+                raise ValueError('Stale attachment anchor')
+        gap=np.linalg.norm(root-[pivot[0],pivot[1],h.bounds[0,2]])
+        if not .009<gap<.011:raise ValueError('Temple socket mismatch')
+        # Verify frame contact on the same side, including rimless mounting tabs.
+        cm=tm.collision.CollisionManager()
+        cm.add_object('base',m.get(side+'Rim',m.get('Frame')))
+        distance=cm.min_distance_single(h)
+        if not .009<distance<.011:raise ValueError('Frame socket mismatch')
+        out[side]=dict(root_mm=root.tolist(),pivot_mm=pivot.tolist(),
+                       root_gap_mm=float(gap),frame_gap_mm=float(distance))
+    out['hinge_spacing_mm']=float(np.linalg.norm(np.subtract(out['Left']['pivot_mm'],out['Right']['pivot_mm'])))
+    return out
+
 def build(name,d):
     exponent,color,wall=STYLES[name]
     w,h,b=d.lens_width,d.lens_height,d.bridge_width
+    if d.frame_width+1e-6 < 2*(w+wall)+b:
+        raise ValueError('Front too narrow for the lenses, bridge and required wall')
     rimless=name=='rimless_titanium'
     brow=name in ('browline_metal','clubmaster_brown')
     scene=tm.Scene(metadata={'vto_approved':False,'production_approved':False,'units':'m','candidate':name})
@@ -123,6 +177,7 @@ def build(name,d):
     if rimless:
         add('Frame',tm.util.concatenate(tabs))
         pairs.append(('Frame','Bridge'))
+    fit_mounts(scene)
     for m in scene.geometry.values():m.apply_scale(.001)
     return scene,rules,pairs
 
@@ -133,6 +188,7 @@ def validate(path,scene,d,rules,pairs):
     s=tm.load_scene(path,process=False)
     if not rules:validate_intersections(s)
     for m in s.geometry.values():m.apply_scale(1000)
+    mounts=verify_mounts(s)
     gaps={}
     for a,b in pairs:
         cm=tm.collision.CollisionManager()
@@ -143,7 +199,7 @@ def validate(path,scene,d,rules,pairs):
         if abs(length-d.temple_length)>.25: raise ValueError(length)
         actual[side.lower()+'_section_length_mm']=length
     if max(gaps.values())>.12:raise ValueError({k:v for k,v in gaps.items() if v>.12})
-    return dict(format=fmt,measurements=actual,clearances_mm=gaps)
+    return dict(mounts=mounts,format=fmt,measurements=actual,clearances_mm=gaps)
 def generate(name):
     source=T/(name+'.json')
     native=json.loads(source.read_text())['dimensions']
