@@ -395,6 +395,14 @@ class DeformationPipeline:
         5. Detect lens opacity & dominant color from the front view's lens region.
         6. Apply template deformation and material mapping using the fused measurements.
         """
+        # Validate calibration parameters
+        if calibration is not None and known_frame_width_mm is not None:
+            if calibration.frame_width is not None and abs(calibration.frame_width - known_frame_width_mm) > 0.5:
+                raise ValueError(
+                    f"Conflicting calibration: calibration.frame_width={calibration.frame_width:.1f}mm "
+                    f"but known_frame_width_mm={known_frame_width_mm:.1f}mm"
+                )
+        
         report = PipelineReport()
         s1 = report.add("Multi-View Classification and Extraction")
         t = s1.start()
@@ -607,10 +615,22 @@ class DeformationPipeline:
         self.exporter.export_metadata_json(metadata, anchors, meta_path, scene=deformed)
         s6.finish(t, output=str(out), size_kb=round(out.stat().st_size / 1024, 1))
 
+        # Determine calibration status
+        calibration_status = "estimated"
+        if calibration is not None or known_frame_width_mm is not None:
+            merged_cal = Calibration.with_frame_reference(calibration, known_frame_width_mm)
+            if merged_cal.marker_mm and merged_cal.marker_pixels:
+                calibration_status = "marker_calibrated"
+            elif merged_cal.size_marking:
+                calibration_status = "size_marking_calibrated"
+            elif merged_cal.frame_width is not None:
+                calibration_status = "merchant_calibrated"
+
         result = {
             "output_glb": str(out),
             "metadata_json": str(meta_path),
             "measurement_source": "front_width_calibrated" if known_frame_width_mm else "estimated_from_uncalibrated_views",
+            "calibration_status": calibration_status,
             "measurement_evidence": measurement_evidence,
             "measurements": fused_measurements.model_dump(),
             "template": template_name,

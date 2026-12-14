@@ -29,6 +29,7 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 
 from backend.auth import require_roles
+from backend.measurement.calibration import Calibration
 from backend.pipeline import DeformationPipeline
 from backend.video_extraction import db
 from backend.video_extraction.config import get_settings
@@ -351,6 +352,12 @@ async def approve_frames(
 
     approved_paths = [storage.open_path(job_id, frames_by_index[i]["image_path"]) for i in sorted(wanted)]
 
+    # Construct full Calibration object from job calibration data
+    calibration = None
+    if job.get("calibration"):
+        cal_input = CalibrationInput(**job["calibration"])
+        calibration = cal_input.to_calibration()
+
     try:
         pipeline = DeformationPipeline()
         out_path = storage.job_dir(job_id) / "model.glb"
@@ -360,8 +367,7 @@ async def approve_frames(
             color=color,
             template_override=template,
             return_quality=True,
-            **({"known_frame_width_mm": job["calibration"]["known_frame_width_mm"]}
-               if (job.get("calibration") or {}).get("known_frame_width_mm") else {}),
+            calibration=calibration,
         )
     except ValueError as exc:
         db.update_job(job_id, status="failed", error=str(exc))

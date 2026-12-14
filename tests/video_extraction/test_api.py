@@ -287,7 +287,7 @@ def test_approve_happy_path_invokes_deformation_pipeline_and_rejects_bad_quality
 
     calls = {}
 
-    def fake_run_from_multiple_images(self, image_paths, output_path, color, template_override, return_quality):
+    def fake_run_from_multiple_images(self, image_paths, output_path, color, template_override, return_quality, calibration=None, **kwargs):
         calls["image_paths"] = image_paths
         calls["return_quality"] = return_quality
         raise ValueError("Deformed geometry failed quality validation (score=10.0): synthetic failure")
@@ -335,7 +335,7 @@ def test_approve_happy_path_succeeds_and_exposes_download_url(client, monkeypatc
     )
     db.update_job(job_id, status="awaiting_approval", selected_frames=[selected.model_dump(mode="json")])
 
-    def fake_run_from_multiple_images(self, image_paths, output_path, color, template_override, return_quality):
+    def fake_run_from_multiple_images(self, image_paths, output_path, color, template_override, return_quality, calibration=None, **kwargs):
         from pathlib import Path as _Path
 
         output_path = _Path(output_path)
@@ -355,3 +355,87 @@ def test_approve_happy_path_succeeds_and_exposes_download_url(client, monkeypatc
 
     status = client.get(f"/api/video-extraction/{job_id}/status").json()
     assert status["status"] == "complete"
+
+
+def test_approve_frames_with_full_calibration(client, monkeypatch):
+    """Verify that full Calibration object is constructed and passed to run_from_multiple_images."""
+    from backend.video_extraction.schemas import DetectionResult, SelectedFrame, ViewLabel
+    from backend.video_extraction import db
+    from backend.video_extraction.storage import get_storage
+
+    data = _tiny_video_bytes()
+    upload = client.post(
+        "/api/video-extraction/upload",
+        files={"file": ("glasses.mp4", io.BytesIO(data), "video/mp4")},
+    )
+    job_id = upload.json()["job_id"]
+
+    storage = get_storage()
+    frame = np.zeros((32, 32, 3), dtype=np.uint8)
+    ok, buf = cv2.imencode(".png", frame)
+    storage.save(job_id, "extracted/front_0.png", buf.tobytes())
+
+    selected = SelectedFrame(
+        frame_index=0,
+        timestamp_sec=0.0,
+        view=ViewLabel.FRONT,
+        view_confidence=0.9,
+        composite_score=80.0,
+        image_path="extracted/front_0.png",
+        detection=DetectionResult(detected=True, confidence=0.9),
+    )
+    
+    # Update job with full calibration data
+    db.update_job(
+        job_id, 
+        status="awaiting_approval", 
+        selected_frames=[selected.model_dump(mode="json")],
+        calibration={
+            "known_frame_width_mm": 140.0,
+            "lens_width": 52.0,
+            "bridge_width": 18.0,
+            "temple_length": 145.0,
+            "size_marking": "52-18-145",
+            "marker_mm": 25.0,
+            "marker_pixels": 100.0,
+        }
+    )
+
+    received_calibration = {}
+
+    def fake_run_from_multiple_images(self, image_paths, output_path, color, template_override, return_quality, calibration=None, **kwargs):
+        from pathlib import Path as _Path
+
+        # Capture the calibration parameter
+        received_calibration["calibration"] = calibration
+        
+        output_path = _Path(output_path)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        output_path.write_bytes(b"fake-glb-bytes")
+        return {
+            "output_glb": str(output_path), 
+            "template": "rectangle_metal", 
+            "quality": {"score": 95.0, "passed": True},
+            "calibration_status": "merchant_calibrated",
+        }
+
+    monkeypatch.setattr(
+        "backend.api.video_extraction_routes.DeformationPipeline.run_from_multiple_images",
+        fake_run_from_multiple_images,
+    )
+
+    resp = client.post(f"/api/video-extraction/{job_id}/approve", data={"approved_frame_indices": "0"})
+    assert resp.status_code == 200
+    
+    # Verify that full Calibration object was passed, not just known_frame_width_mm
+    cal = received_calibration["calibration"]
+    assert cal is not None
+    assert cal.frame_width == 140.0
+    assert cal.lens_width == 52.0
+    assert cal.bridge_width == 18.0
+    assert cal.temple_length == 145.0
+    assert cal.size_marking == "52-18-145"
+    assert cal.marker_mm == 25.0
+    assert cal.marker_pixels == 100.0
+    assert cal.source == "merchant_provided"
+

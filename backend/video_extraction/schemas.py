@@ -161,6 +161,46 @@ class CalibrationInput(BaseModel):
     """Optional merchant-supplied calibration for absolute measurements."""
 
     known_frame_width_mm: float | None = Field(
-        default=None, ge=80.0, le=200.0,
+        default=None, ge=100.0, le=180.0,
         description="Merchant-supplied true total frame width in millimetres.",
     )
+    lens_width: float | None = Field(default=None, gt=0, description="Lens width in mm")
+    lens_height: float | None = Field(default=None, gt=0, description="Lens height in mm")
+    bridge_width: float | None = Field(default=None, gt=0, description="Bridge width in mm")
+    temple_length: float | None = Field(default=None, gt=0, description="Temple length in mm")
+    rim_thickness: float | None = Field(default=None, gt=0, le=12, description="Rim thickness in mm")
+    material: str | None = Field(default=None, description="Frame material: metal, acetate, plastic, titanium, mixed")
+    size_marking: str | None = Field(default=None, description="Size marking like 50-18-145")
+    marker_mm: float | None = Field(default=None, gt=0, description="Reference marker size in mm")
+    marker_pixels: float | None = Field(default=None, gt=0, description="Reference marker size in pixels")
+    marker_coplanar: bool = Field(default=False, description="Whether marker is coplanar with frame")
+    
+    def to_calibration(self):
+        """Convert CalibrationInput to backend.measurement.calibration.Calibration."""
+        from backend.measurement.calibration import Calibration
+        
+        cal_dict = {
+            "frame_width": self.known_frame_width_mm,
+            "lens_width": self.lens_width,
+            "lens_height": self.lens_height,
+            "bridge_width": self.bridge_width,
+            "temple_length": self.temple_length,
+            "rim_thickness": self.rim_thickness,
+            "material": self.material,
+            "size_marking": self.size_marking,
+            "marker_mm": self.marker_mm,
+            "marker_pixels": self.marker_pixels,
+            "source": "merchant_provided",
+        }
+        # Remove None values
+        cal_dict = {k: v for k, v in cal_dict.items() if v is not None}
+        
+        # Only include marker_coplanar if marker data is present
+        if self.marker_mm is not None or self.marker_pixels is not None:
+            cal_dict["marker_coplanar"] = self.marker_coplanar
+        
+        # Return None if no actual calibration data was provided
+        if len(cal_dict) == 1 and "source" in cal_dict:
+            return None
+            
+        return Calibration(**cal_dict) if cal_dict else None
