@@ -1,12 +1,13 @@
 # Video-to-reference extraction
 
 Lets a merchant upload a video of a physical pair of glasses instead of
-individually-framed product photos. The backend extracts, filters, and
-classifies candidate frames, lets the merchant review/approve the best
-reference images per viewing angle, and then hands those approved images to
-the existing, **unmodified** `DeformationPipeline.run_from_multiple_images`
-to generate and validate a GLB — exactly the same code path the manual
-multi-image upload (`POST /api/deform/multi-view`) already uses.
+individually-framed product photos. The dashboard extracts, filters, and
+classifies candidate frames, previews the clean selected images per viewing
+angle, and automatically forwards those images to the existing, **unmodified**
+`DeformationPipeline.run_from_multiple_images` to generate and validate a GLB
+— exactly the same code path the manual multi-image upload
+(`POST /api/deform/multi-view`) already uses. The API approval endpoint
+remains available to clients that need explicit frame selection.
 
 This package does **not** attempt full 3D reconstruction from video
 (no COLMAP, no NeRF/Gaussian-splatting, no paid APIs). It is a smarter
@@ -48,7 +49,8 @@ storage.py        -- private per-job local-filesystem tree; every file is
                       route (see "Known limitations" re: Wasabi/S3)
 ```
 
-On approval (`POST /{job_id}/approve`), the route calls
+After extraction, the dashboard submits all selected clean frame indices to
+`POST /{job_id}/approve`; the route calls
 `DeformationPipeline.run_from_multiple_images(..., return_quality=True)`.
 That flag (additive, defaults to `False` so the two pre-existing
 `/api/deform*` endpoints are byte-for-byte unchanged) makes the pipeline
@@ -74,7 +76,7 @@ read-only access to their own jobs.
 | `GET /api/video-extraction/{job_id}/results` | Report + measurements + selected frames (once past processing). |
 | `GET /api/video-extraction/{job_id}/frames` | Just the selected frames. |
 | `GET /api/video-extraction/{job_id}/files/{path}` | Serve one stored asset (image/mask/overlay/cutout/report JSON). |
-| `POST /api/video-extraction/{job_id}/approve` | Merchant approves a set of `frame_index` values -> runs the real deformation pipeline -> GLB. |
+| `POST /api/video-extraction/{job_id}/approve` | Submit selected `frame_index` values -> runs the real deformation pipeline -> GLB. The dashboard submits all clean selected frames automatically. |
 | `POST /api/video-extraction/{job_id}/regenerate` | Re-run extraction from the stored video (e.g. after changing calibration). |
 | `DELETE /api/video-extraction/{job_id}` | Delete a job and its files. |
 | `GET /api/video-extraction` | List the caller's own jobs. |

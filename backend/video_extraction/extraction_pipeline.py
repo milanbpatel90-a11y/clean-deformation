@@ -34,9 +34,9 @@ kept here verbatim as the architecture record the task brief asked for):
        provenance-tagged measurement bundle, honoring optional manual
        calibration.
     7. Reports (extraction_report.json / quality_report.json /
-       measurements.json) are written as the job's result; nothing is fed
-       to the real deformation engine until a human approves via the
-       dashboard/API (see api/video_extraction_routes.py).
+       measurements.json) are written as the job's result. The dashboard
+       automatically forwards the clean selected images to deformation;
+       the API still exposes an explicit approval endpoint.
     8. On approval, api/video_extraction_routes.py hands the approved
        frames' saved image paths to the UNMODIFIED
        `DeformationPipeline.run_from_multiple_images`, then validates the
@@ -154,6 +154,14 @@ class VideoExtractionPipeline:
         progress("Ranking and selecting diverse reference frames")
         selected_by_view = select_best_per_view(accepted, settings)
 
+        selected_indices = {
+            candidate.frame_index
+            for items in selected_by_view.values()
+            for candidate in items
+        }
+        frame_lookup = {index: frame_lookup[index] for index in selected_indices}
+        raw_frames.clear()
+
         progress("Saving selected frame assets")
         selected_frames: list[SelectedFrame] = []
         frames_with_masks: list[tuple[SelectedFrame, np.ndarray, np.ndarray]] = []
@@ -177,8 +185,10 @@ class VideoExtractionPipeline:
                 selected_frames.append(selected)
                 frames_with_masks.append((selected, frame, combined_mask))
 
+        frame_lookup.clear()
         progress("Deriving measurements")
         bundle = self.measurement_preprocessor.build(frames_with_masks, calibration=calibration)
+        frames_with_masks.clear()
 
         present_views = {f.view.value for f in selected_frames}
         meaningful_views = [v.value for v in ALL_VIEWS if v != ViewLabel.UNKNOWN]

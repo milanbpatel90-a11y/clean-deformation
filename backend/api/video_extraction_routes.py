@@ -319,11 +319,11 @@ async def approve_frames(
     template: str | None = Form(None),
     user: dict = Depends(_CAN_WRITE),
 ):
-    """Merchant approves a subset of extracted reference frames, then the
-    approved images are handed to the existing, untouched
+    """Approve a subset of extracted reference frames, then hand the
+    approved images to the existing, untouched
     `DeformationPipeline.run_from_multiple_images` to generate + validate a
-    GLB. Nothing is auto-approved: the caller must explicitly list which
-    frame_index values to use."""
+    GLB. The dashboard submits every clean selected frame automatically;
+    API callers explicitly list which frame_index values to use."""
     job = _authorize_job(job_id, user)
     if job["status"] != "awaiting_approval":
         raise HTTPException(

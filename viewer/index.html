@@ -105,18 +105,12 @@
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 10px; max-height: 320px; overflow-y: auto;
     }
     .vframe-card {
-      background: #1e1e3a; border: 2px solid #2a2a4a; border-radius: 6px; padding: 6px; cursor: pointer;
+      background: #1e1e3a; border: 2px solid #2a2a4a; border-radius: 6px; padding: 6px;
     }
-    .vframe-card.approved { border-color: #50fa7b; }
     .vframe-card img { width: 100%; height: 70px; object-fit: cover; border-radius: 4px; background: #12122a; }
     .vframe-card .vf-meta { font-size: 9px; color: #8888aa; margin-top: 4px; display: flex; justify-content: space-between; }
     .vframe-card .vf-view { color: #8be9fd; font-weight: 700; text-transform: uppercase; }
     #video-missing-views { font-size: 10px; color: #ffb86c; margin-top: 6px; }
-    #video-approve-btn {
-      width: 100%; padding: 8px; border-radius: 6px; border: none; margin-top: 8px;
-      background: #2a6a4a; color: #eee; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    #video-approve-btn:disabled { background: #555; cursor: not-allowed; opacity: .6; }
     #video-regenerate-btn {
       width: 100%; padding: 7px; border-radius: 6px; border: 1px solid #3a3a5a; margin-top: 6px;
       background: transparent; color: #aaa; font-size: 11px; cursor: pointer;
@@ -183,7 +177,7 @@
 
   <!-- Video-to-reference extraction -->
   <div class="section" id="section-video">
-    <div class="section-title">Upload Video (auto-extract references)</div>
+    <div class="section-title">Upload Video (automatic extraction and 3D generation)</div>
     <div id="video-dropzone" onclick="document.getElementById('video-input').click()">
       <input type="file" id="video-input" accept="video/mp4,video/quicktime,.mp4,.mov,.m4v" />
       <div class="placeholder" id="video-placeholder">Drag &amp; drop or click to choose an MP4/MOV of the physical glasses</div>
@@ -191,15 +185,13 @@
     <div id="video-progress-outer"><div id="video-progress-inner"></div></div>
     <div id="video-status"></div>
 
-    <div id="video-calibration" style="display:none;">
+    <div id="video-calibration">
       <label class="field">Known frame width (mm) — optional, for calibrated measurements</label>
       <input type="text" id="video-calibration-mm" placeholder="e.g. 140" />
-      <button id="video-process-btn" style="width:100%;padding:7px;border-radius:6px;border:none;margin-top:6px;background:#2a3a6a;color:#eee;font-size:12px;font-weight:700;cursor:pointer;">Extract Reference Frames</button>
     </div>
 
     <div id="video-missing-views"></div>
     <div id="video-frame-gallery"></div>
-    <button id="video-approve-btn" disabled>Approve Selected &amp; Generate 3D Model</button>
     <button id="video-regenerate-btn" style="display:none;">Re-run extraction</button>
   </div>
 
@@ -904,12 +896,9 @@ if (params.get('glb')) loadGLB(params.get('glb'));
   const progressOuter = document.getElementById('video-progress-outer');
   const progressInner = document.getElementById('video-progress-inner');
   const statusEl = document.getElementById('video-status');
-  const calibrationBox = document.getElementById('video-calibration');
   const calibrationInput = document.getElementById('video-calibration-mm');
-  const processBtn = document.getElementById('video-process-btn');
   const missingViewsEl = document.getElementById('video-missing-views');
   const gallery = document.getElementById('video-frame-gallery');
-  const approveBtn = document.getElementById('video-approve-btn');
   const regenerateBtn = document.getElementById('video-regenerate-btn');
 
   let currentJobId = null;
@@ -924,9 +913,9 @@ if (params.get('glb')) loadGLB(params.get('glb'));
       if (!response.ok) throw new Error(job.detail || 'Could not open this video.');
       if (currentJobId !== resumeId) return;
       placeholder.textContent = job.original_filename;
-      calibrationBox.style.display = 'block';
       if (job.status === 'awaiting_approval') await loadFrames();
-      else if (['processing','queued'].includes(job.status)) pollJobStatus();
+      else if (['processing','queued','generating'].includes(job.status)) pollJobStatus();
+      else if (job.status === 'complete') await loadCompletedModel();
       else setStatus(job.error || job.progress_message || job.status, job.status === 'failed');
     }).catch(error => setStatus(error.message, true));
   }
@@ -954,7 +943,6 @@ if (params.get('glb')) loadGLB(params.get('glb'));
     placeholder.textContent = file.name;
     gallery.innerHTML = '';
     missingViewsEl.textContent = '';
-    approveBtn.disabled = true;
     regenerateBtn.style.display = 'none';
     setStatus('Uploading...');
     progressOuter.style.display = 'block';
@@ -976,20 +964,20 @@ if (params.get('glb')) loadGLB(params.get('glb'));
       jobUrl.searchParams.set('videoJob', currentJobId);
       history.replaceState(null, '', jobUrl);
       progressInner.style.width = '40%';
-      setStatus(`Uploaded. Job ${currentJobId.slice(0, 8)}... ready to process.`);
-      calibrationBox.style.display = 'block';
+      setStatus('Upload complete. Extracting clean glasses images...');
+      await startProcessing();
     } catch (error) {
       setStatus(error.message, true);
       progressOuter.style.display = 'none';
     }
   }
 
-  processBtn.addEventListener('click', async () => {
+  async function startProcessing() {
     if (!currentJobId) return;
     const mm = calibrationInput.value.trim();
     const formData = new FormData();
     if (mm) formData.append('known_frame_width_mm', mm);
-    setStatus('Processing video (detecting, classifying, filtering frames)...');
+    setStatus('Extracting and checking clean glasses images...');
     progressInner.style.width = '55%';
     try {
       const response = await fetch(`/api/video-extraction/${currentJobId}/process`, {
@@ -1004,7 +992,7 @@ if (params.get('glb')) loadGLB(params.get('glb'));
     } catch (error) {
       setStatus(error.message, true);
     }
-  });
+  }
 
   function pollJobStatus() {
     if (pollTimer) clearInterval(pollTimer);
@@ -1016,7 +1004,7 @@ if (params.get('glb')) loadGLB(params.get('glb'));
         setStatus(data.progress_message || data.status);
         if (data.status === 'awaiting_approval') {
           clearInterval(pollTimer);
-          progressInner.style.width = '100%';
+          progressInner.style.width = '75%';
           await loadFrames();
         } else if (data.status === 'failed') {
           clearInterval(pollTimer);
@@ -1024,7 +1012,7 @@ if (params.get('glb')) loadGLB(params.get('glb'));
           regenerateBtn.style.display = 'block';
         } else if (data.status === 'complete') {
           clearInterval(pollTimer);
-          setStatus('Model generated — see results above.');
+          await loadCompletedModel();
         }
       } catch (error) {
         clearInterval(pollTimer);
@@ -1041,17 +1029,15 @@ if (params.get('glb')) loadGLB(params.get('glb'));
     const report = data.report || {};
     currentFrames = data.frames || [];
     if ((report.missing_views || []).length) {
-      missingViewsEl.textContent = 'Missing views: ' + report.missing_views.join(', ') + ' — upload a steadier/longer video or approve what was found.';
+      missingViewsEl.textContent = 'Missing views: ' + report.missing_views.join(', ') + ' — upload a steadier/longer video; available clean images will still be processed.';
     } else {
       missingViewsEl.textContent = '';
     }
-    (report.warnings || []).forEach(w => setStatus(w));
+    if ((report.warnings || []).length) setStatus(report.warnings.join(' '));
 
     gallery.innerHTML = '';
+    regenerateBtn.style.display = 'block';
     currentFrames.forEach(frame => {
-      // Nothing is pre-approved: the merchant must click each frame they
-      // want to use before "Approve Selected" is enabled, matching the
-      // brief's "do not automatically approve poor-quality frames" rule.
       const card = document.createElement('div');
       card.className = 'vframe-card';
       card.dataset.frameIndex = frame.frame_index;
@@ -1061,17 +1047,11 @@ if (params.get('glb')) loadGLB(params.get('glb'));
           <span class="vf-view">${frame.view}</span>
           <span>q:${Math.round(frame.composite_score)}</span>
         </div>`;
-      card.addEventListener('click', () => {
-        card.classList.toggle('approved');
-        approveBtn.disabled = gallery.querySelectorAll('.vframe-card.approved').length === 0;
-      });
       gallery.appendChild(card);
     });
-    approveBtn.disabled = true; // re-enabled only once the merchant selects at least one frame
-    regenerateBtn.style.display = 'block';
     if (currentFrames.length === 0) {
       const samples = report.review_images || [];
-      if (samples.length) missingViewsEl.textContent = 'Sampled video stills for manual review. Click an image to save it.';
+      if (samples.length) missingViewsEl.textContent = 'No clean glasses images were found. Sampled video stills are available for manual review.';
       for (const [index, url] of samples.entries()) {
         const link = document.createElement('a');
         link.href = url;
@@ -1086,20 +1066,17 @@ if (params.get('glb')) loadGLB(params.get('glb'));
       setStatus('Extraction finished. None of the ' + report.candidates_sampled +
         ' sampled frames passed the automatic checks. ' +
         Object.entries(report.rejection_counts || {}).map(([reason,count]) => reason + ' (' + count + ')').join(' '), true);
-    }
-  }
-
-  approveBtn.addEventListener('click', async () => {
-    const approvedIndices = Array.from(gallery.querySelectorAll('.vframe-card.approved'))
-      .map(card => card.dataset.frameIndex);
-    if (!approvedIndices.length) {
-      setStatus('Select at least one frame to approve.', true);
       return;
     }
-    setStatus('Generating 3D model from approved frames...');
-    approveBtn.disabled = true;
+
+    await generateFromSelectedFrames(currentFrames);
+  }
+
+  async function generateFromSelectedFrames(frames) {
+    setStatus('Clean images ready. Running segmentation, measurement, and 3D generation...');
+    progressInner.style.width = '85%';
     const formData = new FormData();
-    formData.append('approved_frame_indices', approvedIndices.join(','));
+    formData.append('approved_frame_indices', frames.map(frame => frame.frame_index).join(','));
     formData.append('color', document.getElementById('color-pick').value);
     try {
       const response = await fetch(`/api/video-extraction/${currentJobId}/approve`, {
@@ -1110,22 +1087,31 @@ if (params.get('glb')) loadGLB(params.get('glb'));
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.detail || 'Model generation failed.');
-      setStatus('Model ready!');
+      progressInner.style.width = '100%';
+      setStatus('Model ready. Clean selected images have completed the measurement and deformation stages.');
       if (data.result && data.result.download_url) {
         loadGLB(data.result.download_url);
       }
     } catch (error) {
       setStatus(error.message, true);
-      approveBtn.disabled = false;
     }
-  });
+  }
+
+  async function loadCompletedModel() {
+    const response = await fetch(`/api/video-extraction/${currentJobId}/results`, { credentials: 'same-origin' });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.detail || 'Could not load generated model.');
+    if (data.deform_result && data.deform_result.download_url) loadGLB(data.deform_result.download_url);
+    setStatus('Model ready.');
+    progressInner.style.width = '100%';
+  }
 
   regenerateBtn.addEventListener('click', async () => {
     if (!currentJobId) return;
     setStatus('Re-running extraction...');
     regenerateBtn.style.display = 'none';
     gallery.innerHTML = '';
-    approveBtn.disabled = true;
+    progressInner.style.width = '55%';
     try {
       const response = await fetch(`/api/video-extraction/${currentJobId}/regenerate`, {
         method: 'POST',
