@@ -28,6 +28,13 @@ from backend.fusion.opacity_detector import OpacityDetector
 
 from backend.measurement.calibration import Calibration, apply_calibration, front_pixel_spans, fuse_front_spans, require_confirmation
 
+try:
+    from backend.segmentation.hinge_review import HingeReview
+    _HINGE_REVIEW_AVAILABLE = True
+except (ImportError, ValueError):
+    HingeReview = None  # type: ignore
+    _HINGE_REVIEW_AVAILABLE = False
+
 
 class DeformationPipeline:
     """
@@ -396,10 +403,22 @@ class DeformationPipeline:
         fuser = MeasurementFuser()
         opacity_detector = OpacityDetector()
         
+        # Initialize HingeReview if available
+        hinge_reviewer = None
+        if _HINGE_REVIEW_AVAILABLE:
+            try:
+                model_path = Path(__file__).resolve().parents[2] / "models" / "best.pt"
+                if model_path.exists():
+                    hinge_reviewer = HingeReview(model_path)
+            except (ValueError, Exception):
+                pass  # Fallback to no hinge review
+        
         extracted_views = []
         front_image = None
         front_observations = []
         front_lens_contour = None
+        ai_detection_count = 0
+        geometry_proposal_count = 0
         
         if view_roles is not None:
             if (len(view_roles) != len(image_paths) or 'front' not in view_roles
@@ -410,11 +429,28 @@ class DeformationPipeline:
             if img is None:
                 continue
             
+            # Accumulate hinge observations if HingeReview is active
+            if hinge_reviewer is not None:
+                try:
+                    hinge_reviewer.segment(img)
+                except Exception:
+                    pass  # Continue without hinge review for this image
+            
             masks = self.segmenter.segment(img)
             if not np.any(masks["front"]):
                 continue
+            
+            # Track segmentation quality
+            ai_detection_count += len(masks.get("ai_detected_components", set()))
+            geometry_proposal_count += len(masks.get("geometry_proposed_components", set()))
+            
             view_type = (view_roles[index] if view_roles is not None
                          else view_classifier.classify_view(img, masks["front"]))
+            
+            # Get aggregated hinge positions if available
+            hinge_positions = None
+            if hinge_reviewer is not None:
+                hinge_positions = hinge_reviewer.get_hinge_observations()
             
             style = self.classifier.classify_style(img, masks["front"])
             measurements, lens_contour = self.measurer.extract_from_images(
@@ -423,6 +459,7 @@ class DeformationPipeline:
                 top=img if view_type == "top" else None,
                 known_frame_width_mm=known_frame_width_mm if view_type == "front" else None,
                 components=masks.get("components"), component_detections=masks.get("component_detections"),
+                hinge_positions=hinge_positions,
                 mask=masks["front"],
                 shape=style.shape,
                 material=style.material,
@@ -463,7 +500,23 @@ class DeformationPipeline:
         fused_measurements.lens_color = lens_color
         fused_measurements.lens_opacity = lens_opacity
         
-        s1.finish(t, views=[v[0] for v in extracted_views])
+        # Calculate hinge detection quality
+        hinge_detection_quality = "unavailable"
+        if hinge_reviewer is not None:
+            hinge_obs = hinge_reviewer.get_hinge_observations()
+            if hinge_obs and len(hinge_obs) == 2:
+                hinge_detection_quality = "high"
+            elif hinge_obs:
+                hinge_detection_quality = "partial"
+            else:
+                hinge_detection_quality = "low"
+        
+        s1.finish(t, views=[v[0] for v in extracted_views],
+                  segmentation_quality={
+                      "ai_detection_count": ai_detection_count,
+                      "geometry_proposal_count": geometry_proposal_count,
+                      "hinge_detection_quality": hinge_detection_quality
+                  })
         
         # Run template selection, deformation, material mapping, and export
         s2 = report.add("Template Scoring")

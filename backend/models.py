@@ -206,3 +206,24 @@ class PipelineReport(BaseModel):
 
     def to_dict(self) -> list[dict[str, Any]]:
         return [s.model_dump() for s in self.stages]
+
+
+class SegmentationResult(BaseModel):
+    """Production segmentation result with provenance tracking.
+    
+    Attributes:
+        masks: Per-component binary masks (component_name -> uint8 mask)
+        detections: List of detection dicts with class_id, class_name, confidence, bbox
+        ai_detected_components: Set of component names detected by AI model (confidence >= threshold)
+        geometry_proposed_components: Set of component names proposed by geometry-assisted methods
+        hinge_positions: Hinge center positions {hinge_name: (x, y)}
+        model_type: Identifier for the segmentation model used
+        requires_manual_review: Flag indicating geometry assistance was needed
+    """
+    masks: dict[str, Any] = Field(default_factory=dict)
+    detections: list[dict[str, Any]] = Field(default_factory=list)
+    ai_detected_components: set[str] = Field(default_factory=set)
+    geometry_proposed_components: set[str] = Field(default_factory=set)
+    hinge_positions: dict[str, tuple[float, float]] | None = None
+    model_type: str = ""
+    requires_manual_review: bool = False

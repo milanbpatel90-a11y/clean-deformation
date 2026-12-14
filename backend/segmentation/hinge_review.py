@@ -38,3 +38,36 @@ class HingeReview:
         mask=cv2.inRange(full,1,9)
         return dict(front=mask,side=mask,full=mask,model_type=self.model_type,
                     components=components,component_detections=[],semantic_model_available=True)
+
+    def get_hinge_observations(self) -> dict[str, tuple[float, float]] | None:
+        """Return accumulated hinge centers with confidence validation.
+        
+        Returns validated hinge positions (confidence > 0.5 for acceptance) or None
+        if insufficient observations or low confidence.
+        """
+        if not self.observations:
+            return None
+        
+        # Aggregate observations by hinge side
+        left_positions = []
+        right_positions = []
+        
+        for obs in self.observations:
+            if obs.get('left_hinge') is not None:
+                left_positions.append(obs['left_hinge'])
+            if obs.get('right_hinge') is not None:
+                right_positions.append(obs['right_hinge'])
+        
+        # Require at least 50% detection rate across views for confidence > 0.5
+        total_views = len(self.observations)
+        result = {}
+        
+        if len(left_positions) >= max(1, total_views * 0.5):
+            left_array = np.array(left_positions)
+            result['left_hinge'] = tuple(np.mean(left_array, axis=0).tolist())
+        
+        if len(right_positions) >= max(1, total_views * 0.5):
+            right_array = np.array(right_positions)
+            result['right_hinge'] = tuple(np.mean(right_array, axis=0).tolist())
+        
+        return result if result else None

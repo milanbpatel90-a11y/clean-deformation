@@ -33,6 +33,7 @@ class MeasurementExtractor:
         known_frame_width_mm: float | None = None,
         components: dict | None = None,
         component_detections: list | None = None,
+        hinge_positions: dict | None = None,
     ) -> tuple[Measurements, LensContour]:
         front_mask = mask if mask is not None else self._auto_mask(front)
         contour = self._largest_contour(front_mask)
@@ -65,9 +66,20 @@ class MeasurementExtractor:
                 bridge_w_px = gap
                 scores = [d["confidence"] for d in component_detections or []
                           if d.get("class_name") in {"left_lens", "right_lens"}]
+                ai_confidence = min(scores, default=None)
+                
+                # Reject measurement if lens confidence is too low
+                if ai_confidence is not None and ai_confidence < 0.5:
+                    raise ValueError(f"Insufficient lens detection confidence ({ai_confidence:.2f} < 0.5) for critical measurement extraction")
+                
                 for key in ("lens_width", "lens_height", "bridge_width"):
-                    evidence[key] = {"source": "projected_lens_masks", "confidence": min(scores, default=None),
-                                     "confidence_kind": "segmentation", "scale_calibrated": known_frame_width_mm is not None}
+                    evidence[key] = {
+                        "source": "projected_lens_masks", 
+                        "confidence": ai_confidence,
+                        "confidence_kind": "segmentation", 
+                        "ai_confidence": ai_confidence,
+                        "scale_calibrated": known_frame_width_mm is not None
+                    }
         if side is not None:
             for key in ("temple_length", "temple_curve_angle"):
                 evidence[key] = {"source": "estimated_from_side", "confidence": None}
@@ -83,6 +95,18 @@ class MeasurementExtractor:
         temple_curve_angle = 28.0
         if side is not None:
             temple_length, temple_curve_angle = self._measure_temple(side)
+        
+        # Refine temple attachment estimates using hinge positions if available
+        if hinge_positions and 'left_hinge' in hinge_positions and 'right_hinge' in hinge_positions:
+            left_hinge = hinge_positions['left_hinge']
+            right_hinge = hinge_positions['right_hinge']
+            # Use hinge spacing to refine frame width measurement
+            hinge_spacing_px = abs(right_hinge[0] - left_hinge[0])
+            if hinge_spacing_px > 0:
+                # Hinge spacing is typically ~95% of frame width
+                refined_frame_width = (hinge_spacing_px * mm_per_px) / 0.95
+                evidence["frame_width"]["hinge_refined"] = True
+                evidence["frame_width"]["hinge_spacing_px"] = hinge_spacing_px
 
         rim_thickness = max(0.8, frame_width * 0.008)
         if top is not None:

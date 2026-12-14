@@ -44,9 +44,10 @@ class GlassesSegmenter:
     - Falls back to OpenCV threshold/contour when no model is found.
     """
 
-    def __init__(self, model_path: str | Path | None = None):
+    def __init__(self, model_path: str | Path | None = None, confidence_threshold: float = 0.6):
         self._model = None
         self.model_type = "opencv_fallback"
+        self.confidence_threshold = confidence_threshold
 
         if YOLO is None:
             return  # ultralytics not installed
@@ -62,32 +63,61 @@ class GlassesSegmenter:
             self._model = model
             self.model_type = f"yolo:{resolved.name}"
 
+    def _filter_low_confidence(self, masks: dict[str, np.ndarray], detections: list[dict]) -> tuple[dict[str, np.ndarray], list[dict]]:
+        """Filter detections below confidence threshold, returning filtered masks and detection list."""
+        filtered_masks = {}
+        filtered_detections = []
+        
+        for detection in detections:
+            if detection["confidence"] >= self.confidence_threshold:
+                filtered_detections.append(detection)
+                class_name = detection["class_name"]
+                if class_name in masks:
+                    filtered_masks[class_name] = masks[class_name]
+        
+        return filtered_masks, filtered_detections
+
     def segment(self, image: np.ndarray) -> dict[str, np.ndarray]:
         """
         Return binary masks + metadata for frame regions.
 
-        Keys: front, side, full, model_type
+        Keys: front, side, full, model_type, ai_detected_components, geometry_proposed_components
         """
         if self._model is not None:
             class_names = getattr(self._model, "names", {})
             labels = class_names.values() if isinstance(class_names, dict) else class_names
             if {"left_lens", "right_lens"} <= set(labels):
                 result = self.segment_detailed(image)
+                
+                # Apply confidence filtering
+                filtered_masks, filtered_detections = self._filter_low_confidence(result["masks"], result["detections"])
+                ai_detected_components = set(filtered_masks.keys())
+                
                 mask = np.zeros(image.shape[:2], dtype=np.uint8)
-                for component in result["masks"].values():
+                for component in filtered_masks.values():
                     mask = cv2.bitwise_or(mask, component)
+                
+                geometry_proposed_components = set()
                 geometry_assisted = False
-                if not {"left_lens","right_lens"} <= result["masks"].keys():
+                
+                if not {"left_lens","right_lens"} <= filtered_masks.keys():
                     proposal = propose_apertures(image)
                     if proposal:
                         geometry_assisted = True
-                        for name,region in proposal.items():
-                            result["masks"].setdefault(name,region)
-                            mask = cv2.bitwise_or(mask,region)
-                return {"front": mask, "side": mask, "full": mask, "model_type": self.model_type,
-                        "geometry_assisted": geometry_assisted, "requires_image_review": geometry_assisted,
-                        "components": result["masks"], "component_detections": result["detections"],
-                        "detections": len(result["detections"])}
+                        for name, region in proposal.items():
+                            if name not in filtered_masks:
+                                filtered_masks[name] = region
+                                geometry_proposed_components.add(name)
+                            mask = cv2.bitwise_or(mask, region)
+                
+                return {
+                    "front": mask, "side": mask, "full": mask, "model_type": self.model_type,
+                    "geometry_assisted": geometry_assisted, "requires_image_review": geometry_assisted,
+                    "components": filtered_masks, "component_detections": filtered_detections,
+                    "detections": len(filtered_detections),
+                    "ai_detected_components": ai_detected_components,
+                    "geometry_proposed_components": geometry_proposed_components
+                }
             return self._segment_yolo(image)
         return self._segment_opencv(image)
 
@@ -159,6 +189,8 @@ class GlassesSegmenter:
             "full": mask,
             "model_type": self.model_type,
             "detections": detections,
+            "ai_detected_components": set(),
+            "geometry_proposed_components": set(),
         }
 
     def _segment_opencv(self, image: np.ndarray) -> dict[str, np.ndarray]:
@@ -170,7 +202,8 @@ class GlassesSegmenter:
         if not contours:
             empty = np.zeros_like(gray)
             return {"front": empty, "side": empty, "full": empty,
-                    "model_type": self.model_type, "detections": 0}
+                    "model_type": self.model_type, "detections": 0,
+                    "ai_detected_components": set(), "geometry_proposed_components": set()}
 
         image_center = (w / 2.0, h / 2.0)
 
@@ -194,4 +227,6 @@ class GlassesSegmenter:
             "full": mask,
             "model_type": self.model_type,
             "detections": 1,
+            "ai_detected_components": set(),
+            "geometry_proposed_components": set(),
         }
