@@ -1,0 +1,989 @@
+{
+  "scope": "Isolated paired arms only. No full-frame, hinge attachment, rights or live VTO approval.",
+  "pairs": [
+    {
+      "name": "geometric_metal",
+      "source": "templates/geometric_metal.glb",
+      "source_sha256": "ae27c88122aad6340c0dbf5a18e37f39f3d482280ff6d3801732c58679055190",
+      "candidate_sha256": "6d55a9863c73f3dcaeea661a425e3bda239006aab5903fad0022907b710c9c20",
+      "target_mm": 135.0,
+      "sides": {
+        "Left": {
+          "source_side": "Left",
+          "method": "reconstructed section envelope",
+          "before_fit_mm": 137.26584568984924,
+          "placement_mm": [
+            0,
+            0,
+            -1.73
+          ],
+          "pivot_mm": null,
+          "nearest_part": "Frame",
+          "min_distance_mm": 0.03863153575751443,
+          "intersecting_parts": [],
+          "named_hinge": null
+        },
+        "Right": {
+          "source_side": "Right",
+          "method": "reconstructed section envelope",
+          "before_fit_mm": 137.26584990005483,
+          "placement_mm": [
+            0,
+            0,
+            -1.73
+          ],
+          "pivot_mm": null,
+          "nearest_part": "Frame",
+          "min_distance_mm": 0.038634030767033645,
+          "intersecting_parts": [],
+          "named_hinge": null
+        }
+      },
+      "reference": "shaft end estimate",
+      "production_approved": false,
+      "format": {
+        "errors": 0,
+        "warnings": 0,
+        "issues": []
+      },
+      "measured_mm": {
+        "Left": 134.99732978396932,
+        "Right": 134.99733355501496
+      },
+      "dense_256_mm": {
+        "Left": 135.00433187094316,
+        "Right": 135.00433556523387
+      },
+      "max_error_mm": 0.00433556523387324,
+      "pair_verdict": "PASS",
+      "preview": {
+        "format": {
+          "errors": 0,
+          "warnings": 4,
+          "issues": [
+            "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE"
+          ]
+        },
+        "sha256": "2751a4d33f746b68b695ec9beacbf92e47e8e5b3819683ddb4aa7032149de609",
+        "hinge_fit_approved": false
+      }
+    },
+    {
+      "name": "rectangle_plastic",
+      "source": "templates/rectangle_plastic.glb",
+      "source_sha256": "fe053393d72f2123799b0908619c6a1aa5e3491a84826ed70df1b9e9bd303a02",
+      "candidate_sha256": "d9c223f8d1aedaa343f2e351a81a38943126e15c5023ec20a7de3f58785f5b92",
+      "target_mm": 145.0,
+      "sides": {
+        "Left": {
+          "source_side": "Left",
+          "method": "authored shaft",
+          "before_fit_mm": 153.10692695851495,
+          "placement_mm": [
+            0,
+            0,
+            0
+          ],
+          "pivot_mm": null,
+          "nearest_part": "Inserts",
+          "min_distance_mm": 0.0,
+          "intersecting_parts": [
+            "Fasteners",
+            "Inserts"
+          ],
+          "named_hinge": null
+        },
+        "Right": {
+          "source_side": "Right",
+          "method": "authored shaft",
+          "before_fit_mm": 153.10692683129412,
+          "placement_mm": [
+            0,
+            0,
+            0
+          ],
+          "pivot_mm": null,
+          "nearest_part": "Fasteners",
+          "min_distance_mm": 0.0,
+          "intersecting_parts": [
+            "Fasteners"
+          ],
+          "named_hinge": null
+        }
+      },
+      "reference": "shaft end estimate",
+      "production_approved": false,
+      "format": {
+        "errors": 0,
+        "warnings": 0,
+        "issues": []
+      },
+      "measured_mm": {
+        "Left": 145.05702125697076,
+        "Right": 145.0570203026994
+      },
+      "dense_256_mm": {
+        "Left": 145.23814054858238,
+        "Right": 145.23813870094455
+      },
+      "max_error_mm": 0.2381405485823791,
+      "pair_verdict": "PASS",
+      "preview": {
+        "format": {
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        },
+        "sha256": "1dbce833d42f2aaaef6b189f734f3ecd88ef2b707dc319953abb263ececd6dec",
+        "hinge_fit_approved": false
+      }
+    },
+    {
+      "name": "cat_eye_gold",
+      "source": "templates/cat_eye_gold.glb",
+      "source_sha256": "dcc4445d6e36378ef3e0bdccc44214bdd83895b9600dcfde1203f5a178355078",
+      "candidate_sha256": "5e99406e092dfa4ceae076bb5a98d2eca35f224632fcb72ce4b9f306cf264e3c",
+      "target_mm": 143.9,
+      "sides": {
+        "Left": {
+          "source_side": "Left",
+          "method": "reconstructed section envelope",
+          "before_fit_mm": 148.30639734379326,
+          "placement_mm": [
+            0,
+            0,
+            -2.21
+          ],
+          "pivot_mm": null,
+          "nearest_part": "LeftRim",
+          "min_distance_mm": 0.028749828355932566,
+          "intersecting_parts": [],
+          "named_hinge": {
+            "triangles": 2,
+            "gap_mm": 8.939715931101084,
+            "contact": false
+          }
+        },
+        "Right": {
+          "source_side": "Right",
+          "method": "reconstructed section envelope",
+          "before_fit_mm": 148.30639734230388,
+          "placement_mm": [
+            0,
+            0,
+            -2.21
+          ],
+          "pivot_mm": null,
+          "nearest_part": "RightRim",
+          "min_distance_mm": 0.028749828355932566,
+          "intersecting_parts": [],
+          "named_hinge": {
+            "triangles": 2,
+            "gap_mm": 8.939715931101084,
+            "contact": false
+          }
+        }
+      },
+      "reference": "shaft end estimate",
+      "production_approved": false,
+      "format": {
+        "errors": 0,
+        "warnings": 0,
+        "issues": []
+      },
+      "measured_mm": {
+        "Left": 143.88965249961595,
+        "Right": 143.88965250509824
+      },
+      "dense_256_mm": {
+        "Left": 143.89930080389811,
+        "Right": 143.8993008059705
+      },
+      "max_error_mm": 0.010347500384057184,
+      "pair_verdict": "PASS",
+      "preview": {
+        "format": {
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        },
+        "sha256": "eb3f60deb1ad0a0d6c6be1de4005be2b7638eb6c9bea659f077cca624fb211a1",
+        "hinge_fit_approved": false
+      }
+    },
+    {
+      "name": "oversized_clear",
+      "source": "templates/oversized_clear.glb",
+      "source_sha256": "8754a0ed8ee5192406f141e559de618011dd4937d797182a7d051f7bba6f1490",
+      "candidate_sha256": "b7a2f88f9cde122a028a7bc95dd57a6156879d447c7979c0ebe0e8a92044d19a",
+      "target_mm": 126.3,
+      "sides": {
+        "Left": {
+          "source_side": "Left",
+          "method": "reconstructed section envelope",
+          "before_fit_mm": 121.94468779819695,
+          "placement_mm": [
+            0.075,
+            0,
+            0
+          ],
+          "pivot_mm": null,
+          "nearest_part": "LeftRim",
+          "min_distance_mm": 0.029713060286824817,
+          "intersecting_parts": [],
+          "named_hinge": null
+        },
+        "Right": {
+          "source_side": "Right",
+          "method": "reconstructed section envelope",
+          "before_fit_mm": 121.94468784839138,
+          "placement_mm": [
+            -0.075,
+            0,
+            0
+          ],
+          "pivot_mm": null,
+          "nearest_part": "RightRim",
+          "min_distance_mm": 0.02971023258987991,
+          "intersecting_parts": [],
+          "named_hinge": null
+        }
+      },
+      "reference": "shaft end estimate",
+      "production_approved": false,
+      "format": {
+        "errors": 0,
+        "warnings": 0,
+        "issues": []
+      },
+      "measured_mm": {
+        "Left": 126.30319757383435,
+        "Right": 126.30319761168556
+      },
+      "dense_256_mm": {
+        "Left": 126.30821084876335,
+        "Right": 126.30821088580944
+      },
+      "max_error_mm": 0.008210885809447177,
+      "pair_verdict": "PASS",
+      "preview": {
+        "format": {
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        },
+        "sha256": "541acb219c025a06927bb9e8efde344b05fbc4136e840ffeecf7980e6d57b46e",
+        "hinge_fit_approved": false
+      }
+    },
+    {
+      "name": "rectangle_metal",
+      "source": "templates/rectangle_metal.glb",
+      "source_sha256": "7c6a5bf6be28a9871a1c4a0e1dfb0bf1434687ad3a7bd0cf504d32b4bd0c3d99",
+      "candidate_sha256": "33a0b836100c24a5ba381e88095b677c2d3c876635c93c1bcd47d6aed53c3b96",
+      "target_mm": 152.4,
+      "sides": {
+        "Left": {
+          "source_side": "Left",
+          "method": "reconstructed section envelope",
+          "before_fit_mm": 150.723087731436,
+          "placement_mm": [
+            0,
+            0,
+            -3
+          ],
+          "pivot_mm": null,
+          "nearest_part": "LeftHinge",
+          "min_distance_mm": 0.0638308149037997,
+          "intersecting_parts": [],
+          "named_hinge": {
+            "triangles": 12270,
+            "gap_mm": 0.0638308149037997,
+            "contact": false
+          }
+        },
+        "Right": {
+          "source_side": "Right",
+          "method": "reconstructed section envelope",
+          "before_fit_mm": 150.72308691787296,
+          "placement_mm": [
+            0,
+            0,
+            -3
+          ],
+          "pivot_mm": null,
+          "nearest_part": "RightHinge",
+          "min_distance_mm": 0.0638277949055498,
+          "intersecting_parts": [],
+          "named_hinge": {
+            "triangles": 12270,
+            "gap_mm": 0.0638277949055498,
+            "contact": false
+          }
+        }
+      },
+      "reference": "shaft end estimate",
+      "production_approved": false,
+      "format": {
+        "errors": 0,
+        "warnings": 0,
+        "issues": []
+      },
+      "measured_mm": {
+        "Left": 152.40053868368187,
+        "Right": 152.40053874432624
+      },
+      "dense_256_mm": {
+        "Left": 152.40588264239904,
+        "Right": 152.40588274925847
+      },
+      "max_error_mm": 0.005882749258461217,
+      "pair_verdict": "PASS",
+      "preview": {
+        "format": {
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        },
+        "sha256": "72ba0bcea67337c1f54cd24fcc0d34152d6447e1203abb54526868825334d80f",
+        "hinge_fit_approved": false
+      }
+    },
+    {
+      "name": "round_wire_metal",
+      "source": "templates/round_wire_metal.glb",
+      "source_sha256": "43a749ac5e862b9dd8dc678a65bb609f6e8c159e8cbca5aedaaac8ae95c46abc",
+      "candidate_sha256": "fa9fcd5652802683b65780f3d30e53e65c94a11b022af7bc62c3ba6fa58568f5",
+      "target_mm": 143.0,
+      "sides": {
+        "Left": {
+          "source_side": "Left",
+          "method": "reconstructed section envelope",
+          "before_fit_mm": 117.06256797924787,
+          "placement_mm": [
+            0.072,
+            0,
+            0
+          ],
+          "pivot_mm": null,
+          "nearest_part": "LeftRim",
+          "min_distance_mm": 0.02531358260571906,
+          "intersecting_parts": [],
+          "named_hinge": null
+        },
+        "Right": {
+          "source_side": "Right",
+          "method": "reconstructed section envelope",
+          "before_fit_mm": 117.06256795423855,
+          "placement_mm": [
+            -0.072,
+            0,
+            0
+          ],
+          "pivot_mm": null,
+          "nearest_part": "RightRim",
+          "min_distance_mm": 0.025313732709002678,
+          "intersecting_parts": [],
+          "named_hinge": null
+        }
+      },
+      "reference": "shaft end estimate",
+      "production_approved": false,
+      "format": {
+        "errors": 0,
+        "warnings": 0,
+        "issues": []
+      },
+      "measured_mm": {
+        "Left": 143.00108861992035,
+        "Right": 143.00108858657114
+      },
+      "dense_256_mm": {
+        "Left": 143.00825252726406,
+        "Right": 143.00825249210752
+      },
+      "max_error_mm": 0.008252527264062337,
+      "pair_verdict": "PASS",
+      "preview": {
+        "format": {
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        },
+        "sha256": "3d2f3d61fc1c2ff40e59636d8af640be7c92773d05a3f5e7ecd0b2b7de870bab",
+        "hinge_fit_approved": false
+      }
+    },
+    {
+      "name": "slim_rectangle_steel",
+      "source": "templates/slim_rectangle_steel.glb",
+      "source_sha256": "70e65ec0d2aab1b352e3b4d2c9149db98f5a870beb9cb910dc6f6d4fcb95c49e",
+      "candidate_sha256": "9a9c5f50c462d76c7591d6f5c74d7fffb7b5aea26f32c2523acd650184218371",
+      "target_mm": 150.5,
+      "sides": {
+        "Left": {
+          "source_side": "Left",
+          "method": "reconstructed section envelope",
+          "before_fit_mm": 150.723087731436,
+          "placement_mm": [
+            0,
+            0,
+            -3
+          ],
+          "pivot_mm": null,
+          "nearest_part": "LeftHinge",
+          "min_distance_mm": 0.0638308149037997,
+          "intersecting_parts": [],
+          "named_hinge": {
+            "triangles": 9566,
+            "gap_mm": 0.0638308149037997,
+            "contact": false
+          }
+        },
+        "Right": {
+          "source_side": "Right",
+          "method": "reconstructed section envelope",
+          "before_fit_mm": 150.72308691787296,
+          "placement_mm": [
+            0,
+            0,
+            -3
+          ],
+          "pivot_mm": null,
+          "nearest_part": "RightHinge",
+          "min_distance_mm": 0.0638277949055498,
+          "intersecting_parts": [],
+          "named_hinge": {
+            "triangles": 9566,
+            "gap_mm": 0.0638277949055498,
+            "contact": false
+          }
+        }
+      },
+      "reference": "shaft end estimate",
+      "production_approved": false,
+      "format": {
+        "errors": 0,
+        "warnings": 0,
+        "issues": []
+      },
+      "measured_mm": {
+        "Left": 150.49789764231843,
+        "Right": 150.49789761309253
+      },
+      "dense_256_mm": {
+        "Left": 150.50273732764708,
+        "Right": 150.50273738865866
+      },
+      "max_error_mm": 0.0027373886586588014,
+      "pair_verdict": "PASS",
+      "preview": {
+        "format": {
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        },
+        "sha256": "6c144da88be5bfa3a79f78ddc7d2c8b1678cf589309f55b143eae6c3c9f494b1",
+        "hinge_fit_approved": false
+      }
+    },
+    {
+      "name": "browline_orange",
+      "source": "templates/production/browline_orange/template.glb",
+      "source_sha256": "fffb8ba18cae4ddaf5607e17ee404bbb1f68662eb0ab0aa0091cf0a4014e95ab",
+      "candidate_sha256": "5019fd010e80ea38fdcfc75e35dbfa60e7e1b3c0e9f7c3fc539e9d6866af8e44",
+      "target_mm": 141.843,
+      "sides": {
+        "Left": {
+          "source_side": "Left",
+          "method": "authored shaft",
+          "before_fit_mm": 141.84313455043133,
+          "placement_mm": [
+            0,
+            0,
+            0
+          ],
+          "pivot_mm": [
+            -68.04907989501953,
+            2.726152539253235,
+            -7.694307804107666
+          ],
+          "nearest_part": "LeftHinge",
+          "min_distance_mm": 0.0,
+          "intersecting_parts": [
+            "LeftHinge"
+          ],
+          "named_hinge": {
+            "triangles": 64,
+            "gap_mm": 0.0,
+            "contact": true
+          }
+        },
+        "Right": {
+          "source_side": "Right",
+          "method": "authored shaft",
+          "before_fit_mm": 141.84313471218448,
+          "placement_mm": [
+            0,
+            0,
+            0
+          ],
+          "pivot_mm": [
+            68.04907989501953,
+            2.726146936416626,
+            -7.694307565689089
+          ],
+          "nearest_part": "RightHinge",
+          "min_distance_mm": 0.0,
+          "intersecting_parts": [
+            "RightHinge"
+          ],
+          "named_hinge": {
+            "triangles": 64,
+            "gap_mm": 0.0,
+            "contact": true
+          }
+        }
+      },
+      "reference": "hardware center",
+      "production_approved": false,
+      "format": {
+        "errors": 0,
+        "warnings": 0,
+        "issues": []
+      },
+      "measured_mm": {
+        "Left": 141.86254137557853,
+        "Right": 141.8625417754448
+      },
+      "dense_256_mm": {
+        "Left": 141.9009578928027,
+        "Right": 141.90095763707149
+      },
+      "max_error_mm": 0.05795789280270469,
+      "pair_verdict": "PASS",
+      "preview": {
+        "format": {
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        },
+        "sha256": "acfe5d66d2521d0e78fa24808a43bbbe8707a0b78f18b4ee39c5ede05c4532a4",
+        "hinge_fit_approved": false
+      }
+    },
+    {
+      "name": "GT_001",
+      "source": "templates/review/GT_001/geometry/template.glb",
+      "source_sha256": "d630cf4d6112b017bec952c3ec7bfd7bb128352cb682f2faa144e3eb359e3a5a",
+      "candidate_sha256": "0ce9f92c172bc57c20289259a490deb80e2a1d27e38df255f4c745107fa361f1",
+      "target_mm": 155.0194118095274,
+      "sides": {
+        "Left": {
+          "source_side": "Right",
+          "method": "authored shaft",
+          "before_fit_mm": 156.99237272921968,
+          "placement_mm": [
+            0,
+            0,
+            0
+          ],
+          "pivot_mm": [
+            -66.3335075378418,
+            1.6261736154556279,
+            -5.2805492877960205
+          ],
+          "nearest_part": "LeftTempleJoint",
+          "min_distance_mm": 0.0,
+          "intersecting_parts": [
+            "Frame",
+            "LeftTempleJoint"
+          ],
+          "named_hinge": {
+            "triangles": 3648,
+            "gap_mm": 0.1529262889954435,
+            "contact": false
+          }
+        },
+        "Right": {
+          "source_side": "Left",
+          "method": "authored shaft",
+          "before_fit_mm": 156.99235758813518,
+          "placement_mm": [
+            0,
+            0,
+            0
+          ],
+          "pivot_mm": [
+            66.33368682861328,
+            1.6261736154556279,
+            -5.280550718307495
+          ],
+          "nearest_part": "Frame",
+          "min_distance_mm": 0.0,
+          "intersecting_parts": [
+            "Frame",
+            "RightTempleJoint"
+          ],
+          "named_hinge": {
+            "triangles": 3648,
+            "gap_mm": 0.15289582952749323,
+            "contact": false
+          }
+        }
+      },
+      "reference": "hardware center",
+      "production_approved": false,
+      "format": {
+        "errors": 0,
+        "warnings": 0,
+        "issues": []
+      },
+      "measured_mm": {
+        "Left": 155.0345487350593,
+        "Right": 155.03454886923615
+      },
+      "dense_256_mm": {
+        "Left": 155.0556287511015,
+        "Right": 155.05562895106232
+      },
+      "max_error_mm": 0.036217141534905295,
+      "pair_verdict": "PASS",
+      "preview": {
+        "format": {
+          "errors": 0,
+          "warnings": 0,
+          "issues": []
+        },
+        "sha256": "7f00d49cf451bb1c73a04ddb62127774531bc97f5436af11275710ea123512ba",
+        "hinge_fit_approved": false
+      }
+    }
+  ],
+  "raw": [
+    {
+      "file": "ar_glasses.glb",
+      "sha256": "09f16650530cee9a79a580cf76b1d24f7d7906a66a1d7494f6ffd1bc2e1d3665",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "black_glasses (1).glb",
+      "sha256": "d2e3119ca47ddeecb01cf768d48c896b4eae1dd935d37082e596d4b8f2134eea",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "black_glasses (2).glb",
+      "sha256": "32d43cf4b38a20488ca2a2b9f0fef3f0eae953da0c63e8476e3c418a525c371d",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "black_glasses.glb",
+      "sha256": "b51b7ad7f7e05498a90669603957040e93df9020ba05e63485f026c289646193",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "cartoon_glasses.glb",
+      "sha256": "2aca54b12ab39bc7247a428b06640946aaeb0bae8a1fc2b56769ca137700dec7",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "cat_eye_glasses.glb",
+      "sha256": "c4d5b66383472ec1f67201ef85c1c491bc3061e30b53f5bcd2ec13a3a7e76bd8",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses (1).glb",
+      "sha256": "6dbc1a2c379244c063afe0e0332521f092b30ce8dfde921a8b8fcc7af9fb7b1a",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses (10).glb",
+      "sha256": "6c1e456fd1950460c324cfe5f6de5d7fa2c569ee87da550aa8c317ed98c5a333",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses (11).glb",
+      "sha256": "15be86fbe71622f2ca9834455a531dc42ad924c26f88287210e22afe1685fb10",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses (12).glb",
+      "sha256": "f555368362e5c943361bffa94189b09621284c7429c953c31bfcf78b31fbcc6e",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses (13).glb",
+      "sha256": "a686c28785dd449e7efe585a9e8ebcd8f67acac9692a4081293672f3ec93a4cf",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses (14).glb",
+      "sha256": "6b4fb57fa75a7b4891ac071376b880a7314f34e3f8371284b19dfd041ee43ca6",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses (15).glb",
+      "sha256": "6b4fb57fa75a7b4891ac071376b880a7314f34e3f8371284b19dfd041ee43ca6",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses (16).glb",
+      "sha256": "5ab4edf440882071f403a2d02956630919d37913ea9ec7d232fb8ec09088cefa",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses (17).glb",
+      "sha256": "4bb6bbfea4351fbc46a8cb487b8c12bb4b8bc69c77f4302c287a6f1697fcce32",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses (18).glb",
+      "sha256": "a904ee53aaf22534f12f5fca2ed9e2d79077f59411730c33bf1b2257a3b2841e",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses (19).glb",
+      "sha256": "cc3b955020ec7cac678b25e6285c0edfbc23e52588779b2df86e0caf287735ec",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses (2).glb",
+      "sha256": "d4f2eed2671c530d86e366b68b375245af7c7153ca830cb9e8dd7f3a26934b9d",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses (20).glb",
+      "sha256": "cc3b955020ec7cac678b25e6285c0edfbc23e52588779b2df86e0caf287735ec",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses (21).glb",
+      "sha256": "3554f6e3c4074564579756b28b6b020bae79107edf6613f21f00f7c0541e82ce",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses (22).glb",
+      "sha256": "d6f73dce71ecaad8b614789753675697237a9d43bce88476624a34a47e2dfb94",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses (23).glb",
+      "sha256": "d6f73dce71ecaad8b614789753675697237a9d43bce88476624a34a47e2dfb94",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses (24).glb",
+      "sha256": "acbcdd61a4e33b94478684fc58cbe8712d4330aeb0c3719d6a55f78beffab48e",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses (25).glb",
+      "sha256": "09ef06aebe333311e61ae05fc5424bc964eeba777c9adac32d840ae4307dcb80",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses (3).glb",
+      "sha256": "630c14f9bd2616c6d9b5068003ad6df0d6f009f88b8a62d167c6af7187fd0231",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses (4).glb",
+      "sha256": "630c14f9bd2616c6d9b5068003ad6df0d6f009f88b8a62d167c6af7187fd0231",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses (5).glb",
+      "sha256": "56ec0019bffbd3d7d22b5162558d0d73ed83d22b516a12a82e34f6b2f9bd3b2a",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses (6).glb",
+      "sha256": "98fffec2aa822765025abcbffd88c9b9fffd86f9588a4d5484ac76f599162437",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses (7).glb",
+      "sha256": "b3f12d49716f94a26dfc7ff199f7297684cbf3b69a288cbc2bf37fce5ef46301",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses (8).glb",
+      "sha256": "d453d7f317806954388a696286f8950d1be3bc8fa45a5a0bb615544d73d40004",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses (9).glb",
+      "sha256": "1f3048fdaca5bf8a33e96b9461abc2d6eb1992b7ec36910fe7d2ba00bcd8adbb",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses-2.glb",
+      "sha256": "4102133c6ad3a5bec3f54a0e1cadc2527a11473e0b7a8a70cb5f0cc1ef41af3e",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses.glb",
+      "sha256": "ae05f0452c60e25111d9da8c4209dbbe3a4201bcfeff97be3994e122011e165e",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses_-_beginning_to_see.glb",
+      "sha256": "42f99c5d9e7d7cf76b98f465534c5df724f7394e1a49ab609d1d473248f173a8",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses_08.glb",
+      "sha256": "bbf2bfdaa56fb65f524356283f2c57ac00272c1f1741b5f8501431e0ab8f8d50",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses_1.0.glb",
+      "sha256": "c8607279a1efbaa66ecbcf6b7f423ba55cafd87950c4a69125dc4f8c18ba3ad1",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses_2.glb",
+      "sha256": "0fd63ab8d6d0d55832a1c367281bd749d7d9be83a11c19460f42f3ec576356e1",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses_3.glb",
+      "sha256": "0a091d19e1d2f9d9da50c2b3367aacb17c6d7bbac89a6d65e3a273f3ec2fca37",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses_4.glb",
+      "sha256": "11d1dc69d0e485fe8c193a1596f52bedc6cfb5bb45e774e875561239c257eb16",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses_cad.glb",
+      "sha256": "8d7ecab858cd8fd0652415790f976db3717f3bcf55e4ce6e6fc62341f50b1f6b",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses_lentes_circulares.glb",
+      "sha256": "136acae9641ebc8bdfc0b9274483275301658d5a952abb0446952405d7d1e72c",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses_low-poly_model_download.glb",
+      "sha256": "39ac98ab5e25b22c67b7553b553e0288303996eaf2578be3fb94eae95118f9fb",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses_project.glb",
+      "sha256": "aee17f7e0ca17293f19ca862d3c79a496f3e085eddeb2db5dc5ea854d727b04c",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "glasses_rigel.glb",
+      "sha256": "0faf52f8e810518c6c0d5ec2da41af76ca84e776f53c5ecc4f24298744663960",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "hipster_glasses_eyewear_spectacles.glb",
+      "sha256": "0ae20b762343c7ea8bad865434bbec72d855b103a4deefd178da88a99a5de947",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "lentes_-_glasses.glb",
+      "sha256": "3c4b85b603847123bade643fdea94feb2e2c1713afea9f48d11a4e82229304ab",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "metal_round_glasses.glb",
+      "sha256": "db5370c9b07a3ac6960605f942cc0e1d83b257cd46cbfad102cdf69a65a556f4",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "nerd_glasses.glb",
+      "sha256": "ce1c4953154a115d3d8cce3c466610d2b870e9e510cda48c610a47d57d01eb32",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "oakley_glasses.glb",
+      "sha256": "815416cd2f071036fbd42e8c1adf435e5000e24e5d675c2ead03f0a140c7e0c4",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "ray_ban_glasses_subject_visualization.glb",
+      "sha256": "8ff7caee2c34c5c5b042deb36e10218e76c3a87cf5ace3d2ad4b27509a2831a9",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "sun_glasses (1).glb",
+      "sha256": "2d1e821035aa6bb35866a694e4b5f197ae197da2f03d9fb152d095ad54578489",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "sun_glasses.glb",
+      "sha256": "f4307eb8aad6e43f5037b816cab3c607df74a4adac97d953791d2d2d9f5814dd",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "sun_glasses_fbx_346kb.glb",
+      "sha256": "54d108bc17f75d380a93450582b578c8705147597edd6c8ad428f40c6460f247",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    },
+    {
+      "file": "transparent_glasses_with_baked_textures.glb",
+      "sha256": "fedd6f4294f2c536f7f383c5a54786925c99255c8f58bd70fa2c1db3a45bc8f1",
+      "named_pair": false,
+      "status": "HOLD: unregistered source, no verified arm mapping and dimensions"
+    }
+  ]
+}

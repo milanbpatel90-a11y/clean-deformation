@@ -1,0 +1,33 @@
+{
+  "name": "cat_eye_gold",
+  "shape": "cat_eye",
+  "material": "metal",
+  "glb_file": "cat_eye_gold.glb",
+  "dimensions": {
+    "frame_width": 169.8,
+    "lens_width": 56.0,
+    "lens_height": 36.5,
+    "bridge_width": 21.4,
+    "temple_length": 143.9,
+    "rim_thickness": 1.3,
+    "temple_curve_angle": 22.0,
+    "nose_pad_distance": 16.0,
+    "nose_pad_angle": 15.0,
+    "nose_pad_height": 3.0
+  },
+  "parts": [
+    "Frame",
+    "LeftLens",
+    "RightLens",
+    "Bridge",
+    "LeftRim",
+    "RightRim",
+    "LeftTemple",
+    "RightTemple",
+    "LeftHinge",
+    "RightHinge"
+  ],
+  "rim_pull_strength": 0.55,
+  "toolkit_style": "cat_eye",
+  "notes": "Topology cleaned (tiny components removed). Rims reduced to 2 components each (front/back shell). Hinge meshes are minimal marker geometry; deformation uses temple pivots. Wide cat-eye frame (169.8 mm)."
+}

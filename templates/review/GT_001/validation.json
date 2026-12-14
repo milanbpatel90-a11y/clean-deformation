@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "template_id": "GT_001",
+  "state": "draft",
+  "reference_commit": "22124047dd2b3506697176f67901011715a979d9",
+  "geometry_sha256": "d630cf4d6112b017bec952c3ec7bfd7bb128352cb682f2faa144e3eb359e3a5a",
+  "basis_sha256": "c963815ce3e52684c5a2c954d59b98ad2bcbcadad5feb7ef4361ab19aeaa5ea0",
+  "rest_and_faces": "embedded as V0 and faces in basis.npz",
+  "commercial_license": null,
+  "automatic_selection": false
+}

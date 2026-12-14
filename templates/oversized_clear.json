@@ -1,0 +1,33 @@
+{
+  "name": "oversized_clear",
+  "shape": "round",
+  "material": "acetate",
+  "glb_file": "oversized_clear.glb",
+  "dimensions": {
+    "frame_width": 118.0,
+    "lens_width": 50.0,
+    "lens_height": 40.2,
+    "bridge_width": 14.7,
+    "temple_length": 126.3,
+    "rim_thickness": 1.5,
+    "temple_curve_angle": 25.0,
+    "nose_pad_distance": 15.0,
+    "nose_pad_angle": 14.0,
+    "nose_pad_height": 3.0
+  },
+  "parts": [
+    "Frame",
+    "LeftLens",
+    "RightLens",
+    "Bridge",
+    "LeftRim",
+    "RightRim",
+    "LeftTemple",
+    "RightTemple",
+    "LeftHinge",
+    "RightHinge"
+  ],
+  "rim_pull_strength": 0.5,
+  "toolkit_style": "oversized_round",
+  "notes": "Topology cleaned: LeftRim/RightRim are now single connected components. Scale note: source 3DM lacked product reference; lens_width=50 mm used as adult calibration anchor (typical range 48-54 mm). Absolute mm values are approximate but internally consistent."
+}

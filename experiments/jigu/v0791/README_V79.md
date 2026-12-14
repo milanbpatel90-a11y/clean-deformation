@@ -1,0 +1,30 @@
+# Jigu V7.9 — existing face-tracking integration lab
+
+A separate static browser diagnostic, adapted from the pose basis, nose anchor and smoothing approach in `milanbpatel90-a11y/21`, commit `4fb40e627e52304c298e90e739f4fc327125b25f` (`script.js`, lines 368–603). This is not a checkout or modification of that repository. Direct clone failed (DNS unavailable); source was inspected through GitHub access earlier. No backend credentials or API code are included. No production approval.
+
+## Start on Windows
+1. Extract the complete ZIP into one folder. Do not open the HTML directly from the ZIP or via file://.
+2. Open the extracted folder in Explorer, enter `cmd` in its address bar.
+3. Run `py -3.12 -m http.server 8000 --bind 127.0.0.1` (or `python -m http.server 8000 --bind 127.0.0.1`).
+4. Open `http://localhost:8000/` in Chrome or Edge. Internet is required to fetch the pinned Three.js 0.181.2 and legacy MediaPipe FaceMesh 0.4.1633559619 modules and model files. Webcam access requires localhost or HTTPS. Use a browser with WebGL2 enabled.
+5. Wait until the model is verified, click Start camera and grant permission. Set actual binocular PD if known; otherwise the illustrative 64 mm default does not establish physical fit. Adjust bridge stand-off only as a diagnostic control.
+6. Turn your head slowly left/right, up/down, tilt, move closer/farther, move out of frame. Toggle facial depth mask; inspect nose/cheek clipping and near/far temple visibility. Verify Stop camera extinguishes camera activity. If initialization fails, record the browser status and console error. Do not treat a missing or inaccurate mask as a successful occlusion test.
+
+## Model contract and migration
+`assets/jigu_v79.glb` uses metres, +Y up, +Z front, named Left +X (identity not physically verified). `LM_BridgeFit` is estimated at (0, 0.0110925, -0.0019) m using bridge rear plane and mid-height; it is not a physical nasal-contact point. Existing hinge helpers are retained. The source GLB's binary payload and all original meshes/accessors/materials remain identical. `fit.json` binds the GLB hash and fit metadata. `tools/standardize.py` is deliberately restricted to this one audited source asset and does not certify other templates.
+
+Integration option: put the package in a separate static `v79/` folder (for the existing root Vite project, `public/v79/` is suitable for static development hosting). Open `/v79/index.html`. Keep the old root `index.html` and `script.js` untouched until acceptance. The new app is an alternative diagnostic entrypoint, not a direct patch to the old dashboard. For production refactor the tracker/renderer into shared modules; wire the validated product endpoint to return a versioned fit manifest and GLB URL, enforce authorization and CORS/same-origin policy. This diagnostic deliberately rejects remote assets and production-status models; change that gate only with a verified production schema and approved assets. Replace old `applyPBRMaterials`, bbox centering and per-model face-width normalization, not the whole application. Do not use repository 21's exposed credential records; revoke and rotate them before API integration. Ensure write/delete require write authorization and tenant isolation. Any GLB delivered to a browser can be extracted by the viewer; hiding a download button is not DRM.
+
+## Tracking and occlusion implementation
+Pixel-space weak perspective, orthographic overlay with image aspect ratio matched to video; same mirror transform on both layers. Refined iris centers give a shared pixels/metre estimate for all models; dimensions are not normalized per product. Eye/forehead/chin basis gives approximate yaw/pitch/roll; a nose-depth consistency check rejects unsupported pose, and tracking loss hides glasses. Exponential landmark filtering uses elapsed time. Depth-only mesh uses the legacy SDK's ordered facial tessellation triples, disables color writes and writes depth before glasses. Topology is checked at runtime and the UI explicitly reports if unavailable. Relative MediaPipe depth is not physical camera depth; no calibrated camera or head/ear/hair occluder, nose-pad contact verification, actual wearer identity validation or metric fitting claim. Original V7.8 geometry limitations persist.
+
+## Automated tests
+With Node 22: `node --test tests/fit.test.mjs` and `node --check app.mjs`. Ten tests passed locally; see `test_results.txt`. GLB independently reopened using Trimesh (9 components, 3020 vertices, 6012 faces, identical bounds). Browser smoke attempt was blocked by administrator policy at localhost; `browser_smoke.json` records the blocker. No actual MediaPipe inference, browser WebGL render, face depth render, or webcam test completed here. `tools/browser_smoke.py` is optional and requires Python Playwright and Chromium; adjust executable for your machine.
+
+## Proposed acceptance gates (not achieved)
+- Verify real webcam and WebGL loading on desktop and mobile with pinned dependencies; no console errors; camera stops when requested or page hidden.
+- Test real frontal, yaw +/-30/45 degrees, pitch +/-15, roll +/-20, face lost and reacquired. Measure tracking jitter, FPS and latency on target devices. Aim for 25+ FPS, <100 ms end-to-end latency, and hide stale overlay within 350 ms of last accepted pose (prototype timeout).
+- A/B test measured PD, size differences, bridge position and occlusion with at least three physically measured frames and multiple consented testers; check video/GL alignment under landscape/portrait and mirror toggles. No unexplained face intersections. Do not infer accuracy from synthetic tests.
+- Validate exact product shape, nose pads, hinges, frame materials, unseen-product reconstruction, official Khronos GLB validation, asset rights, authentication and privacy before production deployment.
+
+References: https://github.com/milanbpatel90-a11y/21/blob/4fb40e627e52304c298e90e739f4fc327125b25f/script.js ; https://threejs.org/docs/pages/Material.html ; https://github.com/google-ai-edge/mediapipe/blob/master/docs/solutions/face_mesh.md ; https://www.npmjs.com/package/@mediapipe/face_mesh .

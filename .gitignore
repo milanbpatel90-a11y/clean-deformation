@@ -1,0 +1,39 @@
+# Archived dead code (cleanup folder)
+../not usefull/
+not usefull/
+
+# Build artifacts and generated 3D output
+output/
+*.glb
+!reports/production_hardening/candidates/*.glb
+!reports/production_hardening_phase3/samples/*.glb
+!templates/production/*/template.glb
+!templates/review/GT_001/geometry/template.glb
+
+# Python and virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Frontend dependencies
+node_modules/
+
+# Runtime secrets and authentication data
+.env
+.env.local
+*.env.*
+.auth_secret
+data/*.sqlite3
+data/*.db
+
+# Logs and temporary files
+!reports/production_hardening_phase2/*.glb
+*.log
+*.tmp
+
+# Editors
+.vscode/
+.idea/
+
+!reports/production_hardening_phase4/samples/*.glb

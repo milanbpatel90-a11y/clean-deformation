@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Defirmation VTO Viewer</title>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; background: #1a1a2e; color: #eee; display: flex; height: 100vh; overflow: hidden; }
+
+    /* ── Pipeline stages table ── */
+    #pipeline-stages { display: none; margin-top: 4px; }
+    #pipeline-stages table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    #pipeline-stages th { text-align: left; color: #8888aa; font-weight: 500; padding: 3px 4px; border-bottom: 1px solid #2a2a4a; }
+    #pipeline-stages td { padding: 3px 4px; border-bottom: 1px solid #1e1e3a; vertical-align: top; color: #ccc; }
+    #pipeline-stages td.name { color: #fff; font-weight: 600; white-space: nowrap; }
+    #pipeline-stages td.ms { color: #8be9fd; text-align: right; white-space: nowrap; }
+    #pipeline-stages td.status-done  { color: #50fa7b; }
+    #pipeline-stages td.status-error { color: #ff5555; }
+    #pipeline-stages td.detail { color: #888; font-size: 10px; max-width: 120px; word-break: break-all; }
+
+    /* ── Sidebar Layout ── */
+    #sidebar {
+      width: 300px; min-width: 300px; max-width: 300px; background: #12122a; border-right: 1px solid #2a2a4a;
+      display: flex; flex-direction: column; padding: 16px; gap: 14px; overflow-y: auto; height: 100vh;
+    }
+    #sidebar h2 { font-size: 15px; font-weight: 700; color: #fff; border-bottom: 1px solid #2a2a4a; padding-bottom: 10px; }
+
+    .section-title { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #8888aa; margin-bottom: 8px; font-weight: 600; }
+
+    /* ── Image upload cards ── */
+    .section {
+      display: flex; flex-direction: column; gap: 8px;
+    }
+
+    .img-card {
+      background: #1e1e3a; border: 1px dashed #3a3a5a; border-radius: 6px;
+      padding: 10px; cursor: pointer; transition: border-color .2s, background-color .2s;
+    }
+    .img-card:hover { border-color: #8be9fd; background-color: #2a2a4a; }
+    .img-card input[type=file] { display: none; }
+    .img-card .label { font-size: 12px; color: #aaa; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; font-weight: 500; }
+    .img-card .badge { font-size: 10px; padding: 2px 6px; border-radius: 10px; background: #2a2a4a; color: #8888cc; font-weight: 600; }
+    .img-card .badge.required { background: #3a1a2a; color: #ff6b9d; }
+    .img-card .badge.optional { background: #2a3a4a; color: #88aacc; }
+    .img-card .preview {
+      width: 100%; height: 70px; object-fit: contain; border-radius: 4px;
+      background: #12122a; display: none;
+    }
+    .img-card .placeholder { font-size: 11px; color: #666; text-align: center; padding: 12px 0; }
+
+    /* ── Form inputs ── */
+    label.field { display: block; font-size: 12px; color: #aaa; margin-bottom: 4px; font-weight: 500; }
+    input[type=color] { width: 100%; height: 32px; border: none; border-radius: 4px; cursor: pointer; padding: 2px; background: #1e1e3a; }
+    input[type=text], input[type=file] {
+      width: 100%; padding: 7px 10px; border-radius: 4px; border: 1px solid #3a3a5a;
+      background: #1e1e3a; color: #eee; font-size: 13px;
+    }
+    input[type=text]:focus, input[type=color]:focus { outline: none; border-color: #8be9fd; box-shadow: 0 0 4px rgba(139, 233, 253, 0.2); }
+
+    /* ── Generate button ── */
+    #generate-btn {
+      width: 100%; padding: 10px; border-radius: 6px; border: none;
+      background: #e94560; color: #fff; font-weight: 700; font-size: 14px;
+      cursor: pointer; transition: background .2s, opacity .2s;
+    }
+    #generate-btn:hover:not(:disabled) { background: #ff6b81; }
+    #generate-btn:disabled { background: #555; cursor: not-allowed; opacity: 0.6; }
+
+    /* ── Status box ── */
+    #status-box {
+      background: #1e1e3a; border-radius: 6px; padding: 10px;
+      font-size: 12px; color: #8be9fd; line-height: 1.6; min-height: 48px;
+      white-space: pre-wrap; word-wrap: break-word;
+    }
+    #status-box.error { color: #ff6b9d; }
+
+    /* ── Download button ── */
+    #download-btn {
+      display: none; width: 100%; padding: 8px; border-radius: 6px; border: none;
+      background: #2a6a4a; color: #eee; font-size: 13px; cursor: pointer; font-weight: 600;
+    }
+    #download-btn:hover { background: #3a9a6a; }
+
+    /* ── Manual GLB load section ── */
+    .divider { border: none; border-top: 1px solid #2a2a4a; margin: 8px 0; }
+    #glb-url { width: 100%; padding: 7px 10px; border-radius: 4px; border: 1px solid #3a3a5a; background: #1e1e3a; color: #eee; font-size: 12px; }
+    #glb-file { width: 100%; padding: 6px; border-radius: 4px; border: 1px solid #3a3a5a; background: #1e1e3a; color: #aaa; font-size: 12px; margin-top: 6px; }
+
+    /* ── Video-to-reference extraction ── */
+    #video-dropzone {
+      background: #1e1e3a; border: 1px dashed #3a3a5a; border-radius: 6px;
+      padding: 14px; cursor: pointer; text-align: center; transition: border-color .2s, background-color .2s;
+    }
+    #video-dropzone:hover, #video-dropzone.dragover { border-color: #8be9fd; background-color: #2a2a4a; }
+    #video-dropzone input[type=file] { display: none; }
+    #video-dropzone .placeholder { font-size: 11px; color: #888; }
+    #video-progress-outer { display: none; height: 6px; border-radius: 3px; background: #2a2a4a; overflow: hidden; margin-top: 6px; }
+    #video-progress-inner { height: 100%; width: 0%; background: #8be9fd; transition: width .2s; }
+    #video-status { font-size: 11px; color: #8888aa; margin-top: 6px; min-height: 14px; }
+    #video-calibration { margin-top: 8px; }
+    #video-frame-gallery {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 10px; max-height: 320px; overflow-y: auto;
+    }
+    .vframe-card {
+      background: #1e1e3a; border: 2px solid #2a2a4a; border-radius: 6px; padding: 6px;
+    }
+    .vframe-card img { width: 100%; height: 70px; object-fit: cover; border-radius: 4px; background: #12122a; }
+    .vframe-card .vf-meta { font-size: 9px; color: #8888aa; margin-top: 4px; display: flex; justify-content: space-between; }
+    .vframe-card .vf-view { color: #8be9fd; font-weight: 700; text-transform: uppercase; }
+    #video-missing-views { font-size: 10px; color: #ffb86c; margin-top: 6px; }
+    #video-regenerate-btn {
+      width: 100%; padding: 7px; border-radius: 6px; border: 1px solid #3a3a5a; margin-top: 6px;
+      background: transparent; color: #aaa; font-size: 11px; cursor: pointer;
+    }
+    #load-btn {
+      width: 100%; padding: 8px; border-radius: 6px; border: none;
+      background: #2a3a6a; color: #eee; font-size: 13px; cursor: pointer; margin-top: 6px; font-weight: 600;
+    }
+    #load-btn:hover { background: #3a4a8a; }
+
+    /* ── Canvas container ── */
+    #canvas-container { 
+      flex: 1; position: relative; display: flex; align-items: center; justify-content: center;
+    }
+    #canvas-container canvas { display: block; width: 100%; height: 100%; }
+
+    /* ── Overlay status ── */
+    #overlay-status {
+      position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.7); color: #8be9fd; font-size: 12px;
+      padding: 8px 16px; border-radius: 20px; pointer-events: none; white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+    #overlay-status.error { color: #ff6b9d; }
+  </style>
+</head>
+<body>
+
+<div id="sidebar">
+  <h2>Defirmation VTO</h2>
+
+  <!-- Image uploads -->
+  <div class="section">
+    <div class="section-title">Upload Images</div>
+
+    <div class="img-card" id="card-front" onclick="document.getElementById('input-front').click()">
+      <input type="file" id="input-front" accept="image/*" />
+      <div class="label">Front view <span class="badge required">required</span></div>
+      <img class="preview" id="prev-front" />
+      <div class="placeholder" id="ph-front">Click to choose</div>
+    </div>
+
+    <div class="img-card" id="card-side" onclick="document.getElementById('input-side').click()">
+      <input type="file" id="input-side" accept="image/*" />
+      <div class="label">Side view <span class="badge optional">optional</span></div>
+      <img class="preview" id="prev-side" />
+      <div class="placeholder" id="ph-side">Click to choose</div>
+    </div>
+
+    <div class="img-card" id="card-top" onclick="document.getElementById('input-top').click()">
+      <input type="file" id="input-top" accept="image/*" />
+      <div class="label">Top view <span class="badge optional">optional — rim thickness</span></div>
+      <img class="preview" id="prev-top" />
+      <div class="placeholder" id="ph-top">Click to choose</div>
+    </div>
+
+    <div class="img-card" id="card-multi" onclick="document.getElementById('input-multi').click()">
+      <input type="file" id="input-multi" accept="image/*" multiple />
+      <div class="label">Multi-View (4-6 images) <span class="badge optional">multi-fusion</span></div>
+      <div class="placeholder" id="ph-multi">Click to choose multiple files</div>
+      <div id="multi-preview-list" style="display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px;"></div>
+    </div>
+  </div>
+
+  <!-- Video-to-reference extraction -->
+  <div class="section" id="section-video">
+    <div class="section-title">Upload Video (automatic extraction and 3D generation)</div>
+    <div id="video-dropzone" onclick="document.getElementById('video-input').click()">
+      <input type="file" id="video-input" accept="video/mp4,video/quicktime,.mp4,.mov,.m4v" />
+      <div class="placeholder" id="video-placeholder">Drag &amp; drop or click to choose an MP4/MOV of the physical glasses</div>
+    </div>
+    <div id="video-progress-outer"><div id="video-progress-inner"></div></div>
+    <div id="video-status"></div>
+
+    <div id="video-calibration">
+      <label class="field">Known frame width (mm) — optional, for calibrated measurements</label>
+      <input type="text" id="video-calibration-mm" placeholder="e.g. 140" />
+    </div>
+
+    <div id="video-missing-views"></div>
+    <div id="video-frame-gallery"></div>
+    <button id="video-regenerate-btn" style="display:none;">Re-run extraction</button>
+  </div>
+
+  <!-- Options -->
+  <div class="section">
+    <div class="section-title">Options</div>
+    <label class="field">Frame colour</label>
+    <input type="color" id="color-pick" value="#d9a7a2" />
+    <label class="field">Template</label>
+    <input type="text" id="template-input" placeholder="auto-detect" />
+  </div>
+
+  <fieldset id="product-dimensions">
+    <legend>Verify product measurements (mm)</legend>
+    <a href="/review/reconstruct">Internal reconstruction dashboard</a>
+    <button id="inspect-dimensions" type="button">Estimate from front photo</button>
+    <output id="dimension-evidence"></output>
+    <canvas id="dimension-overlay" hidden style="width:100%;height:auto"></canvas>
+    <label class="field">Rim thickness (mm) <input type="number" id="rim-correction" min=".1" max="12" step=".1"></label>
+    <label class="field">Material <select id="material-correction"><option value="">Use estimate</option><option>metal</option><option>acetate</option><option>plastic</option><option>titanium</option><option>mixed</option></select></label>
+    <label class="field">Frame width <input type="number" min="0.1" step="0.1" data-dimension="frame_width"></label>
+    <label class="field">Lens width <input type="number" min="0.1" step="0.1" data-dimension="lens_width"></label>
+    <label class="field">Lens height <input type="number" min="0.1" step="0.1" data-dimension="lens_height"></label>
+    <label class="field">Bridge width <input type="number" min="0.1" step="0.1" data-dimension="bridge_width"></label>
+    <label class="field">Temple length <input type="number" min="0.1" step="0.1" data-dimension="temple_length"></label>
+    <label class="field">Size marking <input id="size-marking" placeholder="50-18-145"></label>
+    <label><input type="checkbox" id="dimensions-confirmed"> I verified the five dimensions against the product.</label>
+  </fieldset>
+  <button id="generate-btn" disabled>Generate 3D Mesh</button>
+  <button id="tryon-btn" style="margin-top: 8px; width: 100%; padding: 10px; border-radius: 6px; border: none; background: #8be9fd; color: #1a1a2e; font-weight: 700; font-size: 14px; cursor: pointer; transition: background .2s;">Enable Webcam Try-On</button>
+
+  <div id="status-box">Upload a front image to begin.</div>
+  <button id="download-btn">⬇ Download GLB</button>
+
+  <!-- Pipeline stages appear here after generation -->
+  <div id="pipeline-stages">
+    <div class="section-title">Pipeline Stages</div>
+    <table>
+      <thead><tr><th>#</th><th>Stage</th><th>ms</th><th>Detail</th></tr></thead>
+      <tbody id="stages-body"></tbody>
+    </table>
+  </div>
+
+  <!-- Manual load -->
+  <hr class="divider" />
+  <div class="section">
+    <div class="section-title">Or load existing GLB</div>
+    <input type="text" id="glb-url" placeholder="/api/output/job.glb" />
+    <input type="file" id="glb-file" accept=".glb" />
+    <button id="load-btn">Load Model</button>
+  </div>
+</div>
+
+<div id="canvas-container">
+  <div id="overlay-status">Drag to rotate · Scroll to zoom</div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+// Verify the server-side session before initializing the viewer.
+const profileResponse = await fetch('/api/auth/me', { credentials: 'same-origin' });
+if (!profileResponse.ok) {
+  window.location.replace('/login');
+  throw new Error('Sign-in required');
+}
+const profileData = await profileResponse.json();
+const currentUser = profileData.user;
+
+function readCookie(name) {
+  const prefix = name + '=';
+  const item = document.cookie.split('; ').find(part => part.startsWith(prefix));
+  return item ? decodeURIComponent(item.slice(prefix.length)) : '';
+}
+
+const accountBar = document.createElement('div');
+accountBar.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#1e1e3a;border:1px solid #34345a;border-radius:8px;';
+const accountIdentity = document.createElement('div');
+accountIdentity.style.cssText = 'min-width:0;display:flex;flex-direction:column;gap:3px;';
+const accountName = document.createElement('strong');
+accountName.textContent = currentUser.display_name;
+accountName.style.cssText = 'font-size:12px;color:#fff;overflow:hidden;text-overflow:ellipsis;';
+const accountRole = document.createElement('span');
+accountRole.textContent = currentUser.role.toUpperCase() + ' · ' + currentUser.username;
+accountRole.style.cssText = 'font-size:10px;color:#8be9fd;overflow:hidden;text-overflow:ellipsis;';
+accountIdentity.append(accountName, accountRole);
+const accountActions = document.createElement('div');
+accountActions.style.cssText = 'display:flex;flex-direction:column;gap:5px;flex-shrink:0;';
+if (currentUser.role === 'owner') {
+  const adminLink = document.createElement('a');
+  adminLink.href = '/admin/';
+  adminLink.textContent = 'Manage users';
+  adminLink.style.cssText = 'font-size:10px;color:#8be9fd;text-decoration:none;text-align:center;';
+  accountActions.appendChild(adminLink);
+}
+const logoutButton = document.createElement('button');
+logoutButton.type = 'button';
+logoutButton.textContent = 'Sign out';
+logoutButton.style.cssText = 'font-size:10px;padding:5px 8px;border:1px solid #555;border-radius:5px;background:#292944;color:#eee;cursor:pointer;';
+logoutButton.addEventListener('click', async () => {
+  const result = await fetch('/api/auth/logout', {
+    method: 'POST',
+    credentials: 'same-origin',
+    headers: { 'X-CSRF-Token': readCookie('defirmation_csrf') }
+  });
+  if (result.ok) window.location.replace('/login');
+  else alert('Unable to sign out. Refresh the page and try again.');
+});
+const changePasswordButton = document.createElement('button');
+changePasswordButton.type = 'button';
+changePasswordButton.textContent = 'Change password';
+changePasswordButton.style.cssText = 'font-size:10px;padding:5px 8px;border:1px solid #555;border-radius:5px;background:#292944;color:#eee;cursor:pointer;';
+changePasswordButton.addEventListener('click', async () => {
+  const currentPassword = window.prompt('Enter your current password:');
+  if (currentPassword === null) return;
+  const newPassword = window.prompt('Enter a new password (at least 12 characters):');
+  if (newPassword === null) return;
+  const confirmation = window.prompt('Confirm your new password:');
+  if (newPassword !== confirmation) {
+    alert('The new passwords do not match.');
+    return;
+  }
+  try {
+    const response = await fetch('/api/auth/change-password', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': readCookie('defirmation_csrf')
+      },
+      body: JSON.stringify({ current_password: currentPassword, new_password: newPassword })
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.detail || 'Password change failed.');
+    alert('Password changed successfully.');
+  } catch (error) {
+    alert(error.message);
+  }
+});
+if (!profileData.local_preview) {
+  accountActions.append(changePasswordButton, logoutButton);
+}
+if (profileData.local_preview) accountRole.textContent = 'Local workspace';
+accountBar.append(accountIdentity, accountActions);
+document.getElementById('sidebar').insertBefore(accountBar, document.getElementById('sidebar').firstChild);
+
+// Read-only users can browse models and use the try-on viewer, but cannot submit generation jobs.
+if (!profileData.permissions.includes('generate_models')) {
+  document.querySelectorAll('.section').forEach(section => {
+    if (section.querySelector('.img-card') || section.querySelector('#color-pick') || section.id === 'section-video') {
+      section.style.display = 'none';
+    }
+  });
+  document.getElementById('generate-btn').style.display = 'none';
+  document.getElementById('status-box').textContent = 'Read-only access: load a permitted GLB model to view or try it on.';
+}
+
+// ── Three.js scene setup ──────────────────────────────────────────────────────
+const container = document.getElementById('canvas-container');
+const overlayStatus = document.getElementById('overlay-status');
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1a1a2e);
+
+const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+camera.position.set(0, 0, 200);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(container.clientWidth, container.clientHeight);
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+container.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.05;
+
+scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+const key = new THREE.DirectionalLight(0xffffff, 1.2);
+key.position.set(50, 80, 100);
+scene.add(key);
+const fill = new THREE.DirectionalLight(0x8be9fd, 0.4);
+fill.position.set(-60, -20, 50);
+scene.add(fill);
+
+let currentModel = null;
+let isTryOnActive = false;
+let tryOnCamera = null;
+let tryOnVideo = null;
+let faceMesh = null;
+
+// Dynamically create webcam element
+tryOnVideo = document.createElement('video');
+tryOnVideo.id = 'webcam';
+tryOnVideo.autoplay = true;
+tryOnVideo.playsInline = true;
+tryOnVideo.style.display = 'none';
+document.body.appendChild(tryOnVideo);
+
+function fitCamera(obj) {
+  const box = new THREE.Box3().setFromObject(obj);
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+  const maxDim = Math.max(size.x, size.y, size.z);
+  camera.position.set(center.x, center.y, center.z + maxDim * 2.5);
+  camera.near = Math.max(maxDim / 100, 0.0001);
+  camera.far = Math.max(1000, maxDim * 10);
+  camera.updateProjectionMatrix();
+  controls.target.copy(center);
+  controls.update();
+}
+
+function loadGLB(url) {
+  const loader = new GLTFLoader();
+  overlayStatus.textContent = 'Loading model…';
+  loader.load(url, (gltf) => {
+    if (currentModel) {
+      scene.remove(currentModel);
+      const resources = new Set();
+      currentModel.traverse(node => {
+        if (node.geometry) resources.add(node.geometry);
+        for (const material of [].concat(node.material || [])) {
+          resources.add(material);
+          Object.values(material).filter(value => value?.isTexture).forEach(tex => resources.add(tex));
+        }
+      });
+      resources.forEach(resource => resource.dispose());
+    }
+    currentModel = gltf.scene;
+    scene.add(currentModel);
+    if (!isTryOnActive) {
+      fitCamera(currentModel);
+    }
+    overlayStatus.textContent = 'Loaded · Drag to rotate · Scroll to zoom';
+  }, undefined, (err) => {
+    overlayStatus.textContent = 'Error loading model: ' + err.message;
+  });
+}
+
+(function animate() { 
+  requestAnimationFrame(animate); 
+  if (!isTryOnActive) {
+    controls.update(); 
+  }
+  renderer.render(scene, camera); 
+})();
+
+window.addEventListener('resize', () => {
+  camera.aspect = container.clientWidth / container.clientHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(container.clientWidth, container.clientHeight);
+});
+
+// ── Image preview helpers with memory management ────────────────────────────
+function wirePreview(inputId, prevId, phId, cardId) {
+  const input = document.getElementById(inputId);
+  const preview = document.getElementById(prevId);
+  const placeholder = document.getElementById(phId);
+  
+  input.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    
+    // Revoke old URL if exists to prevent memory leak
+    if (preview.src && preview.src.startsWith('blob:')) {
+      URL.revokeObjectURL(preview.src);
+    }
+    
+    // Load new preview
+    const url = URL.createObjectURL(file);
+    preview.src = url;
+    preview.style.display = 'block';
+    placeholder.style.display = 'none';
+    updateGenerateBtn();
+  });
+}
+
+wirePreview('input-front', 'prev-front', 'ph-front', 'card-front');
+wirePreview('input-side',  'prev-side',  'ph-side', 'card-side');
+wirePreview('input-top',   'prev-top',   'ph-top', 'card-top');
+
+// Wire up multi-view selection
+const inputMulti = document.getElementById('input-multi');
+const multiPreviewList = document.getElementById('multi-preview-list');
+
+inputMulti.addEventListener('change', (e) => {
+  const files = e.target.files;
+  multiPreviewList.innerHTML = '';
+  if (!files || files.length === 0) return;
+  
+  for (let file of files) {
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const img = document.createElement('img');
+      img.src = event.target.result;
+      img.style.width = '45px';
+      img.style.height = '45px';
+      img.style.objectFit = 'contain';
+      img.style.borderRadius = '4px';
+      img.style.background = '#12122a';
+      img.style.border = '1px solid #3a3a5a';
+      multiPreviewList.appendChild(img);
+    };
+    reader.readAsDataURL(file);
+  }
+  
+  updateGenerateBtn();
+});
+
+function updateGenerateBtn() {
+  const hasFront = document.getElementById('input-front').files.length > 0;
+  const hasMulti = document.getElementById('input-multi').files.length > 0;
+  document.getElementById('generate-btn').disabled = !(hasFront || hasMulti);
+}
+
+// ── Pipeline stages renderer ──────────────────────────────────────────────────
+function renderPipelineStages(stages) {
+  if (!stages || !stages.length) return;
+  const wrap = document.getElementById('pipeline-stages');
+  const tbody = document.getElementById('stages-body');
+  tbody.innerHTML = '';
+  const STAGE_ICONS = {
+    'YOLO Segmentation':    '🔍',
+    'Shape Classification': '🔷',
+    'Measurement Extraction':'📐',
+    'Template Selection':   '📋',
+    'Template Deformation': '🔧',
+    'Texture Mapping':      '🎨',
+    'GLB Export':           '📦',
+    'Multi-View Classification and Extraction': '🖼️',
+    'Template Scoring': '📋',
+    'Mesh Quality Optimization': '🧼'
+  };
+  stages.forEach((s, i) => {
+    // Summarise detail as key: val pairs, skip large arrays
+    const detailStr = Object.entries(s.detail || {})
+      .filter(([, v]) => !Array.isArray(v) || v.length <= 6)
+      .map(([k, v]) => {
+        if (Array.isArray(v)) return `${k}: [${v.join(', ')}]`;
+        if (typeof v === 'object' && v !== null) return `${k}: {…}`;
+        return `${k}: ${v}`;
+      })
+      .join('  ·  ');
+    const icon = STAGE_ICONS[s.name] || '▸';
+    const tr = document.createElement('tr');
+    tr.innerHTML =
+      `<td>${i + 1}</td>` +
+      `<td class="name">${icon} ${s.name}</td>` +
+      `<td class="ms">${s.duration_ms}</td>` +
+      `<td class="detail status-${s.status}">${detailStr || '—'}</td>`;
+    tbody.appendChild(tr);
+  });
+  wrap.style.display = 'block';
+}
+
+// ── Generate 3D mesh ──────────────────────────────────────────────────────────
+const statusBox = document.getElementById('status-box');
+const downloadBtn = document.getElementById('download-btn');
+
+document.getElementById('product-dimensions').addEventListener('input',event=>{
+  if(event.target.id!=='dimensions-confirmed') document.getElementById('dimensions-confirmed').checked=false;
+  if(event.target.dataset.dimension) delete event.target.dataset.estimated;
+});
+for (const id of ['input-front','input-multi']) {
+  document.getElementById(id).addEventListener('change',()=>{
+    document.getElementById('dimensions-confirmed').checked=false;
+    document.getElementById('dimension-evidence').textContent='';
+    document.getElementById('size-marking').value='';
+    for(const input of document.querySelectorAll('[data-dimension]')) {
+      input.value='';
+      delete input.dataset.estimated;
+    }
+  });
+}
+document.getElementById('inspect-dimensions').addEventListener('click',async()=>{
+  const file=document.getElementById('input-front').files[0];
+  const output=document.getElementById('dimension-evidence');
+  if(!file){output.textContent='Choose a front photo first.';return;}
+  const form=new FormData();
+  form.append('front',file);
+  const calibration={};
+  for(const field of document.querySelectorAll('[data-dimension]')){
+    if(field.value && field.dataset.estimated!=='true') calibration[field.dataset.dimension]=Number(field.value);
+  }
+  const marking=document.getElementById('size-marking').value.trim();
+  if(marking) calibration.size_marking=marking;
+  form.append('calibration_json',JSON.stringify(calibration));
+  try {
+    const response=await fetch('/api/calibrate/front',{method:'POST',body:form,headers:{'X-CSRF-Token':readCookie('defirmation_csrf')}});
+    const result=await response.json();
+    if(!response.ok) throw Error(result.detail || 'Measurement failed');
+    const notes=[];
+    for(const field of document.querySelectorAll('[data-dimension]')){
+      const key=field.dataset.dimension;
+      field.value=result[key];
+      field.dataset.estimated=String(!Object.hasOwn(calibration,key));
+      notes.push(key.replaceAll('_',' ')+': '+result.measurement_evidence[key].source.replaceAll('_',' ')+' ('+Math.round(100*result.measurement_evidence[key].confidence)+'% confidence)');
+    }
+    const ref=result.reference;
+    if(ref){
+      notes.unshift(ref.family+' · '+ref.width+'×'+ref.height+' px · focus variance '+Math.round(ref.focus_variance));
+      notes.push('Front inspection only. Side and top geometry unverified. Commercial template eligibility pending.');
+      const canvas=document.getElementById('dimension-overlay');
+      const photo=await createImageBitmap(file);
+      canvas.width=photo.width;canvas.height=photo.height;canvas.hidden=false;
+      const ctx=canvas.getContext('2d');ctx.drawImage(photo,0,0);photo.close();
+      ctx.strokeStyle='#009870';ctx.lineWidth=Math.max(2,canvas.width/260);
+      for(const box of Object.values(ref.boxes)) ctx.strokeRect(...box);
+    }
+    output.textContent=notes.join(' · ');
+    document.getElementById('dimensions-confirmed').checked=false;
+  } catch(error){output.textContent=error.message;}
+});
+document.getElementById('generate-btn').addEventListener('click', async () => {
+  const frontFile = document.getElementById('input-front').files[0];
+  const multiFiles = document.getElementById('input-multi').files;
+  if (!frontFile && (!multiFiles || multiFiles.length === 0)) return;
+  if (!document.getElementById('dimensions-confirmed').checked) {
+    statusBox.textContent='Verify the product dimensions before generating.';return;
+  }
+
+  const btn = document.getElementById('generate-btn');
+  btn.disabled = true;
+  btn.textContent = 'Generating…';
+  statusBox.className = '';
+  statusBox.textContent = 'Running pipeline…';
+  downloadBtn.style.display = 'none';
+  document.getElementById('pipeline-stages').style.display = 'none';
+
+  const form = new FormData();
+  const API_BASE = window.location.origin;
+  let endpoint = `${API_BASE}/api/deform`;
+
+  if (multiFiles && multiFiles.length > 0) {
+    endpoint = `${API_BASE}/api/deform/multi-view`;
+    for (let file of multiFiles) {
+      form.append('images', file);
+    }
+  } else {
+    form.append('front', frontFile);
+    const sideFile = document.getElementById('input-side').files[0];
+    if (sideFile) form.append('side', sideFile);
+    const topFile = document.getElementById('input-top').files[0];
+    if (topFile) form.append('top', topFile);
+  }
+
+  const calibration = {};
+  for (const input of document.querySelectorAll('[data-dimension]')) {
+    if (input.value) calibration[input.dataset.dimension] = Number(input.value);
+  }
+  const marking = document.getElementById('size-marking').value.trim();
+  if (marking) calibration.size_marking = marking;
+  if(document.getElementById('rim-correction').value) calibration.rim_thickness=Number(document.getElementById('rim-correction').value);
+  if(document.getElementById('material-correction').value) calibration.material=document.getElementById('material-correction').value;
+  form.append('calibration_json', JSON.stringify(calibration));
+  form.append('color', document.getElementById('color-pick').value);
+  const tpl = document.getElementById('template-input').value.trim();
+  if (tpl) form.append('template', tpl);
+
+  try {
+    const resp = await fetch(endpoint, {
+      method: 'POST',
+      body: form,
+      credentials: 'same-origin',
+      headers: { 'X-CSRF-Token': readCookie('defirmation_csrf') }
+    });
+    const data = await resp.json();
+
+    if (!resp.ok) {
+      statusBox.className = 'error';
+      statusBox.textContent = 'Error: ' + (data.detail || resp.statusText);
+      return;
+    }
+
+    const m = data.measurements || {};
+    statusBox.textContent =
+      `✓ Done  ·  Template: ${data.template}\n` +
+      `Frame ${m.frame_width}mm  ·  Lens ${m.lens_width}×${m.lens_height}mm\n` +
+      `Bridge ${m.bridge_width}mm  ·  Temple ${m.temple_length}mm  ·  Rim ${m.rim_thickness}mm`;
+
+    renderPipelineStages(data.pipeline);
+
+    downloadBtn.style.display = data.download_url ? 'block' : 'none';
+    downloadBtn.onclick = data.download_url ? () => { window.location.href = API_BASE + data.download_url; } : null;
+    loadGLB(API_BASE + data.preview_url);
+  } catch (err) {
+    statusBox.className = 'error';
+    statusBox.textContent = 'Network error: ' + err.message;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Generate 3D Mesh';
+    updateGenerateBtn();
+  }
+});
+
+// ── Manual GLB load ───────────────────────────────────────────────────────────
+document.getElementById('load-btn').addEventListener('click', () => {
+  const fileInput = document.getElementById('glb-file');
+  const urlVal = document.getElementById('glb-url').value.trim();
+  if (fileInput.files.length > 0) {
+    loadGLB(URL.createObjectURL(fileInput.files[0]));
+  } else if (urlVal) {
+    loadGLB(urlVal);
+  }
+});
+
+// ── Webcam Try-On MediaPipe Face Mesh Logic ────────────────────────────────────
+function onResults(results) {
+  if (!isTryOnActive) return;
+  
+  if (results.multiFaceLandmarks && results.multiFaceLandmarks.length > 0) {
+    const landmarks = results.multiFaceLandmarks[0];
+    if (![168,234,454,10,152].every(i => landmarks[i] &&
+        [landmarks[i].x,landmarks[i].y,landmarks[i].z].every(Number.isFinite))) {
+      if (currentModel) currentModel.visible = false;
+      overlayStatus.textContent = 'Tracking lost';
+      return;
+    }
+    
+    // Landmark 168: Nose Bridge
+    // Landmark 234: Left Temple; Landmark 454: Right Temple
+    // Landmark 10: Forehead; Landmark 152: Chin
+    const p_nose = mapLandmark(landmarks[168]);
+    const p_left = mapLandmark(landmarks[234]);
+    const p_right = mapLandmark(landmarks[454]);
+    const p_forehead = mapLandmark(landmarks[10]);
+    const p_chin = mapLandmark(landmarks[152]);
+    
+    if (currentModel) {
+      currentModel.visible = false;
+      const anchors = tryOnAnchors(currentModel);
+      if (!anchors) {
+        overlayStatus.textContent = 'Try-on requires calibrated bridge and hinge landmarks';
+        return;
+      }
+      
+      // Calculate rotation
+      const v_width = p_right.clone().sub(p_left);
+      const face_width = v_width.length();
+      v_width.normalize();
+      
+      const v_up = p_forehead.clone().sub(p_chin).normalize();
+      const v_dir = new THREE.Vector3().crossVectors(v_width, v_up).normalize();
+      const v_orthogonal_up = new THREE.Vector3().crossVectors(v_dir, v_width).normalize();
+      if (face_width < 1e-6 || v_dir.lengthSq() < .5) return;
+      
+      const m_rot = new THREE.Matrix4().makeBasis(v_width, v_orthogonal_up, v_dir);
+      currentModel.rotation.setFromRotationMatrix(m_rot);
+      
+      const hingeSpan = new THREE.Vector3(...anchors.LeftHinge)
+        .distanceTo(new THREE.Vector3(...anchors.RightHinge));
+      if (!(hingeSpan >= 0.08 && hingeSpan <= 0.2)) {
+        overlayStatus.textContent = 'Try-on requires hinge positions in metres';
+        return;
+      }
+      const scale = face_width / hingeSpan;
+      currentModel.scale.setScalar(scale);
+      const offset = new THREE.Vector3(...anchors.NoseBridge).multiplyScalar(scale)
+        .applyQuaternion(currentModel.quaternion);
+      currentModel.position.copy(p_nose).sub(offset);
+      currentModel.visible = true;
+
+      overlayStatus.textContent = 'Webcam Try-On active · Face tracked';
+    }
+  } else {
+    if (currentModel) currentModel.visible = false;
+    overlayStatus.textContent = 'Webcam Try-On active · Searching for face…';
+  }
+}
+
+function mapLandmark(lm) {
+  const x = (lm.x - 0.5) * 2;
+  const y = -(lm.y - 0.5) * 2;
+  const z = -lm.z * 2;
+  
+  const fov_rad = (camera.fov * Math.PI) / 180;
+  const height_at_z = 2 * Math.tan(fov_rad / 2) * 200;
+  const width_at_z = height_at_z * camera.aspect;
+  
+  return new THREE.Vector3(
+    x * (width_at_z / 2),
+    y * (height_at_z / 2),
+    z * 120
+  );
+}
+
+function tryOnAnchors(model) {
+  const payload = model?.userData.extras ?? model?.userData;
+  const anchors = payload?.anchors;
+  if (payload?.vto_approved !== true || payload.anchor_units !== 'm') return null;
+  for (const name of ['NoseBridge', 'LeftHinge', 'RightHinge']) {
+    if (!Array.isArray(anchors?.[name]) || anchors[name].length !== 3 ||
+        !anchors[name].every(Number.isFinite)) return null;
+  }
+  return anchors;
+}
+
+async function startTryOn() {
+  if (!tryOnAnchors(currentModel)) {
+    overlayStatus.textContent = 'Try-on requires an approved model with calibrated landmarks';
+    return;
+  }
+  if (faceMesh === null) {
+    faceMesh = new FaceMesh({
+      locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/${file}`
+    });
+    faceMesh.setOptions({
+      maxNumFaces: 1,
+      refineLandmarks: true,
+      minDetectionConfidence: 0.5,
+      minTrackingConfidence: 0.5
+    });
+    faceMesh.onResults(onResults);
+  }
+  
+  try {
+    
+    const videoTexture = new THREE.VideoTexture(tryOnVideo);
+    videoTexture.colorSpace = THREE.SRGBColorSpace;
+    scene.background = videoTexture;
+    
+    camera.position.set(0, 0, 200);
+    controls.enabled = false;
+    
+    tryOnCamera = new Camera(tryOnVideo, {
+      onFrame: async () => {
+        if (isTryOnActive) {
+          await faceMesh.send({ image: tryOnVideo });
+        }
+      },
+      width: 640,
+      height: 480
+    });
+    await tryOnCamera.start();
+    currentModel.visible = false;
+    
+    isTryOnActive = true;
+    const tryonBtn = document.getElementById('tryon-btn');
+    tryonBtn.textContent = 'Disable Webcam Try-On';
+    tryonBtn.style.background = '#ff5555';
+    tryonBtn.style.color = '#fff';
+    overlayStatus.textContent = 'Webcam Try-On active · Searching for face…';
+  } catch (err) {
+    alert('Webcam VTO error: ' + err.message);
+    stopTryOn();
+  }
+}
+
+function stopTryOn() {
+  isTryOnActive = false;
+  const tryonBtn = document.getElementById('tryon-btn');
+  tryonBtn.textContent = 'Enable Webcam Try-On';
+  tryonBtn.style.background = '#8be9fd';
+  tryonBtn.style.color = '#1a1a2e';
+  
+  if (tryOnCamera) {
+    tryOnCamera.stop();
+  }
+  if (tryOnVideo.srcObject) {
+    tryOnVideo.srcObject.getTracks().forEach(track => track.stop());
+    tryOnVideo.srcObject = null;
+  }
+  
+  scene.background = new THREE.Color(0x1a1a2e);
+  controls.enabled = true;
+  if (currentModel) {
+    currentModel.visible = true;
+    currentModel.position.set(0, 0, 0);
+    currentModel.rotation.set(0, 0, 0);
+    currentModel.scale.set(1, 1, 1);
+    fitCamera(currentModel);
+  }
+  overlayStatus.textContent = 'Drag to rotate · Scroll to zoom';
+}
+
+document.getElementById('tryon-btn').addEventListener('click', () => {
+  if (isTryOnActive) {
+    stopTryOn();
+  } else {
+    startTryOn();
+  }
+});
+
+const params = new URLSearchParams(window.location.search);
+if (params.get('glb')) loadGLB(params.get('glb'));
+
+// ── Video-to-reference extraction ─────────────────────────────────────────────
+(function setupVideoExtraction() {
+  const dropzone = document.getElementById('video-dropzone');
+  const input = document.getElementById('video-input');
+  const placeholder = document.getElementById('video-placeholder');
+  const progressOuter = document.getElementById('video-progress-outer');
+  const progressInner = document.getElementById('video-progress-inner');
+  const statusEl = document.getElementById('video-status');
+  const calibrationInput = document.getElementById('video-calibration-mm');
+  const missingViewsEl = document.getElementById('video-missing-views');
+  const gallery = document.getElementById('video-frame-gallery');
+  const regenerateBtn = document.getElementById('video-regenerate-btn');
+
+  let currentJobId = null;
+  let currentFrames = [];
+  let pollTimer = null;
+
+  const resumeId = new URLSearchParams(location.search).get('videoJob');
+  if (resumeId && /^[0-9a-f]{32}$/.test(resumeId)) {
+    currentJobId = resumeId;
+    fetch(`/api/video-extraction/${resumeId}/status`).then(async response => {
+      const job = await response.json();
+      if (!response.ok) throw new Error(job.detail || 'Could not open this video.');
+      if (currentJobId !== resumeId) return;
+      placeholder.textContent = job.original_filename;
+      if (job.status === 'awaiting_approval') await loadFrames();
+      else if (['processing','queued','generating'].includes(job.status)) pollJobStatus();
+      else if (job.status === 'complete') await loadCompletedModel();
+      else setStatus(job.error || job.progress_message || job.status, job.status === 'failed');
+    }).catch(error => setStatus(error.message, true));
+  }
+
+  function setStatus(message, isError) {
+    statusEl.textContent = message || '';
+    statusEl.style.color = isError ? '#ff6b9d' : '#8888aa';
+  }
+
+  ['dragenter', 'dragover'].forEach(evt =>
+    dropzone.addEventListener(evt, e => { e.preventDefault(); dropzone.classList.add('dragover'); })
+  );
+  ['dragleave', 'drop'].forEach(evt =>
+    dropzone.addEventListener(evt, e => { e.preventDefault(); dropzone.classList.remove('dragover'); })
+  );
+  dropzone.addEventListener('drop', e => {
+    const file = e.dataTransfer.files && e.dataTransfer.files[0];
+    if (file) uploadVideo(file);
+  });
+  input.addEventListener('change', () => {
+    if (input.files[0]) uploadVideo(input.files[0]);
+  });
+
+  async function uploadVideo(file) {
+    placeholder.textContent = file.name;
+    gallery.innerHTML = '';
+    missingViewsEl.textContent = '';
+    regenerateBtn.style.display = 'none';
+    setStatus('Uploading...');
+    progressOuter.style.display = 'block';
+    progressInner.style.width = '15%';
+
+    const formData = new FormData();
+    formData.append('file', file);
+    try {
+      const response = await fetch('/api/video-extraction/upload', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'X-CSRF-Token': readCookie('defirmation_csrf') },
+        body: formData,
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.detail || 'Upload failed.');
+      currentJobId = data.job_id;
+      const jobUrl = new URL(location.href);
+      jobUrl.searchParams.set('videoJob', currentJobId);
+      history.replaceState(null, '', jobUrl);
+      progressInner.style.width = '40%';
+      setStatus('Upload complete. Extracting clean glasses images...');
+      await startProcessing();
+    } catch (error) {
+      setStatus(error.message, true);
+      progressOuter.style.display = 'none';
+    }
+  }
+
+  async function startProcessing() {
+    if (!currentJobId) return;
+    const mm = calibrationInput.value.trim();
+    const formData = new FormData();
+    if (mm) formData.append('known_frame_width_mm', mm);
+    setStatus('Extracting and checking clean glasses images...');
+    progressInner.style.width = '55%';
+    try {
+      const response = await fetch(`/api/video-extraction/${currentJobId}/process`, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'X-CSRF-Token': readCookie('defirmation_csrf') },
+        body: formData,
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.detail || 'Processing failed to start.');
+      pollJobStatus();
+    } catch (error) {
+      setStatus(error.message, true);
+    }
+  }
+
+  function pollJobStatus() {
+    if (pollTimer) clearInterval(pollTimer);
+    pollTimer = setInterval(async () => {
+      try {
+        const response = await fetch(`/api/video-extraction/${currentJobId}/status`, { credentials: 'same-origin' });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || 'Status check failed.');
+        setStatus(data.progress_message || data.status);
+        if (data.status === 'awaiting_approval') {
+          clearInterval(pollTimer);
+          progressInner.style.width = '75%';
+          await loadFrames();
+        } else if (data.status === 'failed') {
+          clearInterval(pollTimer);
+          setStatus(data.error || 'Processing failed.', true);
+          regenerateBtn.style.display = 'block';
+        } else if (data.status === 'complete') {
+          clearInterval(pollTimer);
+          await loadCompletedModel();
+        }
+      } catch (error) {
+        clearInterval(pollTimer);
+        setStatus(error.message, true);
+      }
+    }, 2000);
+  }
+
+  async function loadFrames() {
+    const response = await fetch(`/api/video-extraction/${currentJobId}/results`, { credentials: 'same-origin' });
+    const data = await response.json();
+    if (!response.ok) { setStatus(data.detail || 'Could not load results.', true); return; }
+
+    const report = data.report || {};
+    currentFrames = data.frames || [];
+    if ((report.missing_views || []).length) {
+      missingViewsEl.textContent = 'Missing views: ' + report.missing_views.join(', ') + ' — upload a steadier/longer video; available clean images will still be processed.';
+    } else {
+      missingViewsEl.textContent = '';
+    }
+    if ((report.warnings || []).length) setStatus(report.warnings.join(' '));
+
+    gallery.innerHTML = '';
+    regenerateBtn.style.display = 'block';
+    currentFrames.forEach(frame => {
+      const card = document.createElement('div');
+      card.className = 'vframe-card';
+      card.dataset.frameIndex = frame.frame_index;
+      card.innerHTML = `
+        <img src="${frame.overlay_url || frame.image_url}" loading="lazy" />
+        <div class="vf-meta">
+          <span class="vf-view">${frame.view}</span>
+          <span>q:${Math.round(frame.composite_score)}</span>
+        </div>`;
+      gallery.appendChild(card);
+    });
+    if (currentFrames.length === 0) {
+      const samples = report.review_images || [];
+      if (samples.length) missingViewsEl.textContent = 'No clean glasses images were found. Sampled video stills are available for manual review.';
+      for (const [index, url] of samples.entries()) {
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'reference-' + (index + 1) + '.png';
+        const img = document.createElement('img');
+        img.src = url;
+        img.alt = 'Video sample ' + (index + 1);
+        img.style.width = '100%';
+        link.append(img);
+        gallery.append(link);
+      }
+      setStatus('Extraction finished. None of the ' + report.candidates_sampled +
+        ' sampled frames passed the automatic checks. ' +
+        Object.entries(report.rejection_counts || {}).map(([reason,count]) => reason + ' (' + count + ')').join(' '), true);
+      return;
+    }
+
+    await generateFromSelectedFrames(currentFrames);
+  }
+
+  async function generateFromSelectedFrames(frames) {
+    setStatus('Clean images ready. Running segmentation, measurement, and 3D generation...');
+    progressInner.style.width = '85%';
+    const formData = new FormData();
+    formData.append('approved_frame_indices', frames.map(frame => frame.frame_index).join(','));
+    formData.append('color', document.getElementById('color-pick').value);
+    try {
+      const response = await fetch(`/api/video-extraction/${currentJobId}/approve`, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'X-CSRF-Token': readCookie('defirmation_csrf') },
+        body: formData,
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.detail || 'Model generation failed.');
+      progressInner.style.width = '100%';
+      setStatus('Model ready. Clean selected images have completed the measurement and deformation stages.');
+      if (data.result && data.result.download_url) {
+        loadGLB(data.result.download_url);
+      }
+    } catch (error) {
+      setStatus(error.message, true);
+    }
+  }
+
+  async function loadCompletedModel() {
+    const response = await fetch(`/api/video-extraction/${currentJobId}/results`, { credentials: 'same-origin' });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.detail || 'Could not load generated model.');
+    if (data.deform_result && data.deform_result.download_url) loadGLB(data.deform_result.download_url);
+    setStatus('Model ready.');
+    progressInner.style.width = '100%';
+  }
+
+  regenerateBtn.addEventListener('click', async () => {
+    if (!currentJobId) return;
+    setStatus('Re-running extraction...');
+    regenerateBtn.style.display = 'none';
+    gallery.innerHTML = '';
+    progressInner.style.width = '55%';
+    try {
+      const response = await fetch(`/api/video-extraction/${currentJobId}/regenerate`, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'X-CSRF-Token': readCookie('defirmation_csrf') },
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.detail || 'Could not regenerate.');
+      pollJobStatus();
+    } catch (error) {
+      setStatus(error.message, true);
+    }
+  });
+})();
+</script>
+</body>
+</html>

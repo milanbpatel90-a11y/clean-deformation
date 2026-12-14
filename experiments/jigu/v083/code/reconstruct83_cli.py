@@ -1,0 +1,5 @@
+from v83 import *
+from benchmark82 import CachedAI
+import argparse
+p=argparse.ArgumentParser();p.add_argument('images',nargs='+');p.add_argument('--output',required=True);p.add_argument('--root',default='.');p.add_argument('--front');p.add_argument('--side');p.add_argument('--construction',choices=['thin_full_rim_prior','thick_full_rim_prior']);p.add_argument('--weights');p.add_argument('--device',default='cpu');p.add_argument('--experimental-rank',action='store_true');a=p.parse_args();root=Path(a.root).resolve();out=Path(a.output);assert not out.exists(),'use a fresh output directory';assert 3<=len(a.images)<=5,'requires 3–5 same-product views';ai=CachedAI(root);model=ComponentYOLO(a.weights,a.device) if a.weights else None
+r=reconstruct83([Path(x) for x in a.images],[Asset(x) for x in sorted((root/'templates').glob('*.glb'))],out,ai,declared_front=Path(a.front).name if a.front else None,declared_side=Path(a.side).name if a.side else None,declared_structure=a.construction,yolo=model,rank_policy='experimental' if a.experimental_rank else 'legacy');print(r['status'],r.get('reason',''));print('Diagnostic only; visual and physical approval required.')

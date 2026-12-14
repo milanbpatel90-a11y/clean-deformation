@@ -1,0 +1,35 @@
+{
+  "tests_passed": 27,
+  "tests_failed": 0,
+  "node_version": "v22.16.0",
+  "asset_and_comparator_integrity": {
+    "assets/source_v78.glb": {
+      "identical_to_v791": true,
+      "sha256": "cacd4aab196907ea42cdb3f7bd68b2276554964606ddc0e7c0b47c376eb12181"
+    },
+    "assets/jigu_v79.glb": {
+      "identical_to_v791": true,
+      "sha256": "c54ba31f103ea973d90673cc080438c1452884c5bd267f0aed2c25063b0ce26f"
+    },
+    "assets/fit.json": {
+      "identical_to_v791": true,
+      "sha256": "07fff1d8b3bc86e58ad13a3fadfd96eabebebdfcb4be279935d0d9bc41b0d6d2"
+    },
+    "fit.mjs": {
+      "identical_to_v791": true,
+      "sha256": "37eb863dbf4a8f943985df30e2ab2707e8aefe156b50345d3c4ee55d0bc163bf"
+    },
+    "stabilize.mjs": {
+      "identical_to_v791": true,
+      "sha256": "c124c948e488b3629e6a3ad71c2b50137e968e62a5cffed2597d38d2fd1162d1"
+    },
+    "metrics.mjs": {
+      "identical_to_v791": true,
+      "sha256": "b90351c6312a3cb7ce34092b3c4ff47e4834e61c0cb0b221dee095d1eb87d095"
+    }
+  },
+  "browser_startup": "blocked: ERR_BLOCKED_BY_ADMINISTRATOR",
+  "webcam_tested": false,
+  "rendered_occlusion_tested": false,
+  "production_ready": false
+}

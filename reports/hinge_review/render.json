@@ -1,0 +1,386 @@
+{
+  "acetate_black": [
+    {
+      "angle": 0,
+      "triangles": 5692,
+      "visible": 177318,
+      "error": 0
+    },
+    {
+      "angle": 45,
+      "triangles": 5692,
+      "visible": 106828,
+      "error": 0
+    },
+    {
+      "angle": 90,
+      "triangles": 5692,
+      "visible": 53897,
+      "error": 0
+    },
+    {
+      "angle": 135,
+      "triangles": 5692,
+      "visible": 82050,
+      "error": 0
+    },
+    {
+      "angle": 180,
+      "triangles": 5692,
+      "visible": 80387,
+      "error": 0
+    }
+  ],
+  "browline_metal": [
+    {
+      "angle": 0,
+      "triangles": 5692,
+      "visible": 157638,
+      "error": 0
+    },
+    {
+      "angle": 45,
+      "triangles": 5692,
+      "visible": 96466,
+      "error": 0
+    },
+    {
+      "angle": 90,
+      "triangles": 5692,
+      "visible": 50255,
+      "error": 0
+    },
+    {
+      "angle": 135,
+      "triangles": 5692,
+      "visible": 74600,
+      "error": 0
+    },
+    {
+      "angle": 180,
+      "triangles": 5692,
+      "visible": 72020,
+      "error": 0
+    }
+  ],
+  "clubmaster_brown": [
+    {
+      "angle": 0,
+      "triangles": 5692,
+      "visible": 162158,
+      "error": 0
+    },
+    {
+      "angle": 45,
+      "triangles": 5692,
+      "visible": 98509,
+      "error": 0
+    },
+    {
+      "angle": 90,
+      "triangles": 5692,
+      "visible": 50736,
+      "error": 0
+    },
+    {
+      "angle": 135,
+      "triangles": 5692,
+      "visible": 76104,
+      "error": 0
+    },
+    {
+      "angle": 180,
+      "triangles": 5692,
+      "visible": 73350,
+      "error": 0
+    }
+  ],
+  "plastic_tortoise": [
+    {
+      "angle": 0,
+      "triangles": 5692,
+      "visible": 172167,
+      "error": 0
+    },
+    {
+      "angle": 45,
+      "triangles": 5692,
+      "visible": 101319,
+      "error": 0
+    },
+    {
+      "angle": 90,
+      "triangles": 5692,
+      "visible": 49851,
+      "error": 0
+    },
+    {
+      "angle": 135,
+      "triangles": 5692,
+      "visible": 77526,
+      "error": 0
+    },
+    {
+      "angle": 180,
+      "triangles": 5692,
+      "visible": 75735,
+      "error": 0
+    }
+  ],
+  "rimless_titanium": [
+    {
+      "angle": 0,
+      "triangles": 4204,
+      "visible": 126688,
+      "error": 0
+    },
+    {
+      "angle": 45,
+      "triangles": 4204,
+      "visible": 75383,
+      "error": 0
+    },
+    {
+      "angle": 90,
+      "triangles": 4204,
+      "visible": 40001,
+      "error": 0
+    },
+    {
+      "angle": 135,
+      "triangles": 4204,
+      "visible": 60194,
+      "error": 0
+    },
+    {
+      "angle": 180,
+      "triangles": 4204,
+      "visible": 57018,
+      "error": 0
+    }
+  ],
+  "round_wire_metal": [
+    {
+      "angle": 0,
+      "triangles": 5692,
+      "visible": 121454,
+      "error": 0
+    },
+    {
+      "angle": 45,
+      "triangles": 5692,
+      "visible": 73947,
+      "error": 0
+    },
+    {
+      "angle": 90,
+      "triangles": 5692,
+      "visible": 46545,
+      "error": 0
+    },
+    {
+      "angle": 135,
+      "triangles": 5692,
+      "visible": 58150,
+      "error": 0
+    },
+    {
+      "angle": 180,
+      "triangles": 5692,
+      "visible": 51384,
+      "error": 0
+    }
+  ],
+  "rectangle_metal": [
+    {
+      "angle": 0,
+      "triangles": 5692,
+      "visible": 83767,
+      "error": 0
+    },
+    {
+      "angle": 45,
+      "triangles": 5692,
+      "visible": 54687,
+      "error": 0
+    },
+    {
+      "angle": 90,
+      "triangles": 5692,
+      "visible": 38397,
+      "error": 0
+    },
+    {
+      "angle": 135,
+      "triangles": 5692,
+      "visible": 44301,
+      "error": 0
+    },
+    {
+      "angle": 180,
+      "triangles": 5692,
+      "visible": 36498,
+      "error": 0
+    }
+  ],
+  "rectangle_plastic": [
+    {
+      "angle": 0,
+      "triangles": 5692,
+      "visible": 162130,
+      "error": 0
+    },
+    {
+      "angle": 45,
+      "triangles": 5692,
+      "visible": 97920,
+      "error": 0
+    },
+    {
+      "angle": 90,
+      "triangles": 5692,
+      "visible": 50830,
+      "error": 0
+    },
+    {
+      "angle": 135,
+      "triangles": 5692,
+      "visible": 74832,
+      "error": 0
+    },
+    {
+      "angle": 180,
+      "triangles": 5692,
+      "visible": 72249,
+      "error": 0
+    }
+  ],
+  "slim_rectangle_steel": [
+    {
+      "angle": 0,
+      "triangles": 5692,
+      "visible": 85709,
+      "error": 0
+    },
+    {
+      "angle": 45,
+      "triangles": 5692,
+      "visible": 55909,
+      "error": 0
+    },
+    {
+      "angle": 90,
+      "triangles": 5692,
+      "visible": 38157,
+      "error": 0
+    },
+    {
+      "angle": 135,
+      "triangles": 5692,
+      "visible": 45102,
+      "error": 0
+    },
+    {
+      "angle": 180,
+      "triangles": 5692,
+      "visible": 37818,
+      "error": 0
+    }
+  ],
+  "cat_eye_gold": [
+    {
+      "angle": 0,
+      "triangles": 5692,
+      "visible": 107512,
+      "error": 0
+    },
+    {
+      "angle": 45,
+      "triangles": 5692,
+      "visible": 65957,
+      "error": 0
+    },
+    {
+      "angle": 90,
+      "triangles": 5692,
+      "visible": 33940,
+      "error": 0
+    },
+    {
+      "angle": 135,
+      "triangles": 5692,
+      "visible": 53248,
+      "error": 0
+    },
+    {
+      "angle": 180,
+      "triangles": 5692,
+      "visible": 50780,
+      "error": 0
+    }
+  ],
+  "oversized_clear": [
+    {
+      "angle": 0,
+      "triangles": 5692,
+      "visible": 139521,
+      "error": 0
+    },
+    {
+      "angle": 45,
+      "triangles": 5692,
+      "visible": 83492,
+      "error": 0
+    },
+    {
+      "angle": 90,
+      "triangles": 5692,
+      "visible": 44834,
+      "error": 0
+    },
+    {
+      "angle": 135,
+      "triangles": 5692,
+      "visible": 65040,
+      "error": 0
+    },
+    {
+      "angle": 180,
+      "triangles": 5692,
+      "visible": 61762,
+      "error": 0
+    }
+  ],
+  "geometric_metal": [
+    {
+      "angle": 0,
+      "triangles": 3580,
+      "visible": 165477,
+      "error": 0
+    },
+    {
+      "angle": 45,
+      "triangles": 3580,
+      "visible": 101526,
+      "error": 0
+    },
+    {
+      "angle": 90,
+      "triangles": 3580,
+      "visible": 52452,
+      "error": 0
+    },
+    {
+      "angle": 135,
+      "triangles": 3580,
+      "visible": 77598,
+      "error": 0
+    },
+    {
+      "angle": 180,
+      "triangles": 3580,
+      "visible": 74927,
+      "error": 0
+    }
+  ]
+}

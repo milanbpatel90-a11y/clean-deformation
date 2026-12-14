@@ -1,0 +1,4029 @@
+[
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 52.8,
+      "lens_height": 42.5,
+      "bridge_width": 18.1,
+      "temple_length": 154.0
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2240.007832898172,
+          423.68276762402087
+        ],
+        "right_hinge": [
+          165.75008738203425,
+          432.8769660957707
+        ]
+      },
+      {
+        "left_hinge": [
+          1305.1818181818182,
+          608.3884297520661
+        ],
+        "right_hinge": null
+      },
+      {
+        "left_hinge": [
+          302.40816326530614,
+          483.27414965986395
+        ],
+        "right_hinge": [
+          678.0,
+          284.5
+        ]
+      },
+      {
+        "left_hinge": [
+          2189.0619469026547,
+          428.12389380530976
+        ],
+        "right_hinge": [
+          198.34710743801654,
+          432.8264462809917
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 48.4,
+      "lens_height": 43.9,
+      "bridge_width": 18.1,
+      "temple_length": 153.6
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2198.5929009640668,
+          475.9859333917616
+        ],
+        "right_hinge": [
+          202.65177030189113,
+          500.52238290690093
+        ]
+      },
+      {
+        "left_hinge": [
+          1240.0830358053656,
+          652.6240946648985
+        ],
+        "right_hinge": null
+      },
+      {
+        "left_hinge": [
+          295.67763332448925,
+          554.9036879808967
+        ],
+        "right_hinge": [
+          706.796812749004,
+          396.0836653386454
+        ]
+      },
+      {
+        "left_hinge": [
+          2198.1719433177054,
+          483.7965021334879
+        ],
+        "right_hinge": [
+          213.53536136407672,
+          564.4334431311761
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 49.8,
+      "lens_height": 47.1,
+      "bridge_width": 22.0,
+      "temple_length": 140.1
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2226.3265107212474,
+          498.1929824561403
+        ],
+        "right_hinge": [
+          175.19230769230768,
+          489.75961538461536
+        ]
+      },
+      {
+        "left_hinge": [
+          1312.7964318389752,
+          653.5718206770357
+        ],
+        "right_hinge": [
+          176.0,
+          435.0
+        ]
+      },
+      {
+        "left_hinge": null,
+        "right_hinge": [
+          519.5944798301487,
+          450.2515923566879
+        ]
+      },
+      {
+        "left_hinge": [
+          2221.2390971690893,
+          485.1469013006886
+        ],
+        "right_hinge": [
+          193.47281426707264,
+          495.8053501522401
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 51.9,
+      "lens_height": 44.2,
+      "bridge_width": 17.3,
+      "temple_length": 160.0
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2228.328905330419,
+          440.65848326887505
+        ],
+        "right_hinge": [
+          189.05517941773866,
+          469.6031369893929
+        ]
+      },
+      {
+        "left_hinge": [
+          1867.5400188959375,
+          592.8083412066405
+        ],
+        "right_hinge": [
+          161.8272327964861,
+          414.27598828696927
+        ]
+      },
+      {
+        "left_hinge": null,
+        "right_hinge": [
+          629.3926940639269,
+          314.1906392694064
+        ]
+      },
+      {
+        "left_hinge": [
+          2226.8269124931207,
+          430.17033571821685
+        ],
+        "right_hinge": [
+          180.11738026124817,
+          460.4918359941945
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 54.3,
+      "lens_height": 44.3,
+      "bridge_width": 15.8,
+      "temple_length": 154.1
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2214.488731771984,
+          403.25033141847103
+        ],
+        "right_hinge": [
+          198.5,
+          457.0
+        ]
+      },
+      {
+        "left_hinge": [
+          1269.4889476961396,
+          607.8054171855541
+        ],
+        "right_hinge": null
+      },
+      {
+        "left_hinge": [
+          295.8219584569733,
+          455.8367952522255
+        ],
+        "right_hinge": [
+          712.0,
+          228.5
+        ]
+      },
+      {
+        "left_hinge": [
+          2215.127551020408,
+          401.2959183673469
+        ],
+        "right_hinge": null
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 62.0,
+      "lens_height": 56.0,
+      "bridge_width": 28.0,
+      "temple_length": 120.0
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "nose_pad_height": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "nose_pad_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "nose_pad_distance": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2165.1649132035773,
+          431.4739610731194
+        ],
+        "right_hinge": [
+          224.01087883959045,
+          467.0610068259386
+        ]
+      },
+      {
+        "left_hinge": [
+          1254.780193647019,
+          607.8895872260914
+        ],
+        "right_hinge": null
+      },
+      {
+        "left_hinge": null,
+        "right_hinge": [
+          760.9288563829788,
+          227.79188829787233
+        ]
+      },
+      {
+        "left_hinge": [
+          2208.6013513513512,
+          420.64373464373466
+        ],
+        "right_hinge": [
+          232.31787330316743,
+          513.5723981900453
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 49.3,
+      "lens_height": 40.2,
+      "bridge_width": 18.2,
+      "temple_length": 153.8
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2202.3573293034756,
+          475.21271236891516
+        ],
+        "right_hinge": [
+          189.0106406318561,
+          482.80057042562527
+        ]
+      },
+      {
+        "left_hinge": [
+          1217.4300626304803,
+          637.1181628392484
+        ],
+        "right_hinge": null
+      },
+      {
+        "left_hinge": [
+          294.07507507507506,
+          476.77437437437436
+        ],
+        "right_hinge": null
+      },
+      {
+        "left_hinge": [
+          2222.5667462735732,
+          483.50275879107306
+        ],
+        "right_hinge": [
+          183.96466887603214,
+          531.6069763523002
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 45.5,
+      "lens_height": 36.9,
+      "bridge_width": 20.0,
+      "temple_length": 154.3
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2178.98454015608,
+          458.40116566235304
+        ],
+        "right_hinge": [
+          210.60118900173396,
+          483.19891008174386
+        ]
+      },
+      {
+        "left_hinge": [
+          1359.3915175995385,
+          675.0282746682054
+        ],
+        "right_hinge": [
+          322.08247422680415,
+          450.9896907216495
+        ]
+      },
+      {
+        "left_hinge": [
+          298.48148148148147,
+          545.074074074074
+        ],
+        "right_hinge": [
+          730.9936616284739,
+          273.3573866406631
+        ]
+      },
+      {
+        "left_hinge": [
+          2182.0388594802694,
+          421.96426852743025
+        ],
+        "right_hinge": [
+          216.14250859487635,
+          429.47277364977265
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 52.0,
+      "lens_height": 48.1,
+      "bridge_width": 18.2,
+      "temple_length": 120.0
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2231.280095351609,
+          483.0254270957489
+        ],
+        "right_hinge": [
+          169.79396984924622,
+          485.4824120603015
+        ]
+      },
+      {
+        "left_hinge": [
+          1388.6746557878632,
+          696.3273839877613
+        ],
+        "right_hinge": null
+      },
+      {
+        "left_hinge": null,
+        "right_hinge": [
+          849.3892806770099,
+          341.44428772919605
+        ]
+      },
+      {
+        "left_hinge": [
+          2135.965294992563,
+          497.5294992563213
+        ],
+        "right_hinge": [
+          260.64378801042574,
+          499.45786272806254
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 53.0,
+      "lens_height": 41.9,
+      "bridge_width": 16.2,
+      "temple_length": 155.2
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2226.7286333202046,
+          410.8985821189445
+        ],
+        "right_hinge": [
+          175.03506559031283,
+          417.35090817356206
+        ]
+      },
+      {
+        "left_hinge": [
+          1335.0282399299474,
+          634.1788528896673
+        ],
+        "right_hinge": null
+      },
+      {
+        "left_hinge": [
+          285.41446965052114,
+          402.0484365419988
+        ],
+        "right_hinge": [
+          667.7560975609756,
+          238.9512195121951
+        ]
+      },
+      {
+        "left_hinge": [
+          2226.4535331038674,
+          411.0799757035837
+        ],
+        "right_hinge": [
+          174.3393771331058,
+          414.52495733788396
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 48.4,
+      "lens_height": 35.3,
+      "bridge_width": 19.1,
+      "temple_length": 136.9
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2206.884630659253,
+          473.9995366693143
+        ],
+        "right_hinge": [
+          192.99229801949073,
+          461.0433039924552
+        ]
+      },
+      {
+        "left_hinge": [
+          1226.7377262510352,
+          610.4263575062108
+        ],
+        "right_hinge": null
+      },
+      {
+        "left_hinge": [
+          302.82984370392217,
+          434.6626363904453
+        ],
+        "right_hinge": [
+          715.0306895177362,
+          295.1749701076126
+        ]
+      },
+      {
+        "left_hinge": [
+          2204.2621115173674,
+          471.1472425350396
+        ],
+        "right_hinge": [
+          202.10211017150084,
+          453.12716351853317
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 49.3,
+      "lens_height": 40.7,
+      "bridge_width": 16.8,
+      "temple_length": 124.7
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2191.9845844899887,
+          446.65028645679524
+        ],
+        "right_hinge": [
+          211.39748953974896,
+          465.5533472803347
+        ]
+      },
+      {
+        "left_hinge": [
+          1253.4919865821842,
+          667.2079761461051
+        ],
+        "right_hinge": null
+      },
+      {
+        "left_hinge": [
+          298.3016564952049,
+          459.9014821272886
+        ],
+        "right_hinge": [
+          684.688,
+          262.752
+        ]
+      },
+      {
+        "left_hinge": [
+          2203.942702192879,
+          457.41204904503655
+        ],
+        "right_hinge": [
+          207.18620577205283,
+          466.2075656285668
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 50.6,
+      "lens_height": 45.3,
+      "bridge_width": 18.1,
+      "temple_length": 159.9
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2200.4609198291027,
+          432.03342548378987
+        ],
+        "right_hinge": [
+          204.5318302387268,
+          421.5657824933687
+        ]
+      },
+      {
+        "left_hinge": [
+          1641.2959383964971,
+          634.3339876189038
+        ],
+        "right_hinge": [
+          191.0,
+          483.5
+        ]
+      },
+      {
+        "left_hinge": [
+          179.378041172801,
+          400.2841547099189
+        ],
+        "right_hinge": [
+          517.9701636188643,
+          277.9971126082772
+        ]
+      },
+      {
+        "left_hinge": [
+          2156.213008415147,
+          427.9389901823282
+        ],
+        "right_hinge": [
+          209.40416666666667,
+          421.9422222222222
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 54.1,
+      "lens_height": 47.2,
+      "bridge_width": 15.7,
+      "temple_length": 160.0
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2240.6124927703877,
+          407.6107576633892
+        ],
+        "right_hinge": [
+          158.43421052631578,
+          398.57290184921766
+        ]
+      },
+      {
+        "left_hinge": [
+          1917.7224231464738,
+          575.1669077757685
+        ],
+        "right_hinge": [
+          157.79715302491104,
+          405.29715302491104
+        ]
+      },
+      {
+        "left_hinge": [
+          172.01094286804937,
+          540.6016032574119
+        ],
+        "right_hinge": [
+          566.8321405335068,
+          292.37931034482756
+        ]
+      },
+      {
+        "left_hinge": [
+          2236.095693779904,
+          418.4043062200957
+        ],
+        "right_hinge": [
+          155.77075098814228,
+          396.7608695652174
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 52.0,
+      "lens_height": 44.9,
+      "bridge_width": 17.2,
+      "temple_length": 124.5
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2222.781617756592,
+          455.33085058841056
+        ],
+        "right_hinge": [
+          171.03005530175523,
+          461.1452272180813
+        ]
+      },
+      {
+        "left_hinge": [
+          1430.9703663793102,
+          578.0158045977012
+        ],
+        "right_hinge": null
+      },
+      {
+        "left_hinge": [
+          304.6290322580645,
+          558.8467741935484
+        ],
+        "right_hinge": [
+          756.1441048034934,
+          378.5
+        ]
+      },
+      {
+        "left_hinge": [
+          2248.201834862385,
+          423.5
+        ],
+        "right_hinge": [
+          153.5,
+          423.5
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 51.2,
+      "lens_height": 32.7,
+      "bridge_width": 19.1,
+      "temple_length": 160.0
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2223.4211062097047,
+          397.90532745164575
+        ],
+        "right_hinge": null
+      },
+      {
+        "left_hinge": [
+          1359.1525593844094,
+          602.101706256273
+        ],
+        "right_hinge": null
+      },
+      {
+        "left_hinge": [
+          162.53987167736022,
+          563.7195233730522
+        ],
+        "right_hinge": [
+          531.419689119171,
+          328.83678756476684
+        ]
+      },
+      {
+        "left_hinge": [
+          2236.309405940594,
+          424.63242574257424
+        ],
+        "right_hinge": [
+          147.6156670746634,
+          438.8029375764994
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 49.7,
+      "lens_height": 38.9,
+      "bridge_width": 19.7,
+      "temple_length": 160.0
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2216.09460906819,
+          437.36534570986555
+        ],
+        "right_hinge": [
+          196.51884560794826,
+          462.0006308153288
+        ]
+      },
+      {
+        "left_hinge": [
+          1583.1735718769617,
+          628.9680895584851
+        ],
+        "right_hinge": [
+          183.5,
+          468.5
+        ]
+      },
+      {
+        "left_hinge": [
+          181.1157981803143,
+          545.9167355941549
+        ],
+        "right_hinge": [
+          598.1481688565838,
+          309.17584568073806
+        ]
+      },
+      {
+        "left_hinge": [
+          2214.4186369958275,
+          441.0318034306908
+        ],
+        "right_hinge": [
+          194.55697977168035,
+          430.98197476467055
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 50.6,
+      "lens_height": 47.0,
+      "bridge_width": 20.4,
+      "temple_length": 160.0
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2230.816857030327,
+          372.14021268215834
+        ],
+        "right_hinge": [
+          172.23084780388152,
+          375.4586312563841
+        ]
+      },
+      {
+        "left_hinge": [
+          2017.0979965833203,
+          527.3148004348501
+        ],
+        "right_hinge": [
+          168.45152354570638,
+          439.5180055401662
+        ]
+      },
+      {
+        "left_hinge": [
+          168.34615384615384,
+          436.06043956043953
+        ],
+        "right_hinge": [
+          571.8241146040589,
+          291.4098686828492
+        ]
+      },
+      {
+        "left_hinge": [
+          2222.5981735159817,
+          406.0091324200913
+        ],
+        "right_hinge": [
+          221.0,
+          427.0
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 45.2,
+      "lens_height": 39.5,
+      "bridge_width": 24.0,
+      "temple_length": 154.2
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2189.2607559658595,
+          483.87406375195957
+        ],
+        "right_hinge": [
+          208.5632911392405,
+          467.8416515973478
+        ]
+      },
+      {
+        "left_hinge": [
+          1227.8917613382234,
+          612.7096341354325
+        ],
+        "right_hinge": null
+      },
+      {
+        "left_hinge": [
+          288.4754213483146,
+          379.31109550561797
+        ],
+        "right_hinge": [
+          701.6312056737588,
+          285.84397163120565
+        ]
+      },
+      {
+        "left_hinge": [
+          2125.9905080455615,
+          469.7244621225818
+        ],
+        "right_hinge": [
+          295.7240636393769,
+          450.45475638051045
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 52.4,
+      "lens_height": 44.5,
+      "bridge_width": 17.7,
+      "temple_length": 126.2
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2230.102920723227,
+          451.1008344923505
+        ],
+        "right_hinge": [
+          169.62588952897323,
+          450.8644527278889
+        ]
+      },
+      {
+        "left_hinge": [
+          1305.3092170465807,
+          636.2333994053519
+        ],
+        "right_hinge": null
+      },
+      {
+        "left_hinge": [
+          311.0,
+          502.0
+        ],
+        "right_hinge": [
+          630.2302904564316,
+          315.76141078838174
+        ]
+      },
+      {
+        "left_hinge": [
+          2244.850830968788,
+          451.8127280097284
+        ],
+        "right_hinge": [
+          191.9007303218826,
+          457.5147416824452
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 52.4,
+      "lens_height": 43.5,
+      "bridge_width": 18.6,
+      "temple_length": 154.5
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "nose_pad_height": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "nose_pad_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "nose_pad_distance": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2217.8399376669636,
+          423.1727515583259
+        ],
+        "right_hinge": [
+          188.2299289058436,
+          419.9353216577077
+        ]
+      },
+      {
+        "left_hinge": [
+          1320.2559186069263,
+          597.4531402856584
+        ],
+        "right_hinge": null
+      },
+      {
+        "left_hinge": [
+          299.0510502525924,
+          465.5711247008774
+        ],
+        "right_hinge": null
+      },
+      {
+        "left_hinge": [
+          2139.226924480117,
+          400.5129514775629
+        ],
+        "right_hinge": [
+          302.6138665281745,
+          413.12931706050375
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 50.7,
+      "lens_height": 43.1,
+      "bridge_width": 18.2,
+      "temple_length": 160.0
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2218.4349369085176,
+          422.65417981072557
+        ],
+        "right_hinge": [
+          193.80947463534272,
+          423.06002323480055
+        ]
+      },
+      {
+        "left_hinge": [
+          1589.1023147514038,
+          604.0539652102452
+        ],
+        "right_hinge": null
+      },
+      {
+        "left_hinge": [
+          161.67164179104478,
+          441.97014925373134
+        ],
+        "right_hinge": [
+          505.3491408934708,
+          329.1958762886598
+        ]
+      },
+      {
+        "left_hinge": [
+          2193.4517529752334,
+          405.11547121260855
+        ],
+        "right_hinge": [
+          216.25385934819897,
+          410.5285305889079
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 55.4,
+      "lens_height": 44.0,
+      "bridge_width": 16.2,
+      "temple_length": 151.2
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2250.3630573248406,
+          534.608280254777
+        ],
+        "right_hinge": [
+          152.96282864913871,
+          530.1776971894832
+        ]
+      },
+      {
+        "left_hinge": [
+          1306.421568627451,
+          434.2647058823529
+        ],
+        "right_hinge": null
+      },
+      {
+        "left_hinge": null,
+        "right_hinge": [
+          799.578947368421,
+          372.92105263157896
+        ]
+      },
+      {
+        "left_hinge": [
+          2248.608695652174,
+          488.39130434782606
+        ],
+        "right_hinge": [
+          159.5185185185185,
+          485.69135802469134
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 53.7,
+      "lens_height": 49.8,
+      "bridge_width": 17.1,
+      "temple_length": 153.8
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2236.2991107518187,
+          451.08690379951497
+        ],
+        "right_hinge": [
+          138.5,
+          446.0
+        ]
+      },
+      {
+        "left_hinge": [
+          1354.0635664729045,
+          668.4622163885243
+        ],
+        "right_hinge": null
+      },
+      {
+        "left_hinge": [
+          297.57894736842104,
+          519.9573502722324
+        ],
+        "right_hinge": [
+          862.2512783053323,
+          490.8466033601169
+        ]
+      },
+      {
+        "left_hinge": [
+          2246.8823529411766,
+          437.61764705882354
+        ],
+        "right_hinge": [
+          146.0,
+          408.5
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 53.6,
+      "lens_height": 43.5,
+      "bridge_width": 14.8,
+      "temple_length": 120.0
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "nose_pad_height": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "nose_pad_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "nose_pad_distance": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2233.3429819770618,
+          454.6428181321682
+        ],
+        "right_hinge": [
+          172.7146282973621,
+          461.947242206235
+        ]
+      },
+      {
+        "left_hinge": [
+          1290.3930007093875,
+          527.9069519981083
+        ],
+        "right_hinge": null
+      },
+      {
+        "left_hinge": [
+          295.6220036877689,
+          531.0411800860479
+        ],
+        "right_hinge": [
+          758.2489626556016,
+          281.4356846473029
+        ]
+      },
+      {
+        "left_hinge": [
+          2226.1066260472203,
+          426.16755521706017
+        ],
+        "right_hinge": [
+          189.33024118738405,
+          436.9061533704391
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 46.2,
+      "lens_height": 42.8,
+      "bridge_width": 22.5,
+      "temple_length": 153.8
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2192.897896789837,
+          441.53987665384005
+        ],
+        "right_hinge": [
+          208.53992395437263,
+          437.9727249683143
+        ]
+      },
+      {
+        "left_hinge": [
+          1337.1580114365736,
+          580.8645116116232
+        ],
+        "right_hinge": null
+      },
+      {
+        "left_hinge": [
+          286.462463708005,
+          461.466611364579
+        ],
+        "right_hinge": [
+          615.474690663667,
+          290.40944881889766
+        ]
+      },
+      {
+        "left_hinge": [
+          2151.5502339865457,
+          435.1625475285171
+        ],
+        "right_hinge": [
+          268.86868390129257,
+          438.40070505287895
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 49.1,
+      "lens_height": 45.7,
+      "bridge_width": 19.7,
+      "temple_length": 138.9
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2214.0408163265306,
+          420.5938775510204
+        ],
+        "right_hinge": [
+          194.96341463414635,
+          403.27691850089235
+        ]
+      },
+      {
+        "left_hinge": [
+          1365.6961031679282,
+          381.4121110176619
+        ],
+        "right_hinge": null
+      },
+      {
+        "left_hinge": [
+          288.71099744245527,
+          394.3375959079284
+        ],
+        "right_hinge": [
+          662.4074074074074,
+          272.31481481481484
+        ]
+      },
+      {
+        "left_hinge": [
+          2162.5575757575757,
+          387.58787878787876
+        ],
+        "right_hinge": [
+          250.72169730286893,
+          384.24772375880434
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 49.8,
+      "lens_height": 42.1,
+      "bridge_width": 21.6,
+      "temple_length": 154.4
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2211.5978260869565,
+          409.9773735581189
+        ],
+        "right_hinge": [
+          179.22666666666666,
+          390.42
+        ]
+      },
+      {
+        "left_hinge": [
+          1346.278939507095,
+          656.2953696788649
+        ],
+        "right_hinge": null
+      },
+      {
+        "left_hinge": [
+          292.79554390563567,
+          435.3152031454784
+        ],
+        "right_hinge": [
+          707.6827794561933,
+          230.72054380664653
+        ]
+      },
+      {
+        "left_hinge": [
+          2223.0609126130003,
+          401.48148945329314
+        ],
+        "right_hinge": [
+          211.5588063194851,
+          422.5681685196021
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 49.9,
+      "lens_height": 43.3,
+      "bridge_width": 17.1,
+      "temple_length": 154.0
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "nose_pad_height": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "nose_pad_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "nose_pad_distance": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2206.8376388530096,
+          465.836928442263
+        ],
+        "right_hinge": [
+          188.1585381885106,
+          458.11772052057313
+        ]
+      },
+      {
+        "left_hinge": [
+          1272.0746369469773,
+          649.7662951705505
+        ],
+        "right_hinge": null
+      },
+      {
+        "left_hinge": [
+          296.43676069153776,
+          383.5432211101001
+        ],
+        "right_hinge": [
+          678.2737482452036,
+          273.0963968179691
+        ]
+      },
+      {
+        "left_hinge": [
+          2165.7011207970113,
+          447.1818181818182
+        ],
+        "right_hinge": [
+          239.21527777777777,
+          445.9173611111111
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 47.0,
+      "lens_height": 41.3,
+      "bridge_width": 21.9,
+      "temple_length": 160.0
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2192.1708860759495,
+          425.4807249712313
+        ],
+        "right_hinge": [
+          205.68742009716186,
+          427.3410892354896
+        ]
+      },
+      {
+        "left_hinge": [
+          1764.7452057634498,
+          604.7987975536436
+        ],
+        "right_hinge": [
+          181.23923444976077,
+          452.6340753068442
+        ]
+      },
+      {
+        "left_hinge": [
+          159.73854712041884,
+          458.73232984293196
+        ],
+        "right_hinge": [
+          540.2375606796116,
+          317.89016990291265
+        ]
+      },
+      {
+        "left_hinge": [
+          2194.1718577728775,
+          432.7468302094818
+        ],
+        "right_hinge": [
+          212.5817231861199,
+          417.91640378548897
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 47.0,
+      "lens_height": 36.9,
+      "bridge_width": 18.6,
+      "temple_length": 151.2
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2185.437117286858,
+          479.8405819856597
+        ],
+        "right_hinge": [
+          216.38137109554725,
+          474.61356781350645
+        ]
+      },
+      {
+        "left_hinge": [
+          1230.5994035785288,
+          656.3200795228628
+        ],
+        "right_hinge": [
+          172.75675675675674,
+          443.2972972972973
+        ]
+      },
+      {
+        "left_hinge": [
+          168.33322352166036,
+          458.19288420359084
+        ],
+        "right_hinge": [
+          564.9535045107564,
+          300.7467036780014
+        ]
+      },
+      {
+        "left_hinge": [
+          2138.377125454699,
+          507.1821334912444
+        ],
+        "right_hinge": [
+          293.84345047923324,
+          482.49416747158034
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 51.8,
+      "lens_height": 43.9,
+      "bridge_width": 19.5,
+      "temple_length": 154.2
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2238.0617696160266,
+          453.67529215358934
+        ],
+        "right_hinge": [
+          166.01538461538462,
+          461.15384615384613
+        ]
+      },
+      {
+        "left_hinge": [
+          1342.2584745762713,
+          454.1991525423729
+        ],
+        "right_hinge": null
+      },
+      {
+        "left_hinge": [
+          289.7888707037643,
+          494.90671031096565
+        ],
+        "right_hinge": [
+          686.2458563535912,
+          314.439226519337
+        ]
+      },
+      {
+        "left_hinge": [
+          2235.2069118298627,
+          463.6052281789987
+        ],
+        "right_hinge": [
+          199.0223463687151,
+          461.4804469273743
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 50.3,
+      "lens_height": 46.4,
+      "bridge_width": 18.7,
+      "temple_length": 160.0
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2215.6643717728057,
+          406.2815343004672
+        ],
+        "right_hinge": [
+          190.7335679790456,
+          408.23786526970616
+        ]
+      },
+      {
+        "left_hinge": [
+          1330.9764021335056,
+          660.1367383222887
+        ],
+        "right_hinge": null
+      },
+      {
+        "left_hinge": [
+          156.77092511013217,
+          507.7859549105986
+        ],
+        "right_hinge": [
+          527.9362425616322,
+          322.3998299801643
+        ]
+      },
+      {
+        "left_hinge": [
+          2232.1857273559012,
+          444.1294602012809
+        ],
+        "right_hinge": [
+          185.0800176555899,
+          433.6360426256384
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 50.9,
+      "lens_height": 44.2,
+      "bridge_width": 16.7,
+      "temple_length": 137.3
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2219.399679935987,
+          438.56751350270054
+        ],
+        "right_hinge": [
+          185.73783052884616,
+          451.7061298076923
+        ]
+      },
+      {
+        "left_hinge": [
+          1353.4363732767763,
+          665.8632025450689
+        ],
+        "right_hinge": null
+      },
+      {
+        "left_hinge": [
+          302.07462686567163,
+          515.8636815920398
+        ],
+        "right_hinge": [
+          693.0,
+          288.5
+        ]
+      },
+      {
+        "left_hinge": [
+          2224.169696969697,
+          438.6484848484848
+        ],
+        "right_hinge": [
+          213.14285714285714,
+          435.03416149068323
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 47.9,
+      "lens_height": 41.7,
+      "bridge_width": 20.5,
+      "temple_length": 156.0
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "nose_pad_height": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "nose_pad_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "nose_pad_distance": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2207.209132217666,
+          414.315970298127
+        ],
+        "right_hinge": [
+          196.76826722338205,
+          416.63256784968684
+        ]
+      },
+      {
+        "left_hinge": [
+          1311.8268421766861,
+          576.7436558556113
+        ],
+        "right_hinge": null
+      },
+      {
+        "left_hinge": [
+          292.0450516986706,
+          433.49261447562776
+        ],
+        "right_hinge": [
+          734.598868058012,
+          246.36257516802263
+        ]
+      },
+      {
+        "left_hinge": [
+          2163.481464839362,
+          415.44731521006514
+        ],
+        "right_hinge": [
+          262.3466042154567,
+          416.6514796678731
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 50.9,
+      "lens_height": 40.9,
+      "bridge_width": 17.6,
+      "temple_length": 155.9
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2219.0041493775934,
+          417.246887966805
+        ],
+        "right_hinge": [
+          179.88693145419603,
+          411.46204356181937
+        ]
+      },
+      {
+        "left_hinge": [
+          1301.3165447771491,
+          607.0571270870705
+        ],
+        "right_hinge": null
+      },
+      {
+        "left_hinge": [
+          284.349579087284,
+          440.24457244129377
+        ],
+        "right_hinge": [
+          680.6052163604031,
+          247.45228215767634
+        ]
+      },
+      {
+        "left_hinge": [
+          2181.9626972740316,
+          423.0461979913917
+        ],
+        "right_hinge": [
+          227.6826322365681,
+          425.2044981257809
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 49.4,
+      "lens_height": 48.9,
+      "bridge_width": 19.1,
+      "temple_length": 140.7
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2209.4251200480194,
+          464.2298919567827
+        ],
+        "right_hinge": [
+          197.87495277672838,
+          458.1130336229694
+        ]
+      },
+      {
+        "left_hinge": [
+          1197.6304008328996,
+          645.6106194690266
+        ],
+        "right_hinge": null
+      },
+      {
+        "left_hinge": [
+          374.29842931937173,
+          572.4960732984293
+        ],
+        "right_hinge": [
+          762.7167802385009,
+          345.15885860306645
+        ]
+      },
+      {
+        "left_hinge": [
+          2213.1629933367503,
+          444.96591491542796
+        ],
+        "right_hinge": [
+          196.59367180563402,
+          464.6133666962628
+        ]
+      }
+    ]
+  },
+  {
+    "model": "d5ad4920fe90c8a6add1c7542c9715ccd6fb2fedc2c2443dcb7bf3b9a654bbd4",
+    "generated": false,
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "estimates": {
+      "frame_width": 135.0,
+      "lens_width": 50.5,
+      "lens_height": 38.9,
+      "bridge_width": 19.6,
+      "temple_length": 128.2
+    },
+    "evidence": {
+      "frame_width": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "lens_height": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "bridge_width": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_length": {
+        "source": "image_estimated",
+        "confidence": 0.25,
+        "confidence_kind": "heuristic",
+        "absolute_scale_verified": false
+      },
+      "temple_curve_angle": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "rim_thickness": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      },
+      "ear_bend_delta": {
+        "source": "template_assumed",
+        "confidence": 0.0,
+        "confidence_kind": "heuristic"
+      }
+    },
+    "reason": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "hinge_pixels": [
+      {
+        "left_hinge": [
+          2225.0964854111407,
+          506.0135941644562
+        ],
+        "right_hinge": [
+          166.42928151830094,
+          500.3113420695888
+        ]
+      },
+      {
+        "left_hinge": [
+          1295.4696454589607,
+          686.2977173385138
+        ],
+        "right_hinge": null
+      },
+      {
+        "left_hinge": [
+          299.12568908489527,
+          477.7364939360529
+        ],
+        "right_hinge": [
+          652.3421052631579,
+          300.3421052631579
+        ]
+      },
+      {
+        "left_hinge": [
+          2208.020129403307,
+          495.0531991373113
+        ],
+        "right_hinge": [
+          226.1451612903226,
+          500.1405017921147
+        ]
+      }
+    ]
+  }
+]

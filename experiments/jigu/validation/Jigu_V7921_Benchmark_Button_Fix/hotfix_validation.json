@@ -1,0 +1,16 @@
+{
+  "tests_passed": 32,
+  "tests_failed": 0,
+  "unchanged": {
+    "assets/fit.json": true,
+    "assets/jigu_v79.glb": true,
+    "assets/source_v78.glb": true,
+    "fit.mjs": true,
+    "stabilize.mjs": true,
+    "metrics.mjs": true,
+    "tracking792.mjs": true,
+    "paired792.mjs": true
+  },
+  "actual_webcam_retest": false,
+  "exact_original_device_cause_confirmed": false
+}

@@ -1,0 +1,1959 @@
+{
+  "scope": "Source-only historical snapshots; experimental, not production integration. No third-party images, checkpoints, masks, GLBs, or personal webcam reports.",
+  "records": {
+    "v02/hybrid_v2.py": {
+      "source": "Jigu_Hybrid_V2_Source_and_Test_Results.zip:hybrid_v2.py",
+      "sha256": "a50bd71dd84a9d188279ec5334ceb18b4432ed5a2de51fd64d8b5daf632ff77b",
+      "bytes": 20309
+    },
+    "v02/test_v2.py": {
+      "source": "Jigu_Hybrid_V2_Source_and_Test_Results.zip:test_v2.py",
+      "sha256": "2be51532b9ab6e13eacf8cae98289a0de59ada836265a4a3018a385950d0776a",
+      "bytes": 4166
+    },
+    "v02/README.md": {
+      "source": "Jigu_Hybrid_V2_Source_and_Test_Results.zip:README.md",
+      "sha256": "1c57b0fbd4624072ecd270bbd204e944a16567beb12d269d40e1137728c343e6",
+      "bytes": 3441
+    },
+    "v03/hybrid_v2.py": {
+      "source": "Jigu_Hybrid_V3_Source_and_Test_Results.zip:hybrid_v2.py",
+      "sha256": "a50bd71dd84a9d188279ec5334ceb18b4432ed5a2de51fd64d8b5daf632ff77b",
+      "bytes": 20309
+    },
+    "v03/hybrid_v3.py": {
+      "source": "Jigu_Hybrid_V3_Source_and_Test_Results.zip:hybrid_v3.py",
+      "sha256": "f06f526a34407f83b9097105e2585704cc73580e6cb3e7f53e2311d61106bcb4",
+      "bytes": 15188
+    },
+    "v03/test_v3.py": {
+      "source": "Jigu_Hybrid_V3_Source_and_Test_Results.zip:test_v3.py",
+      "sha256": "d3bfa249679cd44873ed11add574a6130ee31ecc48952d04d351de72935ed58f",
+      "bytes": 4137
+    },
+    "v03/README.md": {
+      "source": "Jigu_Hybrid_V3_Source_and_Test_Results.zip:README.md",
+      "sha256": "2eb56db7d7eb4abb8f493a3523682e05aa99d8eff08b306c3440a2e56babbf9b",
+      "bytes": 2970
+    },
+    "v04/jigu_v4_build/hybrid_v1.py": {
+      "source": "Jigu_Hybrid_V4_Source_and_Test_Results.zip:jigu_v4_build/hybrid_v1.py",
+      "sha256": "1b55c1473c8fc0ac04784d908594be4e6cd9b05ce6dcc736c398588ba2fb52b1",
+      "bytes": 10554
+    },
+    "v04/jigu_v4_build/hybrid_v2.py": {
+      "source": "Jigu_Hybrid_V4_Source_and_Test_Results.zip:jigu_v4_build/hybrid_v2.py",
+      "sha256": "a50bd71dd84a9d188279ec5334ceb18b4432ed5a2de51fd64d8b5daf632ff77b",
+      "bytes": 20309
+    },
+    "v04/jigu_v4_build/hybrid_v4.py": {
+      "source": "Jigu_Hybrid_V4_Source_and_Test_Results.zip:jigu_v4_build/hybrid_v4.py",
+      "sha256": "c4816b39f1650c11d65e8d4a06c7be27b220120a2a041e6a373c8b93095acc1f",
+      "bytes": 18623
+    },
+    "v04/jigu_v4_build/README.md": {
+      "source": "Jigu_Hybrid_V4_Source_and_Test_Results.zip:jigu_v4_build/README.md",
+      "sha256": "f9bfc8cd04c2a77a3aff75ecde5d89bcb7eb7199280f8c39c4c0861e30a3ce78",
+      "bytes": 3755
+    },
+    "v04/jigu_v4_build/test_v4.py": {
+      "source": "Jigu_Hybrid_V4_Source_and_Test_Results.zip:jigu_v4_build/test_v4.py",
+      "sha256": "5cd607e1f7f0b9a38f05b6b452b0604947f9f8be0823fca35baa49d99579be36",
+      "bytes": 4603
+    },
+    "v04/jigu_v4_build/hybrid_v3.py": {
+      "source": "Jigu_Hybrid_V4_Source_and_Test_Results.zip:jigu_v4_build/hybrid_v3.py",
+      "sha256": "f06f526a34407f83b9097105e2585704cc73580e6cb3e7f53e2311d61106bcb4",
+      "bytes": 15188
+    },
+    "v05/test_v5.py": {
+      "source": "Jigu_Hybrid_V5_Source_and_Test_Results.zip:test_v5.py",
+      "sha256": "98f893ccd99d4ece7ddb9b1cf808be1100a4c53ecf569da551ceece149217008",
+      "bytes": 3076
+    },
+    "v05/sunglasses_expansion.py": {
+      "source": "Jigu_Hybrid_V5_Source_and_Test_Results.zip:sunglasses_expansion.py",
+      "sha256": "9a9193d7dfd4a0bd259bddba5f448b6221c986434cc235e083b1321e424737e2",
+      "bytes": 1505
+    },
+    "v05/hybrid_v2.py": {
+      "source": "Jigu_Hybrid_V5_Source_and_Test_Results.zip:hybrid_v2.py",
+      "sha256": "a50bd71dd84a9d188279ec5334ceb18b4432ed5a2de51fd64d8b5daf632ff77b",
+      "bytes": 20309
+    },
+    "v05/hybrid_v5.py": {
+      "source": "Jigu_Hybrid_V5_Source_and_Test_Results.zip:hybrid_v5.py",
+      "sha256": "1e006f6ac2192cf0b0d73f6b297fef160e5c0fd8f3343347d5c7c3022b16e96b",
+      "bytes": 17953
+    },
+    "v05/hybrid_v3.py": {
+      "source": "Jigu_Hybrid_V5_Source_and_Test_Results.zip:hybrid_v3.py",
+      "sha256": "f06f526a34407f83b9097105e2585704cc73580e6cb3e7f53e2311d61106bcb4",
+      "bytes": 15188
+    },
+    "v05/hybrid_v1.py": {
+      "source": "Jigu_Hybrid_V5_Source_and_Test_Results.zip:hybrid_v1.py",
+      "sha256": "1b55c1473c8fc0ac04784d908594be4e6cd9b05ce6dcc736c398588ba2fb52b1",
+      "bytes": 10554
+    },
+    "v05/hybrid_v4.py": {
+      "source": "Jigu_Hybrid_V5_Source_and_Test_Results.zip:hybrid_v4.py",
+      "sha256": "c4816b39f1650c11d65e8d4a06c7be27b220120a2a041e6a373c8b93095acc1f",
+      "bytes": 18623
+    },
+    "v05/README.md": {
+      "source": "Jigu_Hybrid_V5_Source_and_Test_Results.zip:README.md",
+      "sha256": "f429e03632539029ae7ea2a614f7a00cc2ffce2704bd85f400c34d9785942a73",
+      "bytes": 3808
+    },
+    "v06/prepare.py": {
+      "source": "Jigu_V6_Source_and_Test_Results.zip:prepare.py",
+      "sha256": "015e6d1417e40eb6f29ae0d050c812341770bb0664abc3ef695078aa30da0b65",
+      "bytes": 6493
+    },
+    "v06/temple_model.py": {
+      "source": "Jigu_V6_Source_and_Test_Results.zip:temple_model.py",
+      "sha256": "f2bdd4c6aaeeb9d27310d281e3519e8bca76b3d12665e966903b9205cbed9e75",
+      "bytes": 9584
+    },
+    "v06/test_v6.py": {
+      "source": "Jigu_V6_Source_and_Test_Results.zip:test_v6.py",
+      "sha256": "444f8e67c80f5d49e21a45afecc4395b6c12237747ea6887fe83feb0ff867ba1",
+      "bytes": 1291
+    },
+    "v06/README.md": {
+      "source": "Jigu_V6_Source_and_Test_Results.zip:README.md",
+      "sha256": "d94ac1d52e5d6d065f115027d9c1a583b8aa7bdf8958ea242906f16b92001437",
+      "bytes": 3090
+    },
+    "v061/correction_model.py": {
+      "source": "Jigu_V61_Source_and_Test_Results.zip:correction_model.py",
+      "sha256": "7680da00237798c38f9c958f7e65d0ba4e9928d7a46bc88efd6a75a6698eb5c1",
+      "bytes": 11636
+    },
+    "v061/temple_model.py": {
+      "source": "Jigu_V61_Source_and_Test_Results.zip:temple_model.py",
+      "sha256": "f2bdd4c6aaeeb9d27310d281e3519e8bca76b3d12665e966903b9205cbed9e75",
+      "bytes": 9584
+    },
+    "v061/build61.py": {
+      "source": "Jigu_V61_Source_and_Test_Results.zip:build61.py",
+      "sha256": "640e6c9a7d470c778c71e8de945a4cd9a5c2834777e38edb906ebd51d1b6ef58",
+      "bytes": 5508
+    },
+    "v061/prepare.py": {
+      "source": "Jigu_V61_Source_and_Test_Results.zip:prepare.py",
+      "sha256": "015e6d1417e40eb6f29ae0d050c812341770bb0664abc3ef695078aa30da0b65",
+      "bytes": 6493
+    },
+    "v061/test61.py": {
+      "source": "Jigu_V61_Source_and_Test_Results.zip:test61.py",
+      "sha256": "e86649d7a4e68071919d486a2e6789790b1ad8a2f37a5b30b5c1fee61177acee",
+      "bytes": 1741
+    },
+    "v061/README_V61.md": {
+      "source": "Jigu_V61_Source_and_Test_Results.zip:README_V61.md",
+      "sha256": "d29baf2055ba85a3c9f6f87086b6398def82b9e3eec8aa60a38eadcb709f4e1a",
+      "bytes": 980
+    },
+    "v062/prepare62.py": {
+      "source": "Jigu_V62_Source_and_Test_Results.zip:prepare62.py",
+      "sha256": "2385801849f99c4e78efcd534b8d93f97b86cafce3d1c4db85e1f6ae71187710",
+      "bytes": 4285
+    },
+    "v062/teacher62.py": {
+      "source": "Jigu_V62_Source_and_Test_Results.zip:teacher62.py",
+      "sha256": "4910e7447b24f82dd78bffe769889d6713e67a186e9496b85dd6268c3ca2bd90",
+      "bytes": 8712
+    },
+    "v062/model62.py": {
+      "source": "Jigu_V62_Source_and_Test_Results.zip:model62.py",
+      "sha256": "b943aa5855417f1fd0233c55141360eb530a7b31949d5a745bf4f197c26bf28e",
+      "bytes": 12422
+    },
+    "v062/temple_model.py": {
+      "source": "Jigu_V62_Source_and_Test_Results.zip:temple_model.py",
+      "sha256": "f2bdd4c6aaeeb9d27310d281e3519e8bca76b3d12665e966903b9205cbed9e75",
+      "bytes": 9584
+    },
+    "v062/correction_model.py": {
+      "source": "Jigu_V62_Source_and_Test_Results.zip:correction_model.py",
+      "sha256": "7680da00237798c38f9c958f7e65d0ba4e9928d7a46bc88efd6a75a6698eb5c1",
+      "bytes": 11636
+    },
+    "v062/test62.py": {
+      "source": "Jigu_V62_Source_and_Test_Results.zip:test62.py",
+      "sha256": "274ce582e3eb60a63e1f0721b79a0b0ef953548d163217b45da7d6fce13d7504",
+      "bytes": 2774
+    },
+    "v062/README.md": {
+      "source": "Jigu_V62_Source_and_Test_Results.zip:README.md",
+      "sha256": "0491b6cdaef14def64574b2ad14567c59fa934ad685ad2e2bf3db607ca787e0a",
+      "bytes": 3096
+    },
+    "v063/test62.py": {
+      "source": "Jigu_V63_Source_and_Test_Results.zip:test62.py",
+      "sha256": "274ce582e3eb60a63e1f0721b79a0b0ef953548d163217b45da7d6fce13d7504",
+      "bytes": 2774
+    },
+    "v063/test63.py": {
+      "source": "Jigu_V63_Source_and_Test_Results.zip:test63.py",
+      "sha256": "3234243ea87ddb8f669822586b24411eb7661041d9d8190a6ad698f46b742322",
+      "bytes": 1151
+    },
+    "v063/teacher62.py": {
+      "source": "Jigu_V63_Source_and_Test_Results.zip:teacher62.py",
+      "sha256": "f54e0aa1cc59b546fc78638f7f2a4f9fcc5024f1900aa38aa4a408df8f238ad5",
+      "bytes": 8755
+    },
+    "v063/correction_model.py": {
+      "source": "Jigu_V63_Source_and_Test_Results.zip:correction_model.py",
+      "sha256": "7680da00237798c38f9c958f7e65d0ba4e9928d7a46bc88efd6a75a6698eb5c1",
+      "bytes": 11636
+    },
+    "v063/prepare62.py": {
+      "source": "Jigu_V63_Source_and_Test_Results.zip:prepare62.py",
+      "sha256": "2385801849f99c4e78efcd534b8d93f97b86cafce3d1c4db85e1f6ae71187710",
+      "bytes": 4285
+    },
+    "v063/boundary63.py": {
+      "source": "Jigu_V63_Source_and_Test_Results.zip:boundary63.py",
+      "sha256": "b94c33e558f3c9375fd6f8b3278cab155198fec490dc6a750c99abe2739b08ca",
+      "bytes": 7816
+    },
+    "v063/temple_model.py": {
+      "source": "Jigu_V63_Source_and_Test_Results.zip:temple_model.py",
+      "sha256": "f2bdd4c6aaeeb9d27310d281e3519e8bca76b3d12665e966903b9205cbed9e75",
+      "bytes": 9584
+    },
+    "v063/model62.py": {
+      "source": "Jigu_V63_Source_and_Test_Results.zip:model62.py",
+      "sha256": "528d605dbb9f41109f6a2317d835eefc626d237c74b2698a1837da33886e8f33",
+      "bytes": 12422
+    },
+    "v063/README.md": {
+      "source": "Jigu_V63_Source_and_Test_Results.zip:README.md",
+      "sha256": "b2ae890fa167a1aa1964d2500b9f2388175b8d49943b27cde79f46cdfcf0e571",
+      "bytes": 380
+    },
+    "v07/engine.py": {
+      "source": "Jigu_V7_Source_and_Test_Results.zip:engine.py",
+      "sha256": "faef1f50b62e9a0c83ba71e4091fa355eb114aa559f2add14f58733a5aeb4d3b",
+      "bytes": 9850
+    },
+    "v07/pipeline.py": {
+      "source": "Jigu_V7_Source_and_Test_Results.zip:pipeline.py",
+      "sha256": "8948611270687c969694014bea3e132ed445eec6313228efaffc814f875e74fb",
+      "bytes": 8846
+    },
+    "v07/prepare.py": {
+      "source": "Jigu_V7_Source_and_Test_Results.zip:prepare.py",
+      "sha256": "7eeabf7f619e2437d98899f32ae06b0f6b9bd13ec0eac9e7748882234e11096c",
+      "bytes": 6472
+    },
+    "v07/model62.py": {
+      "source": "Jigu_V7_Source_and_Test_Results.zip:model62.py",
+      "sha256": "528d605dbb9f41109f6a2317d835eefc626d237c74b2698a1837da33886e8f33",
+      "bytes": 12422
+    },
+    "v07/temple_model.py": {
+      "source": "Jigu_V7_Source_and_Test_Results.zip:temple_model.py",
+      "sha256": "f2bdd4c6aaeeb9d27310d281e3519e8bca76b3d12665e966903b9205cbed9e75",
+      "bytes": 9584
+    },
+    "v07/teacher62.py": {
+      "source": "Jigu_V7_Source_and_Test_Results.zip:teacher62.py",
+      "sha256": "f54e0aa1cc59b546fc78638f7f2a4f9fcc5024f1900aa38aa4a408df8f238ad5",
+      "bytes": 8755
+    },
+    "v07/correction_model.py": {
+      "source": "Jigu_V7_Source_and_Test_Results.zip:correction_model.py",
+      "sha256": "7680da00237798c38f9c958f7e65d0ba4e9928d7a46bc88efd6a75a6698eb5c1",
+      "bytes": 11636
+    },
+    "v07/boundary63.py": {
+      "source": "Jigu_V7_Source_and_Test_Results.zip:boundary63.py",
+      "sha256": "b94c33e558f3c9375fd6f8b3278cab155198fec490dc6a750c99abe2739b08ca",
+      "bytes": 7816
+    },
+    "v07/test_v7.py": {
+      "source": "Jigu_V7_Source_and_Test_Results.zip:test_v7.py",
+      "sha256": "e1d5152e7fbd9156b48cb75210bc3a1634d9dfd14adccbec0a85581f1c44d92a",
+      "bytes": 1830
+    },
+    "v07/README.md": {
+      "source": "Jigu_V7_Source_and_Test_Results.zip:README.md",
+      "sha256": "d23c77a5d0f715b1f7699e0afcabd0cdd2f1e43fe18cb82845c597cbb689b01f",
+      "bytes": 3053
+    },
+    "v071/code/merchant71.py": {
+      "source": "Jigu_V71_Source_and_Tests.zip:code/merchant71.py",
+      "sha256": "5f38cf0cc4a2d2f4031dcc9d2395f9c67e391675432746646cd00f975c68ef61",
+      "bytes": 2264
+    },
+    "v071/code/teacher62.py": {
+      "source": "Jigu_V71_Source_and_Tests.zip:code/teacher62.py",
+      "sha256": "f54e0aa1cc59b546fc78638f7f2a4f9fcc5024f1900aa38aa4a408df8f238ad5",
+      "bytes": 8755
+    },
+    "v071/code/engine.py": {
+      "source": "Jigu_V71_Source_and_Tests.zip:code/engine.py",
+      "sha256": "faef1f50b62e9a0c83ba71e4091fa355eb114aa559f2add14f58733a5aeb4d3b",
+      "bytes": 9850
+    },
+    "v071/code/temple_model.py": {
+      "source": "Jigu_V71_Source_and_Tests.zip:code/temple_model.py",
+      "sha256": "f2bdd4c6aaeeb9d27310d281e3519e8bca76b3d12665e966903b9205cbed9e75",
+      "bytes": 9584
+    },
+    "v071/code/engine71.py": {
+      "source": "Jigu_V71_Source_and_Tests.zip:code/engine71.py",
+      "sha256": "0a2623ce2b8a7eaf977129d95ccd3584a0f17e2a38ca6cc70920c2ab5c101932",
+      "bytes": 8142
+    },
+    "v071/code/model62.py": {
+      "source": "Jigu_V71_Source_and_Tests.zip:code/model62.py",
+      "sha256": "528d605dbb9f41109f6a2317d835eefc626d237c74b2698a1837da33886e8f33",
+      "bytes": 12422
+    },
+    "v071/code/correction_model.py": {
+      "source": "Jigu_V71_Source_and_Tests.zip:code/correction_model.py",
+      "sha256": "7680da00237798c38f9c958f7e65d0ba4e9928d7a46bc88efd6a75a6698eb5c1",
+      "bytes": 11636
+    },
+    "v071/code/pipeline.py": {
+      "source": "Jigu_V71_Source_and_Tests.zip:code/pipeline.py",
+      "sha256": "8948611270687c969694014bea3e132ed445eec6313228efaffc814f875e74fb",
+      "bytes": 8846
+    },
+    "v071/code/test_v7.py": {
+      "source": "Jigu_V71_Source_and_Tests.zip:code/test_v7.py",
+      "sha256": "e1d5152e7fbd9156b48cb75210bc3a1634d9dfd14adccbec0a85581f1c44d92a",
+      "bytes": 1830
+    },
+    "v071/code/test_v71.py": {
+      "source": "Jigu_V71_Source_and_Tests.zip:code/test_v71.py",
+      "sha256": "a0259fdafd9bab2edc4b2f131cb2ab162cf461b0351b0e7e01a31f10380a0861",
+      "bytes": 2579
+    },
+    "v071/code/pipeline71.py": {
+      "source": "Jigu_V71_Source_and_Tests.zip:code/pipeline71.py",
+      "sha256": "cf95a384cbdae0481c392794203746665a467b9af9954702b64b29de05530984",
+      "bytes": 5605
+    },
+    "v071/code/boundary63.py": {
+      "source": "Jigu_V71_Source_and_Tests.zip:code/boundary63.py",
+      "sha256": "b94c33e558f3c9375fd6f8b3278cab155198fec490dc6a750c99abe2739b08ca",
+      "bytes": 7816
+    },
+    "v071/README_V71.md": {
+      "source": "Jigu_V71_Source_and_Tests.zip:README_V71.md",
+      "sha256": "80630de80a095dcea25f12f8651cee58971603de0bb8b5425304059552f8057e",
+      "bytes": 2927
+    },
+    "v072/README.md": {
+      "source": "Jigu_V72_Inputs.zip:README.md",
+      "sha256": "ee86e7e47f55ec8fee940024703d8531ce19f39cdf791a7101ce0d86dcf90128",
+      "bytes": 2601
+    },
+    "v072/code/landmarks72.py": {
+      "source": "Jigu_V72_Inputs.zip:code/landmarks72.py",
+      "sha256": "89a247a7dbd8fd4e31c9d7ac22fd38bb306512c3703da81560c47a4db408e752",
+      "bytes": 9643
+    },
+    "v072/code/test_v72.py": {
+      "source": "Jigu_V72_Inputs.zip:code/test_v72.py",
+      "sha256": "bee744989bc3358090b1a7469f69be1f5418b02064c2c9e3e373a2f316752e27",
+      "bytes": 2848
+    },
+    "v072/code/run72.py": {
+      "source": "Jigu_V72_Inputs.zip:code/run72.py",
+      "sha256": "591824278133941f217f07dc14f9de984f0943e5a4abe6316c44a9ababf5d6c4",
+      "bytes": 7189
+    },
+    "v072/code/engine.py": {
+      "source": "Jigu_V72_Inputs.zip:code/engine.py",
+      "sha256": "faef1f50b62e9a0c83ba71e4091fa355eb114aa559f2add14f58733a5aeb4d3b",
+      "bytes": 9850
+    },
+    "v073/README.md": {
+      "source": "Jigu_V73_Inputs.zip:README.md",
+      "sha256": "ee86e7e47f55ec8fee940024703d8531ce19f39cdf791a7101ce0d86dcf90128",
+      "bytes": 2601
+    },
+    "v073/code/landmarks72.py": {
+      "source": "Jigu_V73_Inputs.zip:code/landmarks72.py",
+      "sha256": "89a247a7dbd8fd4e31c9d7ac22fd38bb306512c3703da81560c47a4db408e752",
+      "bytes": 9643
+    },
+    "v073/code/test_v72.py": {
+      "source": "Jigu_V73_Inputs.zip:code/test_v72.py",
+      "sha256": "bee744989bc3358090b1a7469f69be1f5418b02064c2c9e3e373a2f316752e27",
+      "bytes": 2848
+    },
+    "v073/code/run73.py": {
+      "source": "Jigu_V73_Inputs.zip:code/run73.py",
+      "sha256": "6cc12f67ee4fcda51b3807b19bc32e2621daeabab5d1b6a5b85c97cfefa75906",
+      "bytes": 6214
+    },
+    "v073/code/solver73.py": {
+      "source": "Jigu_V73_Inputs.zip:code/solver73.py",
+      "sha256": "7ad12c47ef199c8fe63418a52a2e0610c7266c9ac2d27cc7808262af8438715e",
+      "bytes": 9515
+    },
+    "v073/code/run72.py": {
+      "source": "Jigu_V73_Inputs.zip:code/run72.py",
+      "sha256": "591824278133941f217f07dc14f9de984f0943e5a4abe6316c44a9ababf5d6c4",
+      "bytes": 7189
+    },
+    "v073/code/README.md": {
+      "source": "Jigu_V73_Inputs.zip:code/README.md",
+      "sha256": "573e2a1a5e573b2267440fc4d4c9da1a564250ff6a5f10ac159f01f9e5b4901f",
+      "bytes": 3123
+    },
+    "v073/code/engine.py": {
+      "source": "Jigu_V73_Inputs.zip:code/engine.py",
+      "sha256": "faef1f50b62e9a0c83ba71e4091fa355eb114aa559f2add14f58733a5aeb4d3b",
+      "bytes": 9850
+    },
+    "v073/code/test_solver73.py": {
+      "source": "Jigu_V73_Inputs.zip:code/test_solver73.py",
+      "sha256": "4cc0d90b3b6a42b045846ced313bfc0745bbe9bc9029c4d249e4ae58bf26e8d5",
+      "bytes": 3635
+    },
+    "v074/README.md": {
+      "source": "Jigu_V74_Inputs.zip:README.md",
+      "sha256": "ee86e7e47f55ec8fee940024703d8531ce19f39cdf791a7101ce0d86dcf90128",
+      "bytes": 2601
+    },
+    "v074/README_V74.md": {
+      "source": "Jigu_V74_Inputs.zip:README_V74.md",
+      "sha256": "5724c06895dc1d46d7441ec55676d2dff77d3b1707e7cd2a47a6cdd114a3d64c",
+      "bytes": 1472
+    },
+    "v074/code/README.md": {
+      "source": "Jigu_V74_Inputs.zip:code/README.md",
+      "sha256": "573e2a1a5e573b2267440fc4d4c9da1a564250ff6a5f10ac159f01f9e5b4901f",
+      "bytes": 3123
+    },
+    "v074/code/engine.py": {
+      "source": "Jigu_V74_Inputs.zip:code/engine.py",
+      "sha256": "faef1f50b62e9a0c83ba71e4091fa355eb114aa559f2add14f58733a5aeb4d3b",
+      "bytes": 9850
+    },
+    "v074/code/landmarks72.py": {
+      "source": "Jigu_V74_Inputs.zip:code/landmarks72.py",
+      "sha256": "89a247a7dbd8fd4e31c9d7ac22fd38bb306512c3703da81560c47a4db408e752",
+      "bytes": 9643
+    },
+    "v074/code/mesh74.py": {
+      "source": "Jigu_V74_Inputs.zip:code/mesh74.py",
+      "sha256": "cbad8d5ecce626ccca648b6e7fd0aeb7bd099761b5a29b20add8b924f258f958",
+      "bytes": 11970
+    },
+    "v074/code/run72.py": {
+      "source": "Jigu_V74_Inputs.zip:code/run72.py",
+      "sha256": "591824278133941f217f07dc14f9de984f0943e5a4abe6316c44a9ababf5d6c4",
+      "bytes": 7189
+    },
+    "v074/code/run73.py": {
+      "source": "Jigu_V74_Inputs.zip:code/run73.py",
+      "sha256": "6cc12f67ee4fcda51b3807b19bc32e2621daeabab5d1b6a5b85c97cfefa75906",
+      "bytes": 6214
+    },
+    "v074/code/run74.py": {
+      "source": "Jigu_V74_Inputs.zip:code/run74.py",
+      "sha256": "542d38a51d4dc0fa4c8d34fe41413a99889217939decdbb37b4129dbeeebb443",
+      "bytes": 4417
+    },
+    "v074/code/solver73.py": {
+      "source": "Jigu_V74_Inputs.zip:code/solver73.py",
+      "sha256": "7ad12c47ef199c8fe63418a52a2e0610c7266c9ac2d27cc7808262af8438715e",
+      "bytes": 9515
+    },
+    "v074/code/test_mesh74.py": {
+      "source": "Jigu_V74_Inputs.zip:code/test_mesh74.py",
+      "sha256": "fb45e7dd5def3964881910239447417af70c058e4dc6c14437403dea3012f0e9",
+      "bytes": 2449
+    },
+    "v074/code/test_solver73.py": {
+      "source": "Jigu_V74_Inputs.zip:code/test_solver73.py",
+      "sha256": "4cc0d90b3b6a42b045846ced313bfc0745bbe9bc9029c4d249e4ae58bf26e8d5",
+      "bytes": 3635
+    },
+    "v074/code/test_v72.py": {
+      "source": "Jigu_V74_Inputs.zip:code/test_v72.py",
+      "sha256": "bee744989bc3358090b1a7469f69be1f5418b02064c2c9e3e373a2f316752e27",
+      "bytes": 2848
+    },
+    "v075/README.md": {
+      "source": "Jigu_V75_Inputs.zip:README.md",
+      "sha256": "ee86e7e47f55ec8fee940024703d8531ce19f39cdf791a7101ce0d86dcf90128",
+      "bytes": 2601
+    },
+    "v075/README_V74.md": {
+      "source": "Jigu_V75_Inputs.zip:README_V74.md",
+      "sha256": "5724c06895dc1d46d7441ec55676d2dff77d3b1707e7cd2a47a6cdd114a3d64c",
+      "bytes": 1472
+    },
+    "v075/README_V75.md": {
+      "source": "Jigu_V75_Inputs.zip:README_V75.md",
+      "sha256": "ec342fe761fa19fe029ab1f89b0b36fe8132e0af5f9166bc3516e6f61d14c9ca",
+      "bytes": 3348
+    },
+    "v075/code/README.md": {
+      "source": "Jigu_V75_Inputs.zip:code/README.md",
+      "sha256": "573e2a1a5e573b2267440fc4d4c9da1a564250ff6a5f10ac159f01f9e5b4901f",
+      "bytes": 3123
+    },
+    "v075/code/contour75.py": {
+      "source": "Jigu_V75_Inputs.zip:code/contour75.py",
+      "sha256": "a23956e8b02e505cbf1e982d9735678ef1a79baa47ef1c99c0c6ad3ca3b20c25",
+      "bytes": 5563
+    },
+    "v075/code/engine.py": {
+      "source": "Jigu_V75_Inputs.zip:code/engine.py",
+      "sha256": "faef1f50b62e9a0c83ba71e4091fa355eb114aa559f2add14f58733a5aeb4d3b",
+      "bytes": 9850
+    },
+    "v075/code/landmarks72.py": {
+      "source": "Jigu_V75_Inputs.zip:code/landmarks72.py",
+      "sha256": "89a247a7dbd8fd4e31c9d7ac22fd38bb306512c3703da81560c47a4db408e752",
+      "bytes": 9643
+    },
+    "v075/code/mesh74.py": {
+      "source": "Jigu_V75_Inputs.zip:code/mesh74.py",
+      "sha256": "cbad8d5ecce626ccca648b6e7fd0aeb7bd099761b5a29b20add8b924f258f958",
+      "bytes": 11970
+    },
+    "v075/code/run72.py": {
+      "source": "Jigu_V75_Inputs.zip:code/run72.py",
+      "sha256": "591824278133941f217f07dc14f9de984f0943e5a4abe6316c44a9ababf5d6c4",
+      "bytes": 7189
+    },
+    "v075/code/run73.py": {
+      "source": "Jigu_V75_Inputs.zip:code/run73.py",
+      "sha256": "6cc12f67ee4fcda51b3807b19bc32e2621daeabab5d1b6a5b85c97cfefa75906",
+      "bytes": 6214
+    },
+    "v075/code/run74.py": {
+      "source": "Jigu_V75_Inputs.zip:code/run74.py",
+      "sha256": "542d38a51d4dc0fa4c8d34fe41413a99889217939decdbb37b4129dbeeebb443",
+      "bytes": 4417
+    },
+    "v075/code/run75.py": {
+      "source": "Jigu_V75_Inputs.zip:code/run75.py",
+      "sha256": "e23865f6b395992398f8fc2d672a3545cfd707e7ef65881d88e81f357cb0d3bd",
+      "bytes": 8198
+    },
+    "v075/code/solver73.py": {
+      "source": "Jigu_V75_Inputs.zip:code/solver73.py",
+      "sha256": "7ad12c47ef199c8fe63418a52a2e0610c7266c9ac2d27cc7808262af8438715e",
+      "bytes": 9515
+    },
+    "v075/code/test_contour75.py": {
+      "source": "Jigu_V75_Inputs.zip:code/test_contour75.py",
+      "sha256": "33411538fa1acbd36ddbd65a9fd5305951f571436a054ec84f919b654f5f128b",
+      "bytes": 2661
+    },
+    "v075/code/test_mesh74.py": {
+      "source": "Jigu_V75_Inputs.zip:code/test_mesh74.py",
+      "sha256": "fb45e7dd5def3964881910239447417af70c058e4dc6c14437403dea3012f0e9",
+      "bytes": 2449
+    },
+    "v075/code/test_solver73.py": {
+      "source": "Jigu_V75_Inputs.zip:code/test_solver73.py",
+      "sha256": "4cc0d90b3b6a42b045846ced313bfc0745bbe9bc9029c4d249e4ae58bf26e8d5",
+      "bytes": 3635
+    },
+    "v075/code/test_v72.py": {
+      "source": "Jigu_V75_Inputs.zip:code/test_v72.py",
+      "sha256": "bee744989bc3358090b1a7469f69be1f5418b02064c2c9e3e373a2f316752e27",
+      "bytes": 2848
+    },
+    "v075/code/validate75.py": {
+      "source": "Jigu_V75_Inputs.zip:code/validate75.py",
+      "sha256": "eac9b680b97afb8845e4be62f2389a64632c57b6178ec1e7a92beb811689b999",
+      "bytes": 1602
+    },
+    "v075/code/validate_gltf.cjs": {
+      "source": "Jigu_V75_Inputs.zip:code/validate_gltf.cjs",
+      "sha256": "8f24d89b2adfaa0a3443d0fd305fa36ab3deadd13d3cf8c2cf81b900de5236d5",
+      "bytes": 467
+    },
+    "v076/README_V76.md": {
+      "source": "Jigu_V76_Inputs.zip:README_V76.md",
+      "sha256": "08416465f68683f9bddd01e55f0a545c05a9c9a6153c420fd08e4d8237e8af03",
+      "bytes": 1373
+    },
+    "v076/code/mesh76.py": {
+      "source": "Jigu_V76_Inputs.zip:code/mesh76.py",
+      "sha256": "155a0de35a8d83c14f908eb3dceeaa35c78af8c5640135a6bb5dcafd36404b67",
+      "bytes": 11788
+    },
+    "v076/code/run76.py": {
+      "source": "Jigu_V76_Inputs.zip:code/run76.py",
+      "sha256": "0bbb73a954e471df39b03df3c63e0d213570e9b0eba26c352c61d8d840d979ee",
+      "bytes": 3249
+    },
+    "v076/code/test_mesh76.py": {
+      "source": "Jigu_V76_Inputs.zip:code/test_mesh76.py",
+      "sha256": "0cd6fe71eadf698d5a8d6a88c0ca9c0f6297b092cf2ac886fde78d5068204e8c",
+      "bytes": 2274
+    },
+    "v076/code/preview76.py": {
+      "source": "Jigu_V76_Inputs.zip:code/preview76.py",
+      "sha256": "57d8bd2da1c2a5bf19c66a3cb14554388a98be5bc0ebb863ee5578fc7da4b864",
+      "bytes": 1930
+    },
+    "v076/code/mesh74.py": {
+      "source": "Jigu_V76_Inputs.zip:code/mesh74.py",
+      "sha256": "cbad8d5ecce626ccca648b6e7fd0aeb7bd099761b5a29b20add8b924f258f958",
+      "bytes": 11970
+    },
+    "v076/code/solver73.py": {
+      "source": "Jigu_V76_Inputs.zip:code/solver73.py",
+      "sha256": "7ad12c47ef199c8fe63418a52a2e0610c7266c9ac2d27cc7808262af8438715e",
+      "bytes": 9515
+    },
+    "v076/code/validate75.py": {
+      "source": "Jigu_V76_Inputs.zip:code/validate75.py",
+      "sha256": "eac9b680b97afb8845e4be62f2389a64632c57b6178ec1e7a92beb811689b999",
+      "bytes": 1602
+    },
+    "v076/code/validate_gltf.cjs": {
+      "source": "Jigu_V76_Inputs.zip:code/validate_gltf.cjs",
+      "sha256": "8f24d89b2adfaa0a3443d0fd305fa36ab3deadd13d3cf8c2cf81b900de5236d5",
+      "bytes": 467
+    },
+    "v077/README_V77.md": {
+      "source": "Jigu_V77_Inputs.zip:README_V77.md",
+      "sha256": "c35f4baa9207e2f5f7778cf708561fddc231bc07acbe4c7f20e3c16813604c9f",
+      "bytes": 701
+    },
+    "v077/code/validate75.py": {
+      "source": "Jigu_V77_Inputs.zip:code/validate75.py",
+      "sha256": "eac9b680b97afb8845e4be62f2389a64632c57b6178ec1e7a92beb811689b999",
+      "bytes": 1602
+    },
+    "v077/code/run76.py": {
+      "source": "Jigu_V77_Inputs.zip:code/run76.py",
+      "sha256": "0bbb73a954e471df39b03df3c63e0d213570e9b0eba26c352c61d8d840d979ee",
+      "bytes": 3249
+    },
+    "v077/code/browser_test.py": {
+      "source": "Jigu_V77_Inputs.zip:code/browser_test.py",
+      "sha256": "e1175f5103911b59a7b8ef52acb12d078739f0b524912dad19832f8f7324c83e",
+      "bytes": 1904
+    },
+    "v077/code/fetch_references.py": {
+      "source": "Jigu_V77_Inputs.zip:code/fetch_references.py",
+      "sha256": "0b8a59bfdcb0b3b5d553d8c8aa359dfdd1add1c441d82a421d51a3484934d908",
+      "bytes": 1037
+    },
+    "v077/code/mesh76.py": {
+      "source": "Jigu_V77_Inputs.zip:code/mesh76.py",
+      "sha256": "155a0de35a8d83c14f908eb3dceeaa35c78af8c5640135a6bb5dcafd36404b67",
+      "bytes": 11788
+    },
+    "v077/code/make_viewer.py": {
+      "source": "Jigu_V77_Inputs.zip:code/make_viewer.py",
+      "sha256": "ae89f5da46587aa241fce481f1457c6bfba6c7c8e64dfb8455170ee620b315ea",
+      "bytes": 227
+    },
+    "v077/code/test_mesh77.py": {
+      "source": "Jigu_V77_Inputs.zip:code/test_mesh77.py",
+      "sha256": "76ed07dabe74e6a3415f8540d02803db86464e667f78c8342f1159dd720c4995",
+      "bytes": 1573
+    },
+    "v077/code/mesh74.py": {
+      "source": "Jigu_V77_Inputs.zip:code/mesh74.py",
+      "sha256": "cbad8d5ecce626ccca648b6e7fd0aeb7bd099761b5a29b20add8b924f258f958",
+      "bytes": 11970
+    },
+    "v077/code/mesh77.py": {
+      "source": "Jigu_V77_Inputs.zip:code/mesh77.py",
+      "sha256": "85155aaf8eee5ed9c327a7ca1713f052c1bfc1e4e86eebb2aad60c4aab8ab06c",
+      "bytes": 6529
+    },
+    "v077/code/solver73.py": {
+      "source": "Jigu_V77_Inputs.zip:code/solver73.py",
+      "sha256": "7ad12c47ef199c8fe63418a52a2e0610c7266c9ac2d27cc7808262af8438715e",
+      "bytes": 9515
+    },
+    "v077/code/viewer_template.html": {
+      "source": "Jigu_V77_Inputs.zip:code/viewer_template.html",
+      "sha256": "9fe13ea36218e187ec10827eeaeaeebe29f83788edfc262e50edc3d9ff5d66da",
+      "bytes": 13537
+    },
+    "v078/README_V77.md": {
+      "source": "Jigu_V78_Inputs.zip:README_V77.md",
+      "sha256": "c35f4baa9207e2f5f7778cf708561fddc231bc07acbe4c7f20e3c16813604c9f",
+      "bytes": 701
+    },
+    "v078/README_V78.md": {
+      "source": "Jigu_V78_Inputs.zip:README_V78.md",
+      "sha256": "75aa02cbca4f4f4f04fec37a28d132aa987ef61b5f717b501f19ffd389f8bcf4",
+      "bytes": 2319
+    },
+    "v078/code/mesh76.py": {
+      "source": "Jigu_V78_Inputs.zip:code/mesh76.py",
+      "sha256": "155a0de35a8d83c14f908eb3dceeaa35c78af8c5640135a6bb5dcafd36404b67",
+      "bytes": 11788
+    },
+    "v078/code/auto78.js": {
+      "source": "Jigu_V78_Inputs.zip:code/auto78.js",
+      "sha256": "5477b5b9d8d75ffe11e1a8b1dabf578d8f98e516865e52460061feceb1c42d07",
+      "bytes": 5334
+    },
+    "v078/code/browser_test78.py": {
+      "source": "Jigu_V78_Inputs.zip:code/browser_test78.py",
+      "sha256": "d55794a4053905f79cbe9b810115e39d465afdb48b0c4b29d3f5acbd03d1c9c5",
+      "bytes": 2662
+    },
+    "v078/code/run76.py": {
+      "source": "Jigu_V78_Inputs.zip:code/run76.py",
+      "sha256": "0bbb73a954e471df39b03df3c63e0d213570e9b0eba26c352c61d8d840d979ee",
+      "bytes": 3249
+    },
+    "v078/code/mesh77.py": {
+      "source": "Jigu_V78_Inputs.zip:code/mesh77.py",
+      "sha256": "85155aaf8eee5ed9c327a7ca1713f052c1bfc1e4e86eebb2aad60c4aab8ab06c",
+      "bytes": 6529
+    },
+    "v078/code/make_viewer.py": {
+      "source": "Jigu_V78_Inputs.zip:code/make_viewer.py",
+      "sha256": "ae89f5da46587aa241fce481f1457c6bfba6c7c8e64dfb8455170ee620b315ea",
+      "bytes": 227
+    },
+    "v078/code/fetch_references.py": {
+      "source": "Jigu_V78_Inputs.zip:code/fetch_references.py",
+      "sha256": "0b8a59bfdcb0b3b5d553d8c8aa359dfdd1add1c441d82a421d51a3484934d908",
+      "bytes": 1037
+    },
+    "v078/code/solver73.py": {
+      "source": "Jigu_V78_Inputs.zip:code/solver73.py",
+      "sha256": "7ad12c47ef199c8fe63418a52a2e0610c7266c9ac2d27cc7808262af8438715e",
+      "bytes": 9515
+    },
+    "v078/code/make_viewer78.py": {
+      "source": "Jigu_V78_Inputs.zip:code/make_viewer78.py",
+      "sha256": "7a04fd555ec98292c9ccf3d8725bd0346968f175514f488358bc3e7a94424025",
+      "bytes": 1454
+    },
+    "v078/code/mesh74.py": {
+      "source": "Jigu_V78_Inputs.zip:code/mesh74.py",
+      "sha256": "cbad8d5ecce626ccca648b6e7fd0aeb7bd099761b5a29b20add8b924f258f958",
+      "bytes": 11970
+    },
+    "v078/code/validate75.py": {
+      "source": "Jigu_V78_Inputs.zip:code/validate75.py",
+      "sha256": "eac9b680b97afb8845e4be62f2389a64632c57b6178ec1e7a92beb811689b999",
+      "bytes": 1602
+    },
+    "v078/code/viewer_template.html": {
+      "source": "Jigu_V78_Inputs.zip:code/viewer_template.html",
+      "sha256": "9fe13ea36218e187ec10827eeaeaeebe29f83788edfc262e50edc3d9ff5d66da",
+      "bytes": 13537
+    },
+    "v078/code/reconstruct78.py": {
+      "source": "Jigu_V78_Inputs.zip:code/reconstruct78.py",
+      "sha256": "8b43635ebfc21b04d6ded346dc1f7d72136389a33afc3ffd0a3aed15cbc516a3",
+      "bytes": 11028
+    },
+    "v078/code/test_mesh77.py": {
+      "source": "Jigu_V78_Inputs.zip:code/test_mesh77.py",
+      "sha256": "76ed07dabe74e6a3415f8540d02803db86464e667f78c8342f1159dd720c4995",
+      "bytes": 1573
+    },
+    "v078/code/browser_test.py": {
+      "source": "Jigu_V78_Inputs.zip:code/browser_test.py",
+      "sha256": "e1175f5103911b59a7b8ef52acb12d078739f0b524912dad19832f8f7324c83e",
+      "bytes": 1904
+    },
+    "v078/code/test78.py": {
+      "source": "Jigu_V78_Inputs.zip:code/test78.py",
+      "sha256": "b5e974e20ea7f6e44e45843d5bd3c5f2786d5771e372e587750bec1c5f7f71d0",
+      "bytes": 2014
+    },
+    "v079/README.md": {
+      "source": "Jigu_V79_Face_Tracking_Integration.zip:README.md",
+      "sha256": "a8e811bc81b7ccf70ffb3c78c39feda1e56d9303aa498993dbba72ecbe3455e0",
+      "bytes": 6135
+    },
+    "v079/app.mjs": {
+      "source": "Jigu_V79_Face_Tracking_Integration.zip:app.mjs",
+      "sha256": "cf590913b4e5cf86004d69658a9a7a49eab83bc55a5af48bba366022e2307d43",
+      "bytes": 8730
+    },
+    "v079/fit.mjs": {
+      "source": "Jigu_V79_Face_Tracking_Integration.zip:fit.mjs",
+      "sha256": "37eb863dbf4a8f943985df30e2ab2707e8aefe156b50345d3c4ee55d0bc163bf",
+      "bytes": 3569
+    },
+    "v079/index.html": {
+      "source": "Jigu_V79_Face_Tracking_Integration.zip:index.html",
+      "sha256": "a201acba7300039d49f63cace2ac4d11acd7b70b41bfb72e5f8b115d127346cd",
+      "bytes": 1884
+    },
+    "v079/style.css": {
+      "source": "Jigu_V79_Face_Tracking_Integration.zip:style.css",
+      "sha256": "8ab571d8f09c4a578232825317f329b22b34615ce152bfef87980be8d85b6f3d",
+      "bytes": 1528
+    },
+    "v079/tests/fit.test.mjs": {
+      "source": "Jigu_V79_Face_Tracking_Integration.zip:tests/fit.test.mjs",
+      "sha256": "789c7b09203273948d35fb2f12c0b59ed2117eda2994127b8b8ca7144914e84e",
+      "bytes": 3906
+    },
+    "v079/tools/browser_smoke.py": {
+      "source": "Jigu_V79_Face_Tracking_Integration.zip:tools/browser_smoke.py",
+      "sha256": "fad7470f08e440ce613509960acc394f533d84f1bf3d9c41a3da39863e045fe3",
+      "bytes": 1911
+    },
+    "v079/tools/standardize.py": {
+      "source": "Jigu_V79_Face_Tracking_Integration.zip:tools/standardize.py",
+      "sha256": "c216f283e90fd890002980f1a4c200185216f8abc29b62de4dca49db6244ae5f",
+      "bytes": 2344
+    },
+    "v0791/README.md": {
+      "source": "Jigu_V791_Tracking_Stabilization.zip:README.md",
+      "sha256": "fdc2b1f3681432a48bf36c2b1484f9893cb3f851ae95bfc604cf186a5360afdf",
+      "bytes": 4368
+    },
+    "v0791/README_V79.md": {
+      "source": "Jigu_V791_Tracking_Stabilization.zip:README_V79.md",
+      "sha256": "a8e811bc81b7ccf70ffb3c78c39feda1e56d9303aa498993dbba72ecbe3455e0",
+      "bytes": 6135
+    },
+    "v0791/START_JIGU.bat": {
+      "source": "Jigu_V791_Tracking_Stabilization.zip:START_JIGU.bat",
+      "sha256": "9e5b92e92e811838449ceb867206e3d4be441a75b75dc8c7490cab6e14b4f050",
+      "bytes": 148
+    },
+    "v0791/app.mjs": {
+      "source": "Jigu_V791_Tracking_Stabilization.zip:app.mjs",
+      "sha256": "03aeecb6db0319e7bd30849ebc28d376393a9aefb2a4889cd32009e4ec9e7d1f",
+      "bytes": 10783
+    },
+    "v0791/fit.mjs": {
+      "source": "Jigu_V791_Tracking_Stabilization.zip:fit.mjs",
+      "sha256": "37eb863dbf4a8f943985df30e2ab2707e8aefe156b50345d3c4ee55d0bc163bf",
+      "bytes": 3569
+    },
+    "v0791/index.html": {
+      "source": "Jigu_V791_Tracking_Stabilization.zip:index.html",
+      "sha256": "6f3286a097113d8b6dbae00af10e4dc97082789be0662d9e78ab2396f33bb7ec",
+      "bytes": 2562
+    },
+    "v0791/metrics.mjs": {
+      "source": "Jigu_V791_Tracking_Stabilization.zip:metrics.mjs",
+      "sha256": "b90351c6312a3cb7ce34092b3c4ff47e4834e61c0cb0b221dee095d1eb87d095",
+      "bytes": 2040
+    },
+    "v0791/stabilize.mjs": {
+      "source": "Jigu_V791_Tracking_Stabilization.zip:stabilize.mjs",
+      "sha256": "c124c948e488b3629e6a3ad71c2b50137e968e62a5cffed2597d38d2fd1162d1",
+      "bytes": 6211
+    },
+    "v0791/style.css": {
+      "source": "Jigu_V791_Tracking_Stabilization.zip:style.css",
+      "sha256": "8ab571d8f09c4a578232825317f329b22b34615ce152bfef87980be8d85b6f3d",
+      "bytes": 1528
+    },
+    "v0791/tests/benchmark.mjs": {
+      "source": "Jigu_V791_Tracking_Stabilization.zip:tests/benchmark.mjs",
+      "sha256": "1924379fb90ab8da66337f03dc0e9261d251cf2c04e042a460b86a1a28348fc9",
+      "bytes": 3096
+    },
+    "v0791/tests/fit.test.mjs": {
+      "source": "Jigu_V791_Tracking_Stabilization.zip:tests/fit.test.mjs",
+      "sha256": "789c7b09203273948d35fb2f12c0b59ed2117eda2994127b8b8ca7144914e84e",
+      "bytes": 3906
+    },
+    "v0791/tests/stability.test.mjs": {
+      "source": "Jigu_V791_Tracking_Stabilization.zip:tests/stability.test.mjs",
+      "sha256": "bcc599f23d25d3e6a14dc425fb3772c3809cf95c42627a2b403bfd3e73bcbfd5",
+      "bytes": 3440
+    },
+    "v0791/tools/browser_smoke.py": {
+      "source": "Jigu_V791_Tracking_Stabilization.zip:tools/browser_smoke.py",
+      "sha256": "fad7470f08e440ce613509960acc394f533d84f1bf3d9c41a3da39863e045fe3",
+      "bytes": 1911
+    },
+    "v0791/tools/standardize.py": {
+      "source": "Jigu_V791_Tracking_Stabilization.zip:tools/standardize.py",
+      "sha256": "c216f283e90fd890002980f1a4c200185216f8abc29b62de4dca49db6244ae5f",
+      "bytes": 2344
+    },
+    "v0792/README.md": {
+      "source": "Jigu_V792_Paired_Tracking_Engine.zip:README.md",
+      "sha256": "1d35e7ee6cf5994a7a059764ccea0149d27f04238940e454b2b3fbe03523862b",
+      "bytes": 5717
+    },
+    "v0792/README_V79.md": {
+      "source": "Jigu_V792_Paired_Tracking_Engine.zip:README_V79.md",
+      "sha256": "a8e811bc81b7ccf70ffb3c78c39feda1e56d9303aa498993dbba72ecbe3455e0",
+      "bytes": 6135
+    },
+    "v0792/README_V791.md": {
+      "source": "Jigu_V792_Paired_Tracking_Engine.zip:README_V791.md",
+      "sha256": "fdc2b1f3681432a48bf36c2b1484f9893cb3f851ae95bfc604cf186a5360afdf",
+      "bytes": 4368
+    },
+    "v0792/START_JIGU.bat": {
+      "source": "Jigu_V792_Paired_Tracking_Engine.zip:START_JIGU.bat",
+      "sha256": "9e5b92e92e811838449ceb867206e3d4be441a75b75dc8c7490cab6e14b4f050",
+      "bytes": 148
+    },
+    "v0792/app.mjs": {
+      "source": "Jigu_V792_Paired_Tracking_Engine.zip:app.mjs",
+      "sha256": "303db757caea95563a3c77bb7ad540beb2b6592fd62ef92ef1a719139b191466",
+      "bytes": 14455
+    },
+    "v0792/fit.mjs": {
+      "source": "Jigu_V792_Paired_Tracking_Engine.zip:fit.mjs",
+      "sha256": "37eb863dbf4a8f943985df30e2ab2707e8aefe156b50345d3c4ee55d0bc163bf",
+      "bytes": 3569
+    },
+    "v0792/index.html": {
+      "source": "Jigu_V792_Paired_Tracking_Engine.zip:index.html",
+      "sha256": "2884919f1653b3e44fb93609f7d64a5290c95ebb063dc2b5224d1f14046ef57c",
+      "bytes": 3041
+    },
+    "v0792/metrics.mjs": {
+      "source": "Jigu_V792_Paired_Tracking_Engine.zip:metrics.mjs",
+      "sha256": "b90351c6312a3cb7ce34092b3c4ff47e4834e61c0cb0b221dee095d1eb87d095",
+      "bytes": 2040
+    },
+    "v0792/paired792.mjs": {
+      "source": "Jigu_V792_Paired_Tracking_Engine.zip:paired792.mjs",
+      "sha256": "ff8ed1c8569cefd307c5a7e46c63b03b0c8481e6f3b52ff0b9c01f756617b542",
+      "bytes": 6396
+    },
+    "v0792/stabilize.mjs": {
+      "source": "Jigu_V792_Paired_Tracking_Engine.zip:stabilize.mjs",
+      "sha256": "c124c948e488b3629e6a3ad71c2b50137e968e62a5cffed2597d38d2fd1162d1",
+      "bytes": 6211
+    },
+    "v0792/style.css": {
+      "source": "Jigu_V792_Paired_Tracking_Engine.zip:style.css",
+      "sha256": "f0ef485dc902c967b84444d022bdf25552eeb84a1a56db63d3c269132761c649",
+      "bytes": 1938
+    },
+    "v0792/tests/benchmark.mjs": {
+      "source": "Jigu_V792_Paired_Tracking_Engine.zip:tests/benchmark.mjs",
+      "sha256": "1924379fb90ab8da66337f03dc0e9261d251cf2c04e042a460b86a1a28348fc9",
+      "bytes": 3096
+    },
+    "v0792/tests/benchmark792.mjs": {
+      "source": "Jigu_V792_Paired_Tracking_Engine.zip:tests/benchmark792.mjs",
+      "sha256": "83d4377bc99fa4d5ca04b6a7fb63e89ebfb6ab546fc68696910d28d2cedbdd05",
+      "bytes": 3225
+    },
+    "v0792/tests/fit.test.mjs": {
+      "source": "Jigu_V792_Paired_Tracking_Engine.zip:tests/fit.test.mjs",
+      "sha256": "789c7b09203273948d35fb2f12c0b59ed2117eda2994127b8b8ca7144914e84e",
+      "bytes": 3906
+    },
+    "v0792/tests/paired792.test.mjs": {
+      "source": "Jigu_V792_Paired_Tracking_Engine.zip:tests/paired792.test.mjs",
+      "sha256": "95f7e72181ea977481b07faff63dd2ed0beb6603b15fe16a0b3bb8087619668d",
+      "bytes": 5040
+    },
+    "v0792/tests/stability.test.mjs": {
+      "source": "Jigu_V792_Paired_Tracking_Engine.zip:tests/stability.test.mjs",
+      "sha256": "bcc599f23d25d3e6a14dc425fb3772c3809cf95c42627a2b403bfd3e73bcbfd5",
+      "bytes": 3440
+    },
+    "v0792/tools/browser_smoke.py": {
+      "source": "Jigu_V792_Paired_Tracking_Engine.zip:tools/browser_smoke.py",
+      "sha256": "fad7470f08e440ce613509960acc394f533d84f1bf3d9c41a3da39863e045fe3",
+      "bytes": 1911
+    },
+    "v0792/tools/standardize.py": {
+      "source": "Jigu_V792_Paired_Tracking_Engine.zip:tools/standardize.py",
+      "sha256": "c216f283e90fd890002980f1a4c200185216f8abc29b62de4dca49db6244ae5f",
+      "bytes": 2344
+    },
+    "v0792/tracking792.mjs": {
+      "source": "Jigu_V792_Paired_Tracking_Engine.zip:tracking792.mjs",
+      "sha256": "542ee26afaa3b3aa458fc76c80ce9190252cb188a88f75098515ea93498503ea",
+      "bytes": 2902
+    },
+    "v07921/README.md": {
+      "source": "Jigu_V7921_Benchmark_Button_Fix.zip:README.md",
+      "sha256": "a6988a5b034708d5e3a9d5448c02c7359746a92c964ac53b304c6ad685b70bb3",
+      "bytes": 6364
+    },
+    "v07921/README_V79.md": {
+      "source": "Jigu_V7921_Benchmark_Button_Fix.zip:README_V79.md",
+      "sha256": "a8e811bc81b7ccf70ffb3c78c39feda1e56d9303aa498993dbba72ecbe3455e0",
+      "bytes": 6135
+    },
+    "v07921/README_V791.md": {
+      "source": "Jigu_V7921_Benchmark_Button_Fix.zip:README_V791.md",
+      "sha256": "fdc2b1f3681432a48bf36c2b1484f9893cb3f851ae95bfc604cf186a5360afdf",
+      "bytes": 4368
+    },
+    "v07921/START_JIGU.bat": {
+      "source": "Jigu_V7921_Benchmark_Button_Fix.zip:START_JIGU.bat",
+      "sha256": "75ba7f06e732ca3a30c58b7c0fedfdac01ebf9362831837a1bab3d3bcc60aafa",
+      "bytes": 143
+    },
+    "v07921/app.mjs": {
+      "source": "Jigu_V7921_Benchmark_Button_Fix.zip:app.mjs",
+      "sha256": "ef1d3822488e0d2c364714128b7324762c1f518bbeff474c78b2fab9299023fc",
+      "bytes": 15237
+    },
+    "v07921/benchmark-ui.mjs": {
+      "source": "Jigu_V7921_Benchmark_Button_Fix.zip:benchmark-ui.mjs",
+      "sha256": "67d995dc7f73b88cedd5d45fe8645f9433060137bca561bac47c99c7f330df46",
+      "bytes": 709
+    },
+    "v07921/fit.mjs": {
+      "source": "Jigu_V7921_Benchmark_Button_Fix.zip:fit.mjs",
+      "sha256": "37eb863dbf4a8f943985df30e2ab2707e8aefe156b50345d3c4ee55d0bc163bf",
+      "bytes": 3569
+    },
+    "v07921/index.html": {
+      "source": "Jigu_V7921_Benchmark_Button_Fix.zip:index.html",
+      "sha256": "c2d580eefc0a7e7d641c3781165d6c1ceeffa24e414193b5f9fd559b6529577f",
+      "bytes": 3170
+    },
+    "v07921/metrics.mjs": {
+      "source": "Jigu_V7921_Benchmark_Button_Fix.zip:metrics.mjs",
+      "sha256": "b90351c6312a3cb7ce34092b3c4ff47e4834e61c0cb0b221dee095d1eb87d095",
+      "bytes": 2040
+    },
+    "v07921/paired792.mjs": {
+      "source": "Jigu_V7921_Benchmark_Button_Fix.zip:paired792.mjs",
+      "sha256": "ff8ed1c8569cefd307c5a7e46c63b03b0c8481e6f3b52ff0b9c01f756617b542",
+      "bytes": 6396
+    },
+    "v07921/stabilize.mjs": {
+      "source": "Jigu_V7921_Benchmark_Button_Fix.zip:stabilize.mjs",
+      "sha256": "c124c948e488b3629e6a3ad71c2b50137e968e62a5cffed2597d38d2fd1162d1",
+      "bytes": 6211
+    },
+    "v07921/style.css": {
+      "source": "Jigu_V7921_Benchmark_Button_Fix.zip:style.css",
+      "sha256": "212a99e9acaf0190123ed086dfd0a9e1d3ec5f420f5a6a0e019bea4ae5fc427c",
+      "bytes": 2115
+    },
+    "v07921/tests/benchmark-ui.test.mjs": {
+      "source": "Jigu_V7921_Benchmark_Button_Fix.zip:tests/benchmark-ui.test.mjs",
+      "sha256": "beb676090a8e8993c931983227b001f3e48c60dccd169e9ea5999136462ee837",
+      "bytes": 1744
+    },
+    "v07921/tests/benchmark.mjs": {
+      "source": "Jigu_V7921_Benchmark_Button_Fix.zip:tests/benchmark.mjs",
+      "sha256": "1924379fb90ab8da66337f03dc0e9261d251cf2c04e042a460b86a1a28348fc9",
+      "bytes": 3096
+    },
+    "v07921/tests/benchmark792.mjs": {
+      "source": "Jigu_V7921_Benchmark_Button_Fix.zip:tests/benchmark792.mjs",
+      "sha256": "83d4377bc99fa4d5ca04b6a7fb63e89ebfb6ab546fc68696910d28d2cedbdd05",
+      "bytes": 3225
+    },
+    "v07921/tests/fit.test.mjs": {
+      "source": "Jigu_V7921_Benchmark_Button_Fix.zip:tests/fit.test.mjs",
+      "sha256": "789c7b09203273948d35fb2f12c0b59ed2117eda2994127b8b8ca7144914e84e",
+      "bytes": 3906
+    },
+    "v07921/tests/paired792.test.mjs": {
+      "source": "Jigu_V7921_Benchmark_Button_Fix.zip:tests/paired792.test.mjs",
+      "sha256": "95f7e72181ea977481b07faff63dd2ed0beb6603b15fe16a0b3bb8087619668d",
+      "bytes": 5040
+    },
+    "v07921/tests/stability.test.mjs": {
+      "source": "Jigu_V7921_Benchmark_Button_Fix.zip:tests/stability.test.mjs",
+      "sha256": "bcc599f23d25d3e6a14dc425fb3772c3809cf95c42627a2b403bfd3e73bcbfd5",
+      "bytes": 3440
+    },
+    "v07921/tools/browser_smoke.py": {
+      "source": "Jigu_V7921_Benchmark_Button_Fix.zip:tools/browser_smoke.py",
+      "sha256": "fad7470f08e440ce613509960acc394f533d84f1bf3d9c41a3da39863e045fe3",
+      "bytes": 1911
+    },
+    "v07921/tools/standardize.py": {
+      "source": "Jigu_V7921_Benchmark_Button_Fix.zip:tools/standardize.py",
+      "sha256": "c216f283e90fd890002980f1a4c200185216f8abc29b62de4dca49db6244ae5f",
+      "bytes": 2344
+    },
+    "v07921/tracking792.mjs": {
+      "source": "Jigu_V7921_Benchmark_Button_Fix.zip:tracking792.mjs",
+      "sha256": "542ee26afaa3b3aa458fc76c80ce9190252cb188a88f75098515ea93498503ea",
+      "bytes": 2902
+    },
+    "v08/README_V8.md": {
+      "source": "Jigu_V8_Inputs.zip:README_V8.md",
+      "sha256": "4a8a5ced96e0f4e1b85d987d8d7d364fbe56e2c1c8915850e7b9e937bcfb7186",
+      "bytes": 4988
+    },
+    "v08/code/v8.py": {
+      "source": "Jigu_V8_Inputs.zip:code/v8.py",
+      "sha256": "0f25ab9c8c0f0dc9d8a6296049d0a9ef9a24dd9c2c59bd644bdbd81027066cda",
+      "bytes": 18159
+    },
+    "v08/code/benchmark8.py": {
+      "source": "Jigu_V8_Inputs.zip:code/benchmark8.py",
+      "sha256": "7d97f6a2be0194193da0687cb038f4767d2e2a2dad1d89e15ae75cecc7bf926f",
+      "bytes": 1709
+    },
+    "v08/code/refine8.py": {
+      "source": "Jigu_V8_Inputs.zip:code/refine8.py",
+      "sha256": "f26fdf6b42796895b8965e36c87233c6db6d7bbeee48acb604c669b7a079cc86",
+      "bytes": 1170
+    },
+    "v08/code/audit8.py": {
+      "source": "Jigu_V8_Inputs.zip:code/audit8.py",
+      "sha256": "3972ac6d84d761217432e3d300a58c599fc5e95455918f7ff0a57242b27f869d",
+      "bytes": 5398
+    },
+    "v08/code/oblique8.py": {
+      "source": "Jigu_V8_Inputs.zip:code/oblique8.py",
+      "sha256": "927cbd21c2a11c84b84f6111c2b26fc73ce3cd1130cbf52e24809956ce5ff7dd",
+      "bytes": 4074
+    },
+    "v08/code/test_v8.py": {
+      "source": "Jigu_V8_Inputs.zip:code/test_v8.py",
+      "sha256": "427d516d7cb7cff468b5e7e88c7733f6789f1bf8c30d533646d1c0bbbdd8f9d1",
+      "bytes": 3227
+    },
+    "v08/code/check_vto.mjs": {
+      "source": "Jigu_V8_Inputs.zip:code/check_vto.mjs",
+      "sha256": "ad9c7a1abd047348adb2a39132323941b58a19eaf993484758f66ab8756d3058",
+      "bytes": 1125
+    },
+    "v08/code/make_vto_demo.py": {
+      "source": "Jigu_V8_Inputs.zip:code/make_vto_demo.py",
+      "sha256": "a5f62e7e17051fb36b8cf7f3afcdf9d707155722ef9f0e961201d1845bc8035c",
+      "bytes": 2303
+    },
+    "v08/code/contour75.py": {
+      "source": "Jigu_V8_Inputs.zip:code/contour75.py",
+      "sha256": "a23956e8b02e505cbf1e982d9735678ef1a79baa47ef1c99c0c6ad3ca3b20c25",
+      "bytes": 5563
+    },
+    "v08/code/mesh74.py": {
+      "source": "Jigu_V8_Inputs.zip:code/mesh74.py",
+      "sha256": "cbad8d5ecce626ccca648b6e7fd0aeb7bd099761b5a29b20add8b924f258f958",
+      "bytes": 11970
+    },
+    "v08/code/solver73.py": {
+      "source": "Jigu_V8_Inputs.zip:code/solver73.py",
+      "sha256": "7ad12c47ef199c8fe63418a52a2e0610c7266c9ac2d27cc7808262af8438715e",
+      "bytes": 9515
+    },
+    "v08/code/mesh76.py": {
+      "source": "Jigu_V8_Inputs.zip:code/mesh76.py",
+      "sha256": "155a0de35a8d83c14f908eb3dceeaa35c78af8c5640135a6bb5dcafd36404b67",
+      "bytes": 11788
+    },
+    "v08/code/validate75.py": {
+      "source": "Jigu_V8_Inputs.zip:code/validate75.py",
+      "sha256": "eac9b680b97afb8845e4be62f2389a64632c57b6178ec1e7a92beb811689b999",
+      "bytes": 1602
+    },
+    "v08/code/validate_gltf.cjs": {
+      "source": "Jigu_V8_Inputs.zip:code/validate_gltf.cjs",
+      "sha256": "8f24d89b2adfaa0a3443d0fd305fa36ab3deadd13d3cf8c2cf81b900de5236d5",
+      "bytes": 467
+    },
+    "v081/code/oblique8.py": {
+      "source": "Jigu_V81_Inputs.zip:code/oblique8.py",
+      "sha256": "927cbd21c2a11c84b84f6111c2b26fc73ce3cd1130cbf52e24809956ce5ff7dd",
+      "bytes": 4074
+    },
+    "v081/code/check_vto.mjs": {
+      "source": "Jigu_V81_Inputs.zip:code/check_vto.mjs",
+      "sha256": "ad9c7a1abd047348adb2a39132323941b58a19eaf993484758f66ab8756d3058",
+      "bytes": 1125
+    },
+    "v081/code/audit8.py": {
+      "source": "Jigu_V81_Inputs.zip:code/audit8.py",
+      "sha256": "3972ac6d84d761217432e3d300a58c599fc5e95455918f7ff0a57242b27f869d",
+      "bytes": 5398
+    },
+    "v081/code/solver73.py": {
+      "source": "Jigu_V81_Inputs.zip:code/solver73.py",
+      "sha256": "7ad12c47ef199c8fe63418a52a2e0610c7266c9ac2d27cc7808262af8438715e",
+      "bytes": 9515
+    },
+    "v081/code/test_v8.py": {
+      "source": "Jigu_V81_Inputs.zip:code/test_v8.py",
+      "sha256": "427d516d7cb7cff468b5e7e88c7733f6789f1bf8c30d533646d1c0bbbdd8f9d1",
+      "bytes": 3227
+    },
+    "v081/code/v8.py": {
+      "source": "Jigu_V81_Inputs.zip:code/v8.py",
+      "sha256": "00addac5c95111fa7ffd231884beb695c451169cb31d30ee7801e60be7b84b73",
+      "bytes": 18297
+    },
+    "v081/code/refine8.py": {
+      "source": "Jigu_V81_Inputs.zip:code/refine8.py",
+      "sha256": "f26fdf6b42796895b8965e36c87233c6db6d7bbeee48acb604c669b7a079cc86",
+      "bytes": 1170
+    },
+    "v081/code/mesh76.py": {
+      "source": "Jigu_V81_Inputs.zip:code/mesh76.py",
+      "sha256": "155a0de35a8d83c14f908eb3dceeaa35c78af8c5640135a6bb5dcafd36404b67",
+      "bytes": 11788
+    },
+    "v081/code/contour75.py": {
+      "source": "Jigu_V81_Inputs.zip:code/contour75.py",
+      "sha256": "a23956e8b02e505cbf1e982d9735678ef1a79baa47ef1c99c0c6ad3ca3b20c25",
+      "bytes": 5563
+    },
+    "v081/code/make_vto_demo.py": {
+      "source": "Jigu_V81_Inputs.zip:code/make_vto_demo.py",
+      "sha256": "a5f62e7e17051fb36b8cf7f3afcdf9d707155722ef9f0e961201d1845bc8035c",
+      "bytes": 2303
+    },
+    "v081/code/v81.py": {
+      "source": "Jigu_V81_Inputs.zip:code/v81.py",
+      "sha256": "383643cbcce69814e6bf1fa69252efc9f490cd3e97aa407eddf51920a31b0668",
+      "bytes": 15333
+    },
+    "v081/code/infer81.py": {
+      "source": "Jigu_V81_Inputs.zip:code/infer81.py",
+      "sha256": "61405b4120e45c4dcecb78a338ce62ccbdaecc24a5f38167b01621c74bcc1e15",
+      "bytes": 1185
+    },
+    "v081/code/mesh74.py": {
+      "source": "Jigu_V81_Inputs.zip:code/mesh74.py",
+      "sha256": "cbad8d5ecce626ccca648b6e7fd0aeb7bd099761b5a29b20add8b924f258f958",
+      "bytes": 11970
+    },
+    "v081/code/validate75.py": {
+      "source": "Jigu_V81_Inputs.zip:code/validate75.py",
+      "sha256": "eac9b680b97afb8845e4be62f2389a64632c57b6178ec1e7a92beb811689b999",
+      "bytes": 1602
+    },
+    "v081/code/test_v81.py": {
+      "source": "Jigu_V81_Inputs.zip:code/test_v81.py",
+      "sha256": "5f412e0fb16146b9002ba97f0c85a815a79c89143eb374fd7c5c7a5323178544",
+      "bytes": 2629
+    },
+    "v081/code/audit81.py": {
+      "source": "Jigu_V81_Inputs.zip:code/audit81.py",
+      "sha256": "5480402464b00edc5032952f7fec692b47efbb5e9b1780216021c9461c566fca",
+      "bytes": 5289
+    },
+    "v081/code/benchmark81.py": {
+      "source": "Jigu_V81_Inputs.zip:code/benchmark81.py",
+      "sha256": "8e55d7c08ae3a2203e4aa05790b97260330bf05487f1821d3602b3ae7eddc619",
+      "bytes": 2375
+    },
+    "v081/code/validate_gltf.cjs": {
+      "source": "Jigu_V81_Inputs.zip:code/validate_gltf.cjs",
+      "sha256": "8f24d89b2adfaa0a3443d0fd305fa36ab3deadd13d3cf8c2cf81b900de5236d5",
+      "bytes": 467
+    },
+    "v081/code/benchmark8.py": {
+      "source": "Jigu_V81_Inputs.zip:code/benchmark8.py",
+      "sha256": "7d97f6a2be0194193da0687cb038f4767d2e2a2dad1d89e15ae75cecc7bf926f",
+      "bytes": 1709
+    },
+    "v081/code/check_vto81.mjs": {
+      "source": "Jigu_V81_Inputs.zip:code/check_vto81.mjs",
+      "sha256": "a1c3c3bc40d0f3ffc221e677233fe4594bef973bac9f1ecc8ea75a3feecd0492",
+      "bytes": 1350
+    },
+    "v081/model63/boundary63.py": {
+      "source": "Jigu_V81_Inputs.zip:model63/boundary63.py",
+      "sha256": "b94c33e558f3c9375fd6f8b3278cab155198fec490dc6a750c99abe2739b08ca",
+      "bytes": 7816
+    },
+    "v081/model63/teacher62.py": {
+      "source": "Jigu_V81_Inputs.zip:model63/teacher62.py",
+      "sha256": "f54e0aa1cc59b546fc78638f7f2a4f9fcc5024f1900aa38aa4a408df8f238ad5",
+      "bytes": 8755
+    },
+    "v081/model63/model62.py": {
+      "source": "Jigu_V81_Inputs.zip:model63/model62.py",
+      "sha256": "528d605dbb9f41109f6a2317d835eefc626d237c74b2698a1837da33886e8f33",
+      "bytes": 12422
+    },
+    "v081/model63/correction_model.py": {
+      "source": "Jigu_V81_Inputs.zip:model63/correction_model.py",
+      "sha256": "7680da00237798c38f9c958f7e65d0ba4e9928d7a46bc88efd6a75a6698eb5c1",
+      "bytes": 11636
+    },
+    "v081/model63/temple_model.py": {
+      "source": "Jigu_V81_Inputs.zip:model63/temple_model.py",
+      "sha256": "f2bdd4c6aaeeb9d27310d281e3519e8bca76b3d12665e966903b9205cbed9e75",
+      "bytes": 9584
+    },
+    "v081/README_V81.md": {
+      "source": "Jigu_V81_Inputs.zip:README_V81.md",
+      "sha256": "e938f706c4d28ebb07d9cbaed67c17c54097304f782ab3543323e836089615e3",
+      "bytes": 4501
+    },
+    "v081/README_V8.md": {
+      "source": "Jigu_V81_Inputs.zip:README_V8.md",
+      "sha256": "4a8a5ced96e0f4e1b85d987d8d7d364fbe56e2c1c8915850e7b9e937bcfb7186",
+      "bytes": 4988
+    },
+    "v082/code/audit8.py": {
+      "source": "Jigu_V82_Inputs.zip:code/audit8.py",
+      "sha256": "3972ac6d84d761217432e3d300a58c599fc5e95455918f7ff0a57242b27f869d",
+      "bytes": 5398
+    },
+    "v082/code/audit81.py": {
+      "source": "Jigu_V82_Inputs.zip:code/audit81.py",
+      "sha256": "5480402464b00edc5032952f7fec692b47efbb5e9b1780216021c9461c566fca",
+      "bytes": 5289
+    },
+    "v082/code/audit82.py": {
+      "source": "Jigu_V82_Inputs.zip:code/audit82.py",
+      "sha256": "394ea7c15666291db7ce82d3c1a660434d335446305e842438aa36bc815b845c",
+      "bytes": 7629
+    },
+    "v082/code/benchmark8.py": {
+      "source": "Jigu_V82_Inputs.zip:code/benchmark8.py",
+      "sha256": "7d97f6a2be0194193da0687cb038f4767d2e2a2dad1d89e15ae75cecc7bf926f",
+      "bytes": 1709
+    },
+    "v082/code/benchmark81.py": {
+      "source": "Jigu_V82_Inputs.zip:code/benchmark81.py",
+      "sha256": "8e55d7c08ae3a2203e4aa05790b97260330bf05487f1821d3602b3ae7eddc619",
+      "bytes": 2375
+    },
+    "v082/code/benchmark82.py": {
+      "source": "Jigu_V82_Inputs.zip:code/benchmark82.py",
+      "sha256": "4bce385eb9d58a5def9f0e327bf9e5faed40d2ff5abb54e97fee54cf422643de",
+      "bytes": 3770
+    },
+    "v082/code/bridge82.py": {
+      "source": "Jigu_V82_Inputs.zip:code/bridge82.py",
+      "sha256": "2fbec8e045dfea61ed5bc1cc09c4d9287e183b0a7d3cf79593753b4db63c22c1",
+      "bytes": 5879
+    },
+    "v082/code/check_vto.mjs": {
+      "source": "Jigu_V82_Inputs.zip:code/check_vto.mjs",
+      "sha256": "ad9c7a1abd047348adb2a39132323941b58a19eaf993484758f66ab8756d3058",
+      "bytes": 1125
+    },
+    "v082/code/check_vto81.mjs": {
+      "source": "Jigu_V82_Inputs.zip:code/check_vto81.mjs",
+      "sha256": "a1c3c3bc40d0f3ffc221e677233fe4594bef973bac9f1ecc8ea75a3feecd0492",
+      "bytes": 1350
+    },
+    "v082/code/check_vto82.mjs": {
+      "source": "Jigu_V82_Inputs.zip:code/check_vto82.mjs",
+      "sha256": "43a6d6eaa059ad852184581d5ef8fb21ac0b010008e96f7eb823b640e35f46df",
+      "bytes": 1350
+    },
+    "v082/code/contour75.py": {
+      "source": "Jigu_V82_Inputs.zip:code/contour75.py",
+      "sha256": "a23956e8b02e505cbf1e982d9735678ef1a79baa47ef1c99c0c6ad3ca3b20c25",
+      "bytes": 5563
+    },
+    "v082/code/infer81.py": {
+      "source": "Jigu_V82_Inputs.zip:code/infer81.py",
+      "sha256": "61405b4120e45c4dcecb78a338ce62ccbdaecc24a5f38167b01621c74bcc1e15",
+      "bytes": 1185
+    },
+    "v082/code/make_vto_demo.py": {
+      "source": "Jigu_V82_Inputs.zip:code/make_vto_demo.py",
+      "sha256": "a5f62e7e17051fb36b8cf7f3afcdf9d707155722ef9f0e961201d1845bc8035c",
+      "bytes": 2303
+    },
+    "v082/code/mesh74.py": {
+      "source": "Jigu_V82_Inputs.zip:code/mesh74.py",
+      "sha256": "cbad8d5ecce626ccca648b6e7fd0aeb7bd099761b5a29b20add8b924f258f958",
+      "bytes": 11970
+    },
+    "v082/code/mesh76.py": {
+      "source": "Jigu_V82_Inputs.zip:code/mesh76.py",
+      "sha256": "155a0de35a8d83c14f908eb3dceeaa35c78af8c5640135a6bb5dcafd36404b67",
+      "bytes": 11788
+    },
+    "v082/code/oblique8.py": {
+      "source": "Jigu_V82_Inputs.zip:code/oblique8.py",
+      "sha256": "927cbd21c2a11c84b84f6111c2b26fc73ce3cd1130cbf52e24809956ce5ff7dd",
+      "bytes": 4074
+    },
+    "v082/code/reconstruct82_cli.py": {
+      "source": "Jigu_V82_Inputs.zip:code/reconstruct82_cli.py",
+      "sha256": "dd836be4ef9746e1faf212d51ca165a515887050672f6f2e79912ec00c096884",
+      "bytes": 993
+    },
+    "v082/code/refine8.py": {
+      "source": "Jigu_V82_Inputs.zip:code/refine8.py",
+      "sha256": "f26fdf6b42796895b8965e36c87233c6db6d7bbeee48acb604c669b7a079cc86",
+      "bytes": 1170
+    },
+    "v082/code/solver73.py": {
+      "source": "Jigu_V82_Inputs.zip:code/solver73.py",
+      "sha256": "7ad12c47ef199c8fe63418a52a2e0610c7266c9ac2d27cc7808262af8438715e",
+      "bytes": 9515
+    },
+    "v082/code/test_v8.py": {
+      "source": "Jigu_V82_Inputs.zip:code/test_v8.py",
+      "sha256": "427d516d7cb7cff468b5e7e88c7733f6789f1bf8c30d533646d1c0bbbdd8f9d1",
+      "bytes": 3227
+    },
+    "v082/code/test_v81.py": {
+      "source": "Jigu_V82_Inputs.zip:code/test_v81.py",
+      "sha256": "5f412e0fb16146b9002ba97f0c85a815a79c89143eb374fd7c5c7a5323178544",
+      "bytes": 2629
+    },
+    "v082/code/test_v82.py": {
+      "source": "Jigu_V82_Inputs.zip:code/test_v82.py",
+      "sha256": "6ad0da37b702a324f4cfed94f09a0c811be1d638deca8a2afd584980df08dc4d",
+      "bytes": 2991
+    },
+    "v082/code/v8.py": {
+      "source": "Jigu_V82_Inputs.zip:code/v8.py",
+      "sha256": "00addac5c95111fa7ffd231884beb695c451169cb31d30ee7801e60be7b84b73",
+      "bytes": 18297
+    },
+    "v082/code/v81.py": {
+      "source": "Jigu_V82_Inputs.zip:code/v81.py",
+      "sha256": "383643cbcce69814e6bf1fa69252efc9f490cd3e97aa407eddf51920a31b0668",
+      "bytes": 15333
+    },
+    "v082/code/v82.py": {
+      "source": "Jigu_V82_Inputs.zip:code/v82.py",
+      "sha256": "586fb57f9e26437b0262ceb2ade8503db395bc3ead93348cd2d2186af13e03e5",
+      "bytes": 12850
+    },
+    "v082/code/validate75.py": {
+      "source": "Jigu_V82_Inputs.zip:code/validate75.py",
+      "sha256": "eac9b680b97afb8845e4be62f2389a64632c57b6178ec1e7a92beb811689b999",
+      "bytes": 1602
+    },
+    "v082/code/validate_gltf.cjs": {
+      "source": "Jigu_V82_Inputs.zip:code/validate_gltf.cjs",
+      "sha256": "8f24d89b2adfaa0a3443d0fd305fa36ab3deadd13d3cf8c2cf81b900de5236d5",
+      "bytes": 467
+    },
+    "v082/model63/boundary63.py": {
+      "source": "Jigu_V82_Inputs.zip:model63/boundary63.py",
+      "sha256": "b94c33e558f3c9375fd6f8b3278cab155198fec490dc6a750c99abe2739b08ca",
+      "bytes": 7816
+    },
+    "v082/model63/correction_model.py": {
+      "source": "Jigu_V82_Inputs.zip:model63/correction_model.py",
+      "sha256": "7680da00237798c38f9c958f7e65d0ba4e9928d7a46bc88efd6a75a6698eb5c1",
+      "bytes": 11636
+    },
+    "v082/model63/model62.py": {
+      "source": "Jigu_V82_Inputs.zip:model63/model62.py",
+      "sha256": "528d605dbb9f41109f6a2317d835eefc626d237c74b2698a1837da33886e8f33",
+      "bytes": 12422
+    },
+    "v082/model63/teacher62.py": {
+      "source": "Jigu_V82_Inputs.zip:model63/teacher62.py",
+      "sha256": "f54e0aa1cc59b546fc78638f7f2a4f9fcc5024f1900aa38aa4a408df8f238ad5",
+      "bytes": 8755
+    },
+    "v082/model63/temple_model.py": {
+      "source": "Jigu_V82_Inputs.zip:model63/temple_model.py",
+      "sha256": "f2bdd4c6aaeeb9d27310d281e3519e8bca76b3d12665e966903b9205cbed9e75",
+      "bytes": 9584
+    },
+    "v082/README_V82.md": {
+      "source": "Jigu_V82_Inputs.zip:README_V82.md",
+      "sha256": "c640a6ce0555f96870466a75b28a02f3aea2f6226515170de9937da7a56a9677",
+      "bytes": 3960
+    },
+    "v083/code/audit8.py": {
+      "source": "Jigu_V83_Inputs.zip:code/audit8.py",
+      "sha256": "3972ac6d84d761217432e3d300a58c599fc5e95455918f7ff0a57242b27f869d",
+      "bytes": 5398
+    },
+    "v083/code/audit81.py": {
+      "source": "Jigu_V83_Inputs.zip:code/audit81.py",
+      "sha256": "5480402464b00edc5032952f7fec692b47efbb5e9b1780216021c9461c566fca",
+      "bytes": 5289
+    },
+    "v083/code/audit82.py": {
+      "source": "Jigu_V83_Inputs.zip:code/audit82.py",
+      "sha256": "394ea7c15666291db7ce82d3c1a660434d335446305e842438aa36bc815b845c",
+      "bytes": 7629
+    },
+    "v083/code/bench83.py": {
+      "source": "Jigu_V83_Inputs.zip:code/bench83.py",
+      "sha256": "d4590669e47f408711c2dd847907514b491778c087aa2b5303a8f47d78cce8e1",
+      "bytes": 3050
+    },
+    "v083/code/benchmark8.py": {
+      "source": "Jigu_V83_Inputs.zip:code/benchmark8.py",
+      "sha256": "7d97f6a2be0194193da0687cb038f4767d2e2a2dad1d89e15ae75cecc7bf926f",
+      "bytes": 1709
+    },
+    "v083/code/benchmark81.py": {
+      "source": "Jigu_V83_Inputs.zip:code/benchmark81.py",
+      "sha256": "8e55d7c08ae3a2203e4aa05790b97260330bf05487f1821d3602b3ae7eddc619",
+      "bytes": 2375
+    },
+    "v083/code/benchmark82.py": {
+      "source": "Jigu_V83_Inputs.zip:code/benchmark82.py",
+      "sha256": "4bce385eb9d58a5def9f0e327bf9e5faed40d2ff5abb54e97fee54cf422643de",
+      "bytes": 3770
+    },
+    "v083/code/bridge82.py": {
+      "source": "Jigu_V83_Inputs.zip:code/bridge82.py",
+      "sha256": "2fbec8e045dfea61ed5bc1cc09c4d9287e183b0a7d3cf79593753b4db63c22c1",
+      "bytes": 5879
+    },
+    "v083/code/check_vto.mjs": {
+      "source": "Jigu_V83_Inputs.zip:code/check_vto.mjs",
+      "sha256": "ad9c7a1abd047348adb2a39132323941b58a19eaf993484758f66ab8756d3058",
+      "bytes": 1125
+    },
+    "v083/code/check_vto81.mjs": {
+      "source": "Jigu_V83_Inputs.zip:code/check_vto81.mjs",
+      "sha256": "a1c3c3bc40d0f3ffc221e677233fe4594bef973bac9f1ecc8ea75a3feecd0492",
+      "bytes": 1350
+    },
+    "v083/code/check_vto82.mjs": {
+      "source": "Jigu_V83_Inputs.zip:code/check_vto82.mjs",
+      "sha256": "43a6d6eaa059ad852184581d5ef8fb21ac0b010008e96f7eb823b640e35f46df",
+      "bytes": 1350
+    },
+    "v083/code/check_vto83.mjs": {
+      "source": "Jigu_V83_Inputs.zip:code/check_vto83.mjs",
+      "sha256": "5fd4f3d813b15a5949f2f84cc4a369ff4dabefcfe1d49eaa650df9c38a8449d5",
+      "bytes": 941
+    },
+    "v083/code/contour75.py": {
+      "source": "Jigu_V83_Inputs.zip:code/contour75.py",
+      "sha256": "a23956e8b02e505cbf1e982d9735678ef1a79baa47ef1c99c0c6ad3ca3b20c25",
+      "bytes": 5563
+    },
+    "v083/code/evaluate83.py": {
+      "source": "Jigu_V83_Inputs.zip:code/evaluate83.py",
+      "sha256": "e57f77267e6d25aea24c2cc633aa9fd4227c8c32029052bf636b6d69845d37d7",
+      "bytes": 1516
+    },
+    "v083/code/final_audit83.py": {
+      "source": "Jigu_V83_Inputs.zip:code/final_audit83.py",
+      "sha256": "ee04f98a2835507cd0e752a4be05590f99fb820a558c4d96003feabc0134967f",
+      "bytes": 2581
+    },
+    "v083/code/infer81.py": {
+      "source": "Jigu_V83_Inputs.zip:code/infer81.py",
+      "sha256": "61405b4120e45c4dcecb78a338ce62ccbdaecc24a5f38167b01621c74bcc1e15",
+      "bytes": 1185
+    },
+    "v083/code/make_vto_demo.py": {
+      "source": "Jigu_V83_Inputs.zip:code/make_vto_demo.py",
+      "sha256": "a5f62e7e17051fb36b8cf7f3afcdf9d707155722ef9f0e961201d1845bc8035c",
+      "bytes": 2303
+    },
+    "v083/code/mesh74.py": {
+      "source": "Jigu_V83_Inputs.zip:code/mesh74.py",
+      "sha256": "cbad8d5ecce626ccca648b6e7fd0aeb7bd099761b5a29b20add8b924f258f958",
+      "bytes": 11970
+    },
+    "v083/code/mesh76.py": {
+      "source": "Jigu_V83_Inputs.zip:code/mesh76.py",
+      "sha256": "155a0de35a8d83c14f908eb3dceeaa35c78af8c5640135a6bb5dcafd36404b67",
+      "bytes": 11788
+    },
+    "v083/code/oblique8.py": {
+      "source": "Jigu_V83_Inputs.zip:code/oblique8.py",
+      "sha256": "927cbd21c2a11c84b84f6111c2b26fc73ce3cd1130cbf52e24809956ce5ff7dd",
+      "bytes": 4074
+    },
+    "v083/code/reconstruct82_cli.py": {
+      "source": "Jigu_V83_Inputs.zip:code/reconstruct82_cli.py",
+      "sha256": "dd836be4ef9746e1faf212d51ca165a515887050672f6f2e79912ec00c096884",
+      "bytes": 993
+    },
+    "v083/code/reconstruct83_cli.py": {
+      "source": "Jigu_V83_Inputs.zip:code/reconstruct83_cli.py",
+      "sha256": "a92008b7fa49ccef19742ede5f0aab342fdb2b716e932e3a3eae7f12d3567b21",
+      "bytes": 1169
+    },
+    "v083/code/recover83.py": {
+      "source": "Jigu_V83_Inputs.zip:code/recover83.py",
+      "sha256": "6f539e3a7cad1a0932d5496fa1b412e869ddd592923f571135c5f012acb1de01",
+      "bytes": 1129
+    },
+    "v083/code/refine8.py": {
+      "source": "Jigu_V83_Inputs.zip:code/refine8.py",
+      "sha256": "f26fdf6b42796895b8965e36c87233c6db6d7bbeee48acb604c669b7a079cc86",
+      "bytes": 1170
+    },
+    "v083/code/resume83.py": {
+      "source": "Jigu_V83_Inputs.zip:code/resume83.py",
+      "sha256": "12e4f1c34e4708cafcfab5f15072e1aa416a0e9af37667ca8a538502f247e588",
+      "bytes": 475
+    },
+    "v083/code/review83.py": {
+      "source": "Jigu_V83_Inputs.zip:code/review83.py",
+      "sha256": "58c7b81f759955d0164edfec4dc3671854282a2a585514ce9d714affd3913b1b",
+      "bytes": 4010
+    },
+    "v083/code/solver73.py": {
+      "source": "Jigu_V83_Inputs.zip:code/solver73.py",
+      "sha256": "7ad12c47ef199c8fe63418a52a2e0610c7266c9ac2d27cc7808262af8438715e",
+      "bytes": 9515
+    },
+    "v083/code/structure_audit83.py": {
+      "source": "Jigu_V83_Inputs.zip:code/structure_audit83.py",
+      "sha256": "f0e00bdb07b4c5521f50f0581908fdae8e03cafe257aa11048611485baeb2ee6",
+      "bytes": 3184
+    },
+    "v083/code/test_v8.py": {
+      "source": "Jigu_V83_Inputs.zip:code/test_v8.py",
+      "sha256": "427d516d7cb7cff468b5e7e88c7733f6789f1bf8c30d533646d1c0bbbdd8f9d1",
+      "bytes": 3227
+    },
+    "v083/code/test_v81.py": {
+      "source": "Jigu_V83_Inputs.zip:code/test_v81.py",
+      "sha256": "5f412e0fb16146b9002ba97f0c85a815a79c89143eb374fd7c5c7a5323178544",
+      "bytes": 2629
+    },
+    "v083/code/test_v82.py": {
+      "source": "Jigu_V83_Inputs.zip:code/test_v82.py",
+      "sha256": "6ad0da37b702a324f4cfed94f09a0c811be1d638deca8a2afd584980df08dc4d",
+      "bytes": 2991
+    },
+    "v083/code/test_v83.py": {
+      "source": "Jigu_V83_Inputs.zip:code/test_v83.py",
+      "sha256": "144f5ac5a2bc99d893a5b8b0c34a90b44f7896e74acd2d2923b13f506e51ec95",
+      "bytes": 2865
+    },
+    "v083/code/train83.py": {
+      "source": "Jigu_V83_Inputs.zip:code/train83.py",
+      "sha256": "b8d17b862d4168570c448f7467cdb59f80dc3f8803936682405f494377dfdbac",
+      "bytes": 5289
+    },
+    "v083/code/v8.py": {
+      "source": "Jigu_V83_Inputs.zip:code/v8.py",
+      "sha256": "00addac5c95111fa7ffd231884beb695c451169cb31d30ee7801e60be7b84b73",
+      "bytes": 18297
+    },
+    "v083/code/v81.py": {
+      "source": "Jigu_V83_Inputs.zip:code/v81.py",
+      "sha256": "383643cbcce69814e6bf1fa69252efc9f490cd3e97aa407eddf51920a31b0668",
+      "bytes": 15333
+    },
+    "v083/code/v82.py": {
+      "source": "Jigu_V83_Inputs.zip:code/v82.py",
+      "sha256": "586fb57f9e26437b0262ceb2ade8503db395bc3ead93348cd2d2186af13e03e5",
+      "bytes": 12850
+    },
+    "v083/code/v83.py": {
+      "source": "Jigu_V83_Inputs.zip:code/v83.py",
+      "sha256": "cc61217f41a8e9e4c7ebf6d7afb3ba119c289c2ca74bfae422464b3bb121db37",
+      "bytes": 10403
+    },
+    "v083/code/validate75.py": {
+      "source": "Jigu_V83_Inputs.zip:code/validate75.py",
+      "sha256": "eac9b680b97afb8845e4be62f2389a64632c57b6178ec1e7a92beb811689b999",
+      "bytes": 1602
+    },
+    "v083/code/validate_gltf.cjs": {
+      "source": "Jigu_V83_Inputs.zip:code/validate_gltf.cjs",
+      "sha256": "8f24d89b2adfaa0a3443d0fd305fa36ab3deadd13d3cf8c2cf81b900de5236d5",
+      "bytes": 467
+    },
+    "v083/model63/boundary63.py": {
+      "source": "Jigu_V83_Inputs.zip:model63/boundary63.py",
+      "sha256": "b94c33e558f3c9375fd6f8b3278cab155198fec490dc6a750c99abe2739b08ca",
+      "bytes": 7816
+    },
+    "v083/model63/correction_model.py": {
+      "source": "Jigu_V83_Inputs.zip:model63/correction_model.py",
+      "sha256": "7680da00237798c38f9c958f7e65d0ba4e9928d7a46bc88efd6a75a6698eb5c1",
+      "bytes": 11636
+    },
+    "v083/model63/model62.py": {
+      "source": "Jigu_V83_Inputs.zip:model63/model62.py",
+      "sha256": "528d605dbb9f41109f6a2317d835eefc626d237c74b2698a1837da33886e8f33",
+      "bytes": 12422
+    },
+    "v083/model63/teacher62.py": {
+      "source": "Jigu_V83_Inputs.zip:model63/teacher62.py",
+      "sha256": "f54e0aa1cc59b546fc78638f7f2a4f9fcc5024f1900aa38aa4a408df8f238ad5",
+      "bytes": 8755
+    },
+    "v083/model63/temple_model.py": {
+      "source": "Jigu_V83_Inputs.zip:model63/temple_model.py",
+      "sha256": "f2bdd4c6aaeeb9d27310d281e3519e8bca76b3d12665e966903b9205cbed9e75",
+      "bytes": 9584
+    },
+    "v083/review83/README.md": {
+      "source": "Jigu_V83_Inputs.zip:review83/README.md",
+      "sha256": "dc336d47a41663268be164a3798e4058ffc6db6833727d1f96d1a343a812be00",
+      "bytes": 5471
+    },
+    "v083/review83/START_REVIEW.bat": {
+      "source": "Jigu_V83_Inputs.zip:review83/START_REVIEW.bat",
+      "sha256": "8df5d2e14346892489582e2372f83ef4e4d4dc10c3b1c40abc0c83e0c17cf3d7",
+      "bytes": 108
+    },
+    "v083/review83/index.html": {
+      "source": "Jigu_V83_Inputs.zip:review83/index.html",
+      "sha256": "ead45e4c249337d881f5bfb947502572f1651545217c890544fe26703040a5fb",
+      "bytes": 11418
+    },
+    "v083/README_V83.md": {
+      "source": "Jigu_V83_Inputs.zip:README_V83.md",
+      "sha256": "dc336d47a41663268be164a3798e4058ffc6db6833727d1f96d1a343a812be00",
+      "bytes": 5471
+    },
+    "v083/README_V82.md": {
+      "source": "Jigu_V83_Inputs.zip:README_V82.md",
+      "sha256": "c640a6ce0555f96870466a75b28a02f3aea2f6226515170de9937da7a56a9677",
+      "bytes": 3960
+    },
+    "v0831/review83/README.md": {
+      "source": "Jigu_V831_GPU_Inputs.zip:review83/README.md",
+      "sha256": "dc336d47a41663268be164a3798e4058ffc6db6833727d1f96d1a343a812be00",
+      "bytes": 5471
+    },
+    "v0831/review83/START_REVIEW.bat": {
+      "source": "Jigu_V831_GPU_Inputs.zip:review83/START_REVIEW.bat",
+      "sha256": "8df5d2e14346892489582e2372f83ef4e4d4dc10c3b1c40abc0c83e0c17cf3d7",
+      "bytes": 108
+    },
+    "v0831/review83/index.html": {
+      "source": "Jigu_V831_GPU_Inputs.zip:review83/index.html",
+      "sha256": "ead45e4c249337d881f5bfb947502572f1651545217c890544fe26703040a5fb",
+      "bytes": 11418
+    },
+    "v0831/annotate831.py": {
+      "source": "Jigu_V831_GPU_Inputs.zip:annotate831.py",
+      "sha256": "90295af5b95be9f99b016453edc37078623ed0d5fff7bffa948e13927e5c6aaf",
+      "bytes": 12562
+    },
+    "v0831/external831.py": {
+      "source": "Jigu_V831_GPU_Inputs.zip:external831.py",
+      "sha256": "78236ca5bed98b54f9c44ba0813dad5da895b30645c3ef9bfdfe63291e474928",
+      "bytes": 3718
+    },
+    "v0831/patch_ui831.py": {
+      "source": "Jigu_V831_GPU_Inputs.zip:patch_ui831.py",
+      "sha256": "0ab864d2ab7e5bf812761e9241e4bf77ddaa0ea307015e6e85aee6146bcae588",
+      "bytes": 4839
+    },
+    "v0831/README831.md": {
+      "source": "Jigu_V831_GPU_Inputs.zip:README831.md",
+      "sha256": "a516455991e3a1e6c4d927bd56c5fec582ab0191b12e0e8002a78fcd37ad727c",
+      "bytes": 3531
+    },
+    "v0831/executed/test831.py": {
+      "source": "Jigu_V831_Executed_Report.zip:test831.py",
+      "sha256": "afe92736ed970add4db44932fa05953dd76aa08016c375611c424a973e92b02e",
+      "bytes": 2544
+    },
+    "v0831/executed/tests.log": {
+      "source": "Jigu_V831_Executed_Report.zip:tests.log",
+      "sha256": "1512f2e4473854d82e0e6509d773dce528212c06c3e4495c38402c70e2eabe1d",
+      "bytes": 99
+    },
+    "v0831/executed/review831/summary.json": {
+      "source": "Jigu_V831_Executed_Report.zip:review831/summary.json",
+      "sha256": "5002aace1b3bb37b95ac6cd0955e5005b1e115f3d23a29a0280f0bc34fa179c4",
+      "bytes": 1039
+    },
+    "v0831/executed/code/train83.py": {
+      "source": "Jigu_V831_Executed_Report.zip:code/train83.py",
+      "sha256": "b8d17b862d4168570c448f7467cdb59f80dc3f8803936682405f494377dfdbac",
+      "bytes": 5289
+    },
+    "v0831/ready_ui/review83/index.html": {
+      "source": "Jigu_V831_Automatic_Annotation_Review_Kit.zip:review83/index.html",
+      "sha256": "15cb48bb175f4cb98eeb39bc4ff91a2b99eb4a6e205e18b6a35602ee2b7fb317",
+      "bytes": 14520
+    },
+    "v0831/ready_ui/review83/README.md": {
+      "source": "Jigu_V831_Automatic_Annotation_Review_Kit.zip:review83/README.md",
+      "sha256": "a516455991e3a1e6c4d927bd56c5fec582ab0191b12e0e8002a78fcd37ad727c",
+      "bytes": 3531
+    },
+    "v0831/ready_ui/review83/START_REVIEW.bat": {
+      "source": "Jigu_V831_Automatic_Annotation_Review_Kit.zip:review83/START_REVIEW.bat",
+      "sha256": "5b1aca31196693dc4519fcddb62760a98abd4530864dc81ddcfb4238b67ee7e7",
+      "bytes": 125
+    },
+    "notebooks/Jigu_Hybrid_Annotation_V1.ipynb": {
+      "source": "Jigu_Hybrid_Annotation_V1.ipynb",
+      "sha256": "da6d75390ca772e6e97ea1ae1f36237eb318260e9790a23ccfa418c9c14108bd",
+      "bytes": 16873
+    },
+    "notebooks/Jigu_Hybrid_Annotation_V2.ipynb": {
+      "source": "Jigu_Hybrid_Annotation_V2.ipynb",
+      "sha256": "e7f93f1c4cf5eb8aec6096bfa4c63372b357c17315e1df73bba332fadeafdb58",
+      "bytes": 27446
+    },
+    "notebooks/Jigu_Hybrid_Annotation_V3.ipynb": {
+      "source": "Jigu_Hybrid_Annotation_V3.ipynb",
+      "sha256": "32904cb591b814ecd696b21b3dd11e280a0fb59ee850e7b0f6255da4be73a809",
+      "bytes": 45891
+    },
+    "notebooks/Jigu_Hybrid_Annotation_V4.ipynb": {
+      "source": "Jigu_Hybrid_Annotation_V4.ipynb",
+      "sha256": "df912eb791d269ab548a12d7d67701d751c2051dc522843fe35e16e377e508d8",
+      "bytes": 77080
+    },
+    "notebooks/Jigu_Hybrid_Annotation_V5.ipynb": {
+      "source": "Jigu_Hybrid_Annotation_V5.ipynb",
+      "sha256": "b5ca6cbe92dc9e5eb54f7cbd979bd9101d7b2ad07c260d1d923e0267256b638d",
+      "bytes": 103481
+    },
+    "notebooks/Jigu_V5_Sunglasses_Resume.ipynb": {
+      "source": "Jigu_V5_Sunglasses_Resume.ipynb",
+      "sha256": "81fb176fae15c80f2a5cd0f4ba6ff6c8d11e573f0a3741eec63cd98832eef4dd",
+      "bytes": 101614
+    },
+    "notebooks/Jigu_V61_Hard_Negative_Training.ipynb": {
+      "source": "Jigu_V61_Hard_Negative_Training.ipynb",
+      "sha256": "9902a22a4cacc225b5d3889278ebb98b4bd78616a9d1c2bf3cc3a8a7374f5a4d",
+      "bytes": 29919
+    },
+    "notebooks/Jigu_V62_Teacher_Assisted_Training.ipynb": {
+      "source": "Jigu_V62_Teacher_Assisted_Training.ipynb",
+      "sha256": "f952396a8e7284b641b318d1c2b4c41affcf308332ac1133d96aa3d5e3d5ab17",
+      "bytes": 52701
+    },
+    "notebooks/Jigu_V63_Precision_Boundary.ipynb": {
+      "source": "Jigu_V63_Precision_Boundary.ipynb",
+      "sha256": "6db72f4bcb0cf25f257ad4a7d6108cdceeca2b1549d54a5efd88f6a4d02ad1ec",
+      "bytes": 59762
+    },
+    "notebooks/Jigu_V6_Temple_Training.ipynb": {
+      "source": "Jigu_V6_Temple_Training.ipynb",
+      "sha256": "aebe1d445ce33d9943f37514292bbb5a6a685b7c23a9de3e10901493ab29f8b8",
+      "bytes": 17042
+    },
+    "notebooks/Jigu_V71_Adaptive_Geometry.ipynb": {
+      "source": "Jigu_V71_Adaptive_Geometry.ipynb",
+      "sha256": "13400799ce4addd679adb70eb7e7ef2fdd1276753b4ce4bfddded4afe42cf3f1",
+      "bytes": 5709
+    },
+    "notebooks/Jigu_V72_Landmark_Solver.ipynb": {
+      "source": "Jigu_V72_Landmark_Solver.ipynb",
+      "sha256": "8a057d33a8dcbfd0b8d7fe0585563586d6b9553714ce529067319d85027f8a75",
+      "bytes": 3809
+    },
+    "notebooks/Jigu_V73_Multi_View_Solver.ipynb": {
+      "source": "Jigu_V73_Multi_View_Solver.ipynb",
+      "sha256": "3822b94be434d1d96495beb0afd50b057ed22628222c9d64a40732dfd26b3f8e",
+      "bytes": 3455
+    },
+    "notebooks/Jigu_V74_Mesh_Constrained.ipynb": {
+      "source": "Jigu_V74_Mesh_Constrained.ipynb",
+      "sha256": "b19de56182d39e012f7db41120d60349a694e67036a73e08a88a03e29d03e3bb",
+      "bytes": 4240
+    },
+    "notebooks/Jigu_V75_Precision_Contour.ipynb": {
+      "source": "Jigu_V75_Precision_Contour.ipynb",
+      "sha256": "a9c27ba87c2a8370e347275ad69de456467fffd0bccbc4f062aa5f9437268ad7",
+      "bytes": 3919
+    },
+    "notebooks/Jigu_V76_Catalog_Validation.ipynb": {
+      "source": "Jigu_V76_Catalog_Validation.ipynb",
+      "sha256": "8fe6d2b0b74f85de406d70b04fcdb6c7f9c215a945d7652c47abb08cc0d1b92a",
+      "bytes": 3737
+    },
+    "notebooks/Jigu_V77_Front_Guided.ipynb": {
+      "source": "Jigu_V77_Front_Guided.ipynb",
+      "sha256": "c9e42db8688f71719653a7aa8aefe2062f06f757f3faa088caa10401b9e1dd50",
+      "bytes": 3288
+    },
+    "notebooks/Jigu_V78_Image_Driven.ipynb": {
+      "source": "Jigu_V78_Image_Driven.ipynb",
+      "sha256": "08264bfea300f1512ed312fb1dc6ea3f8ef0544f5656fecdaa6a04915ee78002",
+      "bytes": 3537
+    },
+    "notebooks/Jigu_V7_View_Aware.ipynb": {
+      "source": "Jigu_V7_View_Aware.ipynb",
+      "sha256": "713d5fb2276f5412bf3d2e4bba4d18de05f2c36e597dbba6e03be73ba9261452",
+      "bytes": 5204
+    },
+    "notebooks/Jigu_V81_AI_Component_Reconstruction.ipynb": {
+      "source": "Jigu_V81_AI_Component_Reconstruction.ipynb",
+      "sha256": "ff41b50dd8b228911bb97bd2017cb2db419a77191bf53ec568769d505ce8ed0c",
+      "bytes": 3975
+    },
+    "notebooks/Jigu_V82_View_Aware_Reconstruction.ipynb": {
+      "source": "Jigu_V82_View_Aware_Reconstruction.ipynb",
+      "sha256": "a2189201ba46ae9496dccd8dd744b59b9b799053b3f531488bb32ea14469fca6",
+      "bytes": 4316
+    },
+    "notebooks/Jigu_V831_SAM3_GlassesDetector.ipynb": {
+      "source": "Jigu_V831_SAM3_GlassesDetector.ipynb",
+      "sha256": "032f8b1f17685644398a667b54fb500619bc1e2b0a0601b2cd5b855dcec20894",
+      "bytes": 4387
+    },
+    "notebooks/Jigu_V83_Reviewed_YOLO_Training.ipynb": {
+      "source": "Jigu_V83_Reviewed_YOLO_Training.ipynb",
+      "sha256": "23b08de0b48f82d5f662b08f2c8ea3da5869b4be84d648198f5f0ba0834687a2",
+      "bytes": 3758
+    },
+    "notebooks/Jigu_V83_Structural_Reconstruction.ipynb": {
+      "source": "Jigu_V83_Structural_Reconstruction.ipynb",
+      "sha256": "a595d79af5946b1d3abce449bdf788d344ee0823a2c7d3fba0fdedda33ece751",
+      "bytes": 2800
+    },
+    "notebooks/Jigu_V8_Generalized_Reconstruction.ipynb": {
+      "source": "Jigu_V8_Generalized_Reconstruction.ipynb",
+      "sha256": "438074a74cf0a0c517eed1bb4d940f5f84d062a29d2abf0624b012d5aa9d0fcf",
+      "bytes": 4336
+    },
+    "validation/Jigu_V7921_Benchmark_Button_Fix/hotfix_tests.txt": {
+      "source": "Jigu_V7921_Benchmark_Button_Fix.zip:hotfix_tests.txt",
+      "sha256": "f474e5e1507f81fc2e2ad521a8695735bb1676ea743ce0097598ad111c1b2a9b",
+      "bytes": 6107
+    },
+    "validation/Jigu_V7921_Benchmark_Button_Fix/hotfix_validation.json": {
+      "source": "Jigu_V7921_Benchmark_Button_Fix.zip:hotfix_validation.json",
+      "sha256": "7a654fbc2e902f4f1f3697eb8e7ba996d53c5ef00bce0db7c21e382a157a54b6",
+      "bytes": 375
+    },
+    "validation/Jigu_V7921_Benchmark_Button_Fix/synthetic_benchmark.json": {
+      "source": "Jigu_V7921_Benchmark_Button_Fix.zip:synthetic_benchmark.json",
+      "sha256": "eb6de6ed7e83afa51265931da4ba06753c5c44a316cfc81f57bee4a5c04283ad",
+      "bytes": 16003
+    },
+    "validation/Jigu_V7921_Benchmark_Button_Fix/validation_v792.json": {
+      "source": "Jigu_V7921_Benchmark_Button_Fix.zip:validation_v792.json",
+      "sha256": "f6bf83c938d66b343ca3e331015ddc876fb2e33ac4b1b31f01b762cbdea83744",
+      "bytes": 1157
+    },
+    "validation/Jigu_V83_Inputs/v82_report/summary_aggregate.json": {
+      "source": "Derived aggregate from Jigu_V83_Inputs.zip:v82_report/summary.json",
+      "sha256": "963632ddbd900aacda6346b9103873094f71a85d6c3c9361522f0cdc854a146a",
+      "bytes": 240
+    }
+  },
+  "excluded_flagged_text": [],
+  "original_archive_sha256": {
+    "Jigu_Hybrid_V2_Source_and_Test_Results.zip": "ebc3b019aa0ce78b39b55de8ff400f29de05b8079da19da1a4b1f23099cb2d26",
+    "Jigu_Hybrid_V3_Source_and_Test_Results.zip": "0bff1a7ad74d4a395bc653e5f55a3d1ecfc2305c2ae1b24b20207efd05873d3b",
+    "Jigu_Hybrid_V4_Source_and_Test_Results.zip": "45d8386a0dd226452edf6bc36f3215aefb6c03375e5eec96e221a2e0825ab6fe",
+    "Jigu_Hybrid_V5_Source_and_Test_Results.zip": "3cecf24b2a503f82b6d62859faefae077a43cd4ed207d27810e0931f42ddd295",
+    "Jigu_V6_Source_and_Test_Results.zip": "12c267d28b3056a75199db4a75b7e42e51f9191e7ae5257787eb3ed1b8122305",
+    "Jigu_V61_Source_and_Test_Results.zip": "c1356a5c5860ba30ba22b6d60a30f2d2b195f3559d233f0efaab23aebdccdde6",
+    "Jigu_V62_Source_and_Test_Results.zip": "baaa7aedd0dc4425b5381ae24490ee200d52e1cdef5e7ef09579b4487594801d",
+    "Jigu_V63_Source_and_Test_Results.zip": "31642262c6fb2c82d3641360e20f3f699f79e0fe8d7cfed2f807dd13b7e458c0",
+    "Jigu_V7_Source_and_Test_Results.zip": "09837074170750e334b349d7ae421dff3275f5e752ce74b9163c06303782c143",
+    "Jigu_V71_Source_and_Tests.zip": "b7158e9466b313414374fe49f7f8b5d867f397e1773a8c1b025c6e1d2203c72f",
+    "Jigu_V72_Inputs.zip": "a591e02c847983e7bd97fc849ba7c41564a67ba56ae1264ac1975ce40856bfe3",
+    "Jigu_V73_Inputs.zip": "895007c6e1c3f7b379f783a316f6bb1c65a3121862693e4c18a7c29bea71aa69",
+    "Jigu_V74_Inputs.zip": "c1c03328ad9217fe8af97a42b0b663658382d6a73d33af9bd1b5011ca5b2508e",
+    "Jigu_V75_Inputs.zip": "a3fa2a2b82c33074073e0c8a205b42f72693f02ed5e409f90bbe572336c4c8de",
+    "Jigu_V76_Inputs.zip": "aa42be6d6bc9746fd896d9b8c4fbae3adeb0c549b4324ff0de260bccb6bdb4c8",
+    "Jigu_V77_Inputs.zip": "c01eae80da844ce18cae48c958fd254ca9ece6c13785fc7d9633f234973909e1",
+    "Jigu_V78_Inputs.zip": "b5d18030d47b26aa5f7f3de5232e420ef4998e652ee03b4fc17dec5d7854986f",
+    "Jigu_V79_Face_Tracking_Integration.zip": "25de3085e21f8cbfe968e3f5200010eb14488e207e512f4cfa515b36b0ce3567",
+    "Jigu_V791_Tracking_Stabilization.zip": "a72b75faa8d16805ac908e3f30fd0e4ad8305db9291b280950951c8ebec3b3e8",
+    "Jigu_V792_Paired_Tracking_Engine.zip": "da1c8a069b0e03c40b26c58a5b94850764e44230496da3a525794bdcf260dd9d",
+    "Jigu_V7921_Benchmark_Button_Fix.zip": "69cca54d63c675e10c00d2ea6592c99483ca6963f5a5e683aa61f27d027f14d4",
+    "Jigu_V8_Inputs.zip": "30260479565f7841f10d76a3d56385e8b5abab709a3c235b21a25a45f539c981",
+    "Jigu_V81_Inputs.zip": "60814b07a855a69aa063271277e9c6d80e86ac2be77c977a58de66126f8631dc",
+    "Jigu_V82_Inputs.zip": "faad13fb28c5394a5f1fce10957c83151ada4b8ea189d77eac532c703fd5038e",
+    "Jigu_V83_Inputs.zip": "9774bd4377ba392142cc226d15f2335df61ea60749fa1f8cd2a8af12701f89f3",
+    "Jigu_V831_GPU_Inputs.zip": "387bcd2e61b05ba38cf00fbb30ced33f6ab0214cd8f8a1706f0f7c08473eaa17"
+  }
+}
