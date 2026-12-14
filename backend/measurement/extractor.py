@@ -5,7 +5,7 @@ from __future__ import annotations
 import cv2
 import numpy as np
 
-from backend.models import FrameMaterial, FrameShape, LensContour, Measurements
+from backend.models import FrameMaterial, FrameShape, LensContour, Measurements, MeasurementProvenance
 
 
 class MeasurementExtractor:
@@ -19,6 +19,29 @@ class MeasurementExtractor:
     # Typical product photo: frame occupies ~70% of image width
     DEFAULT_FRAME_WIDTH_MM = 135.0
     PIXEL_TO_MM_RATIO = None  # computed per image
+
+    def _validate_evidence(self, evidence: dict, fields: tuple) -> None:
+        """
+        Validate measurement evidence completeness.
+        Raises ValueError if any critical dimension has source=TEMPLATE_ASSUMED without confidence.
+        """
+        for field in fields:
+            field_evidence = evidence.get(field, {})
+            source = field_evidence.get("source")
+            confidence = field_evidence.get("confidence")
+            
+            # Check both string and enum values for TEMPLATE_ASSUMED
+            is_template_assumed = False
+            if isinstance(source, str):
+                is_template_assumed = source in ("assumed", "template_assumed", MeasurementProvenance.TEMPLATE_ASSUMED.value)
+            else:
+                is_template_assumed = source == MeasurementProvenance.TEMPLATE_ASSUMED
+            
+            if is_template_assumed and confidence is None:
+                raise ValueError(
+                    f"Critical dimension '{field}' has source=TEMPLATE_ASSUMED with no confidence. "
+                    f"Merchant confirmation or physical measurement required."
+                )
 
     def extract_from_images(
         self,
@@ -50,11 +73,37 @@ class MeasurementExtractor:
         # Detect lens regions via horizontal valley in upper half
         lens_w_px, lens_h_px, bridge_w_px = self._detect_lens_regions(front_mask, x, y, w, h)
 
-        evidence = {key: {"source": "assumed", "confidence": None}
-                    for key in ("frame_width", "lens_width", "lens_height", "bridge_width",
-                                "temple_length", "temple_curve_angle", "rim_thickness")}
+        evidence = {key: {
+            "source": MeasurementProvenance.TEMPLATE_ASSUMED.value, 
+            "confidence": None,
+            "detection_method": "heuristic",
+            "ai_confidence": None,
+            "hinge_assisted": False
+        } for key in ("frame_width", "lens_width", "lens_height", "bridge_width", "temple_length")}
+        
+        evidence["temple_curve_angle"] = {
+            "source": MeasurementProvenance.TEMPLATE_ASSUMED.value,
+            "confidence": None,
+            "detection_method": "heuristic",
+            "ai_confidence": None,
+            "hinge_assisted": False
+        }
+        evidence["rim_thickness"] = {
+            "source": MeasurementProvenance.TEMPLATE_ASSUMED.value,
+            "confidence": None,
+            "detection_method": "heuristic",
+            "ai_confidence": None,
+            "hinge_assisted": False
+        }
+        
         if known_frame_width_mm is not None:
-            evidence["frame_width"] = {"source": "merchant_provided", "confidence": None}
+            evidence["frame_width"] = {
+                "source": MeasurementProvenance.MERCHANT_CONFIRMED.value, 
+                "confidence": 1.0,
+                "detection_method": "merchant_input",
+                "ai_confidence": None,
+                "hinge_assisted": False
+            }
         components = components or {}
         if all(name in components and np.any(components[name]) for name in ("left_lens", "right_lens")):
             boxes = sorted([cv2.boundingRect(components[name]) for name in ("left_lens", "right_lens")])
@@ -74,17 +123,22 @@ class MeasurementExtractor:
                 
                 for key in ("lens_width", "lens_height", "bridge_width"):
                     evidence[key] = {
-                        "source": "projected_lens_masks", 
+                        "source": MeasurementProvenance.AI_ESTIMATED.value, 
                         "confidence": ai_confidence,
                         "confidence_kind": "segmentation", 
                         "ai_confidence": ai_confidence,
+                        "detection_method": "ai_segmentation",
+                        "hinge_assisted": False,
                         "scale_calibrated": known_frame_width_mm is not None
                     }
-        if side is not None:
-            for key in ("temple_length", "temple_curve_angle"):
-                evidence[key] = {"source": "estimated_from_side", "confidence": None}
         if top is not None:
-            evidence["rim_thickness"] = {"source": "estimated_from_top", "confidence": None}
+            evidence["rim_thickness"] = {
+                "source": MeasurementProvenance.AI_ESTIMATED.value, 
+                "confidence": 0.55,
+                "detection_method": "geometry_proposal",
+                "ai_confidence": None,
+                "hinge_assisted": False
+            }
 
         frame_width = w * mm_per_px
         lens_width = lens_w_px * mm_per_px
@@ -93,8 +147,23 @@ class MeasurementExtractor:
 
         temple_length = frame_width * 0.97
         temple_curve_angle = 28.0
+        
+        # Update temple evidence based on computed value from frame width
+        if known_frame_width_mm is not None or any(name in components and np.any(components[name]) for name in ("left_lens", "right_lens")):
+            # Temple length is geometry-derived from frame width
+            evidence["temple_length"]["source"] = MeasurementProvenance.GEOMETRY_ASSISTED.value
+            evidence["temple_length"]["confidence"] = 0.65
+            evidence["temple_length"]["detection_method"] = "geometry_proposal"
+        
         if side is not None:
             temple_length, temple_curve_angle = self._measure_temple(side)
+            # Update evidence with side measurement
+            evidence["temple_length"]["source"] = MeasurementProvenance.AI_ESTIMATED.value
+            evidence["temple_length"]["confidence"] = 0.70
+            evidence["temple_length"]["detection_method"] = "geometry_proposal"
+            evidence["temple_curve_angle"]["source"] = MeasurementProvenance.AI_ESTIMATED.value
+            evidence["temple_curve_angle"]["confidence"] = 0.65
+            evidence["temple_curve_angle"]["detection_method"] = "geometry_proposal"
         
         # Refine temple attachment estimates using hinge positions if available
         if hinge_positions and 'left_hinge' in hinge_positions and 'right_hinge' in hinge_positions:
@@ -107,6 +176,7 @@ class MeasurementExtractor:
                 refined_frame_width = (hinge_spacing_px * mm_per_px) / 0.95
                 evidence["frame_width"]["hinge_refined"] = True
                 evidence["frame_width"]["hinge_spacing_px"] = hinge_spacing_px
+                evidence["temple_length"]["hinge_assisted"] = True
 
         rim_thickness = max(0.8, frame_width * 0.008)
         if top is not None:
@@ -120,6 +190,10 @@ class MeasurementExtractor:
         bridge_width    = self._clamp(bridge_width,   10.0,  28.0, "bridge_width")
         temple_length   = self._clamp(temple_length, 120.0, 160.0, "temple_length")
         rim_thickness   = self._clamp(rim_thickness,   0.8,   6.0, "rim_thickness")
+
+        # Validate measurement evidence before returning
+        REQUIRED_FIELDS = ("frame_width", "lens_width", "lens_height", "bridge_width", "temple_length")
+        self._validate_evidence(evidence, REQUIRED_FIELDS)
 
         measurements = Measurements(
             measurement_evidence=evidence,
@@ -158,9 +232,14 @@ class MeasurementExtractor:
         color: str,
     ) -> Measurements:
         return Measurements(
-            measurement_evidence={key: {"source": "assumed", "confidence": None}
-                                  for key in ("frame_width", "lens_width", "lens_height", "bridge_width",
-                                              "temple_length", "temple_curve_angle", "rim_thickness")},
+            measurement_evidence={key: {
+                "source": MeasurementProvenance.TEMPLATE_ASSUMED.value, 
+                "confidence": None,
+                "detection_method": "heuristic",
+                "ai_confidence": None,
+                "hinge_assisted": False
+            } for key in ("frame_width", "lens_width", "lens_height", "bridge_width",
+                          "temple_length", "temple_curve_angle", "rim_thickness")},
             frame_width=145.0,
             lens_width=54.0,
             lens_height=50.0,

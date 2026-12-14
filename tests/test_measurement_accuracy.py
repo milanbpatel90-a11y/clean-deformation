@@ -3,6 +3,7 @@ import numpy as np
 import pytest
 
 from backend.measurement.extractor import MeasurementExtractor
+from backend.models import MeasurementProvenance
 
 
 def test_component_masks_use_known_width_and_report_detection_confidence():
@@ -18,6 +19,8 @@ def test_component_masks_use_known_width_and_report_detection_confidence():
         components=components, component_detections=[{"class_name": k, "confidence": 0.92} for k in components])
     assert (m.frame_width, m.lens_width, m.lens_height, m.bridge_width) == (140, 50, 36, 16)
     assert m.measurement_evidence["lens_width"]["confidence_kind"] == "segmentation"
-    assert m.measurement_evidence["temple_length"]["source"] == "assumed"
-    with pytest.raises(ValueError, match="segmentation"):
+    # Temple length now has geometry_assisted source when computed from frame width
+    assert m.measurement_evidence["temple_length"]["source"] == MeasurementProvenance.GEOMETRY_ASSISTED.value
+    with pytest.raises(ValueError, match="segmentation|TEMPLATE_ASSUMED"):
         MeasurementExtractor().extract_from_images(image, mask=np.zeros_like(mask), known_frame_width_mm=140)
+

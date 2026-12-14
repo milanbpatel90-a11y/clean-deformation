@@ -33,6 +33,14 @@ class MeasurementFuser:
         any_ms = [m for ms_list in by_view.values() for m in ms_list]
         front_ms = by_view.get("front", [])
         base_ms = front_ms[0] if front_ms else any_ms[0]
+        
+        # Track fusion quality metrics
+        fusion_quality = {
+            "data_sources_count": len(views),
+            "ai_detection_coverage": 0,
+            "confidence_range": [1.0, 0.0],
+            "outliers_rejected": 0
+        }
 
         def weighted_avg(attr: str, preferred: list[str] | None = None) -> float | None:
             def collect(only: list[str] | None) -> list[tuple[float, float]]:
@@ -46,8 +54,28 @@ class MeasurementFuser:
                         if val is None:
                             continue
                         try:
-                            score = m.measurement_evidence.get(attr, {}).get("confidence")
-                            pairs.append((float(val), w * (max(.01, float(score)) if score is not None else 1.)))
+                            evidence_dict = m.measurement_evidence.get(attr, {})
+                            score = evidence_dict.get("confidence")
+                            detection_method = evidence_dict.get("detection_method")
+                            
+                            # Prioritize AI segmentation (weight 1.0) over geometry proposals (weight 0.7)
+                            method_weight = 1.0
+                            if detection_method == "geometry_proposal":
+                                method_weight = 0.7
+                            elif detection_method == "heuristic":
+                                method_weight = 0.5
+                            elif detection_method == "ai_segmentation":
+                                method_weight = 1.0
+                                fusion_quality["ai_detection_coverage"] += 1
+                            
+                            confidence_weight = max(.01, float(score)) if score is not None else 1.0
+                            total_weight = w * method_weight * confidence_weight
+                            pairs.append((float(val), total_weight))
+                            
+                            # Track confidence range
+                            if score is not None:
+                                fusion_quality["confidence_range"][0] = min(fusion_quality["confidence_range"][0], score)
+                                fusion_quality["confidence_range"][1] = max(fusion_quality["confidence_range"][1], score)
                         except (TypeError, ValueError):
                             continue
                 return pairs
@@ -61,12 +89,14 @@ class MeasurementFuser:
                 return None
             values = np.array([p[0] for p in pairs], dtype=float)
             weights = np.array([p[1] for p in pairs], dtype=float)
+            original_count = len(values)
             if len(values) >= 3:
                 median = float(np.median(values))
                 mad = float(np.median(np.abs(values - median)))
                 mad = max(mad, 0.02 * abs(median), 1e-6)
                 keep = np.abs(values - median) <= 3.0 * mad
                 values, weights = values[keep], weights[keep]
+                fusion_quality["outliers_rejected"] += (original_count - len(values))
             if len(values) == 0:
                 return None
             return float(np.average(values, weights=weights))
@@ -103,11 +133,22 @@ class MeasurementFuser:
 
         evidence = base_ms.measurement_evidence.copy()
         for key in ("temple_length", "temple_curve_angle"):
-            if any(m.measurement_evidence.get(key, {}).get("source") == "estimated_from_side"
+            side_sources = ["estimated_from_side", "ai_estimated", "geometry_assisted"]
+            if any(m.measurement_evidence.get(key, {}).get("source") in side_sources
                    for m in by_view.get("side", [])):
-                evidence[key] = {"source": "estimated_from_side", "confidence": None}
+                existing = evidence.get(key, {})
+                if isinstance(existing, dict):
+                    existing["source"] = "ai_estimated"
+                else:
+                    evidence[key] = {"source": "ai_estimated", "confidence": 0.65}
+        
+        # Normalize confidence range for output
+        if fusion_quality["confidence_range"][0] > fusion_quality["confidence_range"][1]:
+            fusion_quality["confidence_range"] = [0.0, 1.0]
+        
         return Measurements(
             measurement_evidence=evidence,
+            fusion_quality=fusion_quality,
             frame_width=round(frame_width, 1),
             lens_width=round(lens_width, 1),
             lens_height=round(lens_height, 1),

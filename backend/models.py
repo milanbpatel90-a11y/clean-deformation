@@ -55,9 +55,18 @@ class BridgeType(str, Enum):
     STRAIGHT = "straight"
 
 
+class MeasurementProvenance(str, Enum):
+    MEASURED = "measured"
+    MERCHANT_CONFIRMED = "merchant_confirmed"
+    AI_ESTIMATED = "ai_estimated"
+    GEOMETRY_ASSISTED = "geometry_assisted"
+    TEMPLATE_ASSUMED = "template_assumed"
+
+
 class Measurements(BaseModel):
     ear_bend_delta: float = Field(default=0,ge=-3,le=3,allow_inf_nan=False)
     measurement_evidence: dict[str, dict[str, Any]] = Field(default_factory=dict)
+    fusion_quality: dict[str, Any] | None = Field(default=None, description="Fusion quality metrics")
     frame_width: float = Field(..., gt=0, allow_inf_nan=False, description="Total frame width in mm")
     lens_width: float = Field(..., gt=0, allow_inf_nan=False, description="Single lens width in mm")
     lens_height: float = Field(..., gt=0, allow_inf_nan=False, description="Single lens height in mm")

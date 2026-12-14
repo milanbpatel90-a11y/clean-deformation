@@ -78,6 +78,35 @@ def temple_centerline(mesh, stations=64, pivot=None):
     return np.array(centers)
 
 
+def temple_centerline_from_hinge(mesh, hinge_position, requested_temple_length, stations=64):
+    """
+    Compute temple centerline starting from hinge position.
+    Validates arc length matches requested_temple_length within 2mm.
+    
+    Args:
+        mesh: Temple mesh
+        hinge_position: 3D position of hinge (x, y, z) in mm
+        requested_temple_length: Expected temple length in mm
+        stations: Number of sampling stations along the temple
+    
+    Returns:
+        np.ndarray: Array of centerline points
+    
+    Raises:
+        ValueError: If arc length differs from requested by more than 2mm
+    """
+    centerline = temple_centerline(mesh, stations=stations, pivot=hinge_position)
+    computed_length = arc_length(centerline)
+    
+    if abs(computed_length - requested_temple_length) > 2.0:
+        raise ValueError(
+            f"Temple arc length {computed_length:.1f}mm differs from requested "
+            f"{requested_temple_length:.1f}mm by more than 2mm"
+        )
+    
+    return centerline
+
+
 def arc_length(points):
     return float(np.linalg.norm(np.diff(points, axis=0), axis=1).sum())
 

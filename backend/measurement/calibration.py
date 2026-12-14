@@ -4,7 +4,7 @@ from typing import Literal
 
 import cv2
 import numpy as np
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from backend.models import Measurements
 
@@ -25,6 +25,32 @@ class Calibration(BaseModel):
     marker_mm: float | None = Field(None,gt=0)
     marker_pixels: float | None = Field(None,gt=0)
     marker_coplanar: bool = False
+    hinge_left_mm: tuple[float, float, float] | None = Field(None, description="Left hinge position in mm (x, y, z)")
+    hinge_right_mm: tuple[float, float, float] | None = Field(None, description="Right hinge position in mm (x, y, z)")
+
+    @field_validator("hinge_left_mm")
+    @classmethod
+    def validate_hinge_left(cls, v):
+        if v is not None and v[0] >= 0:
+            raise ValueError("Left hinge x coordinate must be negative")
+        return v
+
+    @field_validator("hinge_right_mm")
+    @classmethod
+    def validate_hinge_right(cls, v):
+        if v is not None and v[0] <= 0:
+            raise ValueError("Right hinge x coordinate must be positive")
+        return v
+
+    def calibration_completeness_score(self) -> float:
+        """Return 0.0-1.0 based on how many required dimensions have merchant/physical source."""
+        merchant_sources = {"merchant_provided", "physically_measured"}
+        count = 0
+        for field in FIELDS:
+            val = getattr(self, field)
+            if val is not None and self.source in merchant_sources:
+                count += 1
+        return count / len(FIELDS)
 
     @classmethod
     def with_frame_reference(cls,calibration,known_width):
@@ -57,6 +83,16 @@ def apply_calibration(base, calibration, pixels=None):
     pixels = pixels or {}
     if all(key in anchors for key in FIELDS):
         pixels = {}
+    
+    # Validate hinge positions against frame geometry
+    if calibration.hinge_left_mm and calibration.hinge_right_mm and "frame_width" in anchors:
+        hinge_spacing = abs(calibration.hinge_right_mm[0] - calibration.hinge_left_mm[0])
+        frame_width = anchors["frame_width"]
+        # Hinges should be near ±frame_width/2
+        expected_hinge_spacing = frame_width * 0.95  # Typically 95% of frame width
+        if abs(hinge_spacing - expected_hinge_spacing) > frame_width * 0.15:
+            raise ValueError(f"Hinge spacing {hinge_spacing:.1f}mm inconsistent with frame width {frame_width:.1f}mm")
+    
     scales = []
     if calibration.marker_mm is not None or calibration.marker_pixels is not None:
         if not (calibration.marker_mm and calibration.marker_pixels and calibration.marker_coplanar):
