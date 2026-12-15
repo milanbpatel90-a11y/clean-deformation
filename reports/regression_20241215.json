@@ -1,0 +1,52 @@
+{
+  "timestamp": "2026-12-15T14:13:26.035888",
+  "baseline_test_count": 178,
+  "test_runs": [
+    {
+      "name": "main_suite",
+      "counts": {
+        "passed": 255,
+        "failed": 55,
+        "skipped": 3,
+        "errors": 5
+      },
+      "duration_seconds": 268.2347514629364,
+      "failed_tests": []
+    },
+    {
+      "name": "integration_tests",
+      "counts": {
+        "passed": 15,
+        "failed": 13,
+        "skipped": 1,
+        "errors": 0
+      },
+      "duration_seconds": 52.518343448638916,
+      "failed_tests": [
+        "tests/integration/test_photo_to_glb.py::test_photo_to_glb_metal_product",
+        "tests/integration/test_photo_to_glb.py::test_photo_to_glb_browline_product",
+        "tests/integration/test_photo_to_glb.py::test_photo_to_glb_dimension_validation",
+        "tests/integration/test_photo_to_glb.py::test_photo_to_glb_vto_anchors",
+        "tests/integration/test_photo_to_glb.py::test_photo_to_glb_metadata_validation",
+        "tests/integration/test_photo_to_glb.py::test_photo_to_glb_multiple_products",
+        "tests/integration/test_video_to_glb.py::test_video_to_glb_with_merchant_calibration",
+        "tests/integration/test_video_to_glb.py::test_video_to_glb_without_calibration",
+        "tests/integration/test_video_to_glb.py::test_video_multiple_views_fusion",
+        "tests/integration/test_video_to_glb.py::test_video_calibration_confidence_validation",
+        "tests/integration/test_video_to_glb.py::test_video_temporal_consistency",
+        "tests/integration/test_video_to_glb.py::test_video_extraction_api_integration",
+        "tests/integration/test_video_to_glb.py::test_video_approval_workflow"
+      ]
+    }
+  ],
+  "summary": {
+    "total_tests": 342,
+    "total_passed": 270,
+    "total_failed": 68,
+    "total_skipped": 4,
+    "test_pass_rate": 78.95,
+    "test_count_increase": 164,
+    "total_duration_seconds": 320.75,
+    "baseline_test_count": 178
+  }
+}

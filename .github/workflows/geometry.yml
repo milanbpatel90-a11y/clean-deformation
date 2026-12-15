@@ -20,3 +20,13 @@ jobs:
       - run: pip install -r requirements-review.txt
       - run: python -c "import open3d"
       - run: python -m pytest -q -rs
+      - name: Run integration tests
+        run: python -m pytest tests/integration/ -v --tb=short
+      - name: Upload GLB artifacts
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: integration-test-glbs
+          path: output/*.glb
+          retention-days: 7
+          if-no-files-found: ignore

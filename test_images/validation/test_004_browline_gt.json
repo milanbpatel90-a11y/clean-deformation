@@ -1,0 +1,21 @@
+{
+  "product_id": "test_004_browline",
+  "frame_width": 145.0,
+  "lens_width": 52.0,
+  "lens_height": 38.0,
+  "bridge_width": 20.0,
+  "temple_length": 145.0,
+  "material": "mixed",
+  "shape": "browline",
+  "rim_type": "semi_rimless",
+  "notes": "Browline frame with acetate top bar and wire lower rim. Characteristic vintage style.",
+  "tolerance_mm": {
+    "frame_width": 5.0,
+    "lens_width": 3.0,
+    "lens_height": 3.0,
+    "bridge_width": 2.0,
+    "temple_length": 10.0
+  },
+  "source": "estimated_from_typical_proportions",
+  "last_updated": "2024-12-15"
+}

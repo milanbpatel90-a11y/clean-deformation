@@ -1,6 +1,7 @@
 """Independently measure the world-space geometry reloaded from serialized GLB."""
 from io import BytesIO
 from fractions import Fraction
+from pathlib import Path
 
 import numpy as np
 import trimesh
@@ -85,6 +86,8 @@ class ValidationReport:
     def __init__(self):
         self.passed = True
         self.findings = []
+        self.dimensions_dict = {}
+        self.metadata_errors = []
     
     def add_finding(self, severity, component, message):
         """Add a validation finding."""
@@ -99,7 +102,9 @@ class ValidationReport:
     def to_dict(self):
         return {
             "passed": self.passed,
-            "findings": self.findings
+            "findings": self.findings,
+            "dimensions": self.dimensions_dict,
+            "metadata_errors": self.metadata_errors
         }
 
 
@@ -292,3 +297,191 @@ def validate_interfaces(scene, target, contract):
         except KeyError as exc:
             raise ValueError(f"{side}: incomplete calibrated interface {exc}") from exc
     return actual
+
+
+def validate_glb_file(glb_path: Path | str) -> ValidationReport:
+    """Load and validate a GLB file, returning detailed ValidationReport.
+    
+    Runs comprehensive checks:
+    - Structure: required components, materials
+    - Anchors: VTO anchor positions and validity
+    - Intersections: self-intersections and uncertified contacts
+    - Metadata: required fields and values
+    
+    Args:
+        glb_path: Path to GLB file
+    
+    Returns:
+        ValidationReport with pass/fail status and detailed findings
+    """
+    report = ValidationReport()
+    glb_path = Path(glb_path)
+    
+    if not glb_path.exists():
+        report.add_finding("error", "file", f"GLB file not found: {glb_path}")
+        return report
+    
+    # Load GLB
+    try:
+        scene = trimesh.load(str(glb_path), force="scene", process=False)
+    except Exception as e:
+        report.add_finding("error", "file", f"Failed to load GLB: {e}")
+        return report
+    
+    # Check required components
+    required_components = ["Frame", "LeftLens", "RightLens", "LeftTemple", "RightTemple"]
+    missing = [comp for comp in required_components if comp not in scene.geometry]
+    if missing:
+        report.add_finding("error", "structure", f"Missing required components: {', '.join(missing)}")
+    else:
+        report.add_finding("info", "structure", f"All required components present ({len(scene.geometry)} total)")
+    
+    # Check materials
+    materials_ok = True
+    for name, mesh in scene.geometry.items():
+        if isinstance(mesh, trimesh.Trimesh):
+            if not hasattr(mesh, "visual") or not hasattr(mesh.visual, "material") or mesh.visual.material is None:
+                report.add_finding("warning", name, "Missing material definition")
+                materials_ok = False
+    
+    if materials_ok:
+        report.add_finding("info", "materials", "All components have material definitions")
+    
+    # Check metadata
+    if "coordinate_units" not in scene.metadata:
+        report.add_finding("error", "metadata", "Missing coordinate_units field")
+    elif scene.metadata["coordinate_units"] != "m":
+        report.add_finding("error", "metadata", f"coordinate_units should be 'm', got '{scene.metadata['coordinate_units']}'")
+    else:
+        report.add_finding("info", "metadata", "Coordinate units correctly set to meters")
+    
+    # Check extras metadata
+    extras = scene.metadata.get("extras", {})
+    if not extras:
+        report.add_finding("error", "metadata", "Missing extras metadata")
+    else:
+        # Check anchors
+        anchors = extras.get("anchors", {})
+        required_anchors = ["NoseBridge", "LeftHinge", "RightHinge"]
+        missing_anchors = [anc for anc in required_anchors if anc not in anchors]
+        
+        if missing_anchors:
+            report.add_finding("error", "anchors", f"Missing VTO anchors: {', '.join(missing_anchors)}")
+        else:
+            # Validate anchor positions
+            try:
+                nose = np.array(anchors["NoseBridge"]) * 1000  # to mm
+                left_hinge = np.array(anchors["LeftHinge"]) * 1000
+                right_hinge = np.array(anchors["RightHinge"]) * 1000
+                
+                # Check NoseBridge near origin
+                nose_dist = np.linalg.norm(nose[:2])
+                if nose_dist > 15.0:
+                    report.add_finding("warning", "anchors", f"NoseBridge {nose_dist:.1f}mm from origin, expected ≤15mm")
+                
+                # Check hinge positions
+                if not (-90 <= left_hinge[0] <= -50):
+                    report.add_finding("warning", "anchors", f"LeftHinge x={left_hinge[0]:.1f}mm outside expected range [-90, -50]")
+                
+                if not (50 <= right_hinge[0] <= 90):
+                    report.add_finding("warning", "anchors", f"RightHinge x={right_hinge[0]:.1f}mm outside expected range [50, 90]")
+                
+                # Check symmetry
+                symmetry_error = abs(abs(left_hinge[0]) - abs(right_hinge[0]))
+                if symmetry_error > 10.0:
+                    report.add_finding("warning", "anchors", f"Hinge asymmetry {symmetry_error:.1f}mm exceeds 10mm")
+                else:
+                    report.add_finding("info", "anchors", "VTO anchors correctly positioned")
+                
+            except Exception as e:
+                report.add_finding("error", "anchors", f"Invalid anchor data: {e}")
+        
+        # Check defirmation metadata
+        defirmation = extras.get("defirmation", {})
+        if not defirmation:
+            report.add_finding("error", "metadata", "Missing defirmation metadata")
+        else:
+            required_fields = ["frame_width", "template_used", "material"]
+            missing_fields = [f for f in required_fields if f not in defirmation]
+            if missing_fields:
+                report.add_finding("error", "metadata", f"Missing defirmation fields: {', '.join(missing_fields)}")
+            else:
+                # Validate frame_width
+                frame_width = defirmation.get("frame_width", 0)
+                if not (100 <= frame_width <= 200):
+                    report.add_finding("warning", "dimensions", f"Frame width {frame_width:.1f}mm outside typical range [100, 200]")
+                else:
+                    report.add_finding("info", "metadata", "Defirmation metadata complete and valid")
+    
+    # Check geometry validity
+    geometry_valid = True
+    for name, mesh in scene.geometry.items():
+        if not isinstance(mesh, trimesh.Trimesh):
+            continue
+        
+        # Check finite vertices
+        if not np.isfinite(mesh.vertices).all():
+            report.add_finding("error", name, "Non-finite vertices detected")
+            geometry_valid = False
+        
+        # Check valid face indices
+        if len(mesh.faces) > 0:
+            if mesh.faces.min() < 0 or mesh.faces.max() >= len(mesh.vertices):
+                report.add_finding("error", name, "Invalid face indices")
+                geometry_valid = False
+            
+            # Check for degenerate triangles
+            areas = mesh.area_faces
+            degenerate = np.sum(areas < 1e-10)
+            if degenerate > 0:
+                report.add_finding("warning", name, f"{degenerate} degenerate triangles (area < 1e-10)")
+                geometry_valid = False
+    
+    if geometry_valid:
+        report.add_finding("info", "geometry", "All geometry valid (finite vertices, valid indices, no degenerate triangles)")
+    
+    # Check for self-intersections
+    try:
+        validate_intersections(scene)
+        report.add_finding("info", "intersections", "No self-intersections or uncertified contacts detected")
+    except ValueError as e:
+        if "Open3D" in str(e):
+            report.add_finding("warning", "intersections", "Open3D not available, intersection check skipped")
+        else:
+            report.add_finding("error", "intersections", str(e))
+    except ImportError:
+        report.add_finding("warning", "intersections", "Open3D not available, intersection check skipped")
+    
+    # Extract dimensions for reporting
+    dimensions = {}
+    try:
+        # Measure frame width
+        front_parts = ["Frame", "Bridge", "LeftLens", "RightLens", "LeftRim", "RightRim"]
+        x_coords = []
+        for name in front_parts:
+            if name in scene.geometry:
+                bounds = scene.geometry[name].bounds
+                x_coords.extend([bounds[0, 0], bounds[1, 0]])
+        
+        if x_coords:
+            frame_width_mm = (max(x_coords) - min(x_coords)) * 1000
+            dimensions["frame_width"] = frame_width_mm
+        
+        # Measure lens dimensions
+        for side in ["Left", "Right"]:
+            lens_name = f"{side}Lens"
+            if lens_name in scene.geometry:
+                extents = scene.geometry[lens_name].extents * 1000
+                dimensions[f"{side.lower()}_lens_width"] = extents[0]
+                dimensions[f"{side.lower()}_lens_height"] = extents[1]
+        
+        # Measure bridge
+        if "Bridge" in scene.geometry:
+            dimensions["bridge_width"] = scene.geometry["Bridge"].extents[0] * 1000
+        
+        report.dimensions_dict = dimensions
+        
+    except Exception as e:
+        report.add_finding("warning", "dimensions", f"Could not extract dimensions: {e}")
+    
+    return report

@@ -1,0 +1,21 @@
+{
+  "product_id": "test_000_metal",
+  "frame_width": 140.0,
+  "lens_width": 51.0,
+  "lens_height": 36.0,
+  "bridge_width": 18.0,
+  "temple_length": 140.0,
+  "material": "metal",
+  "shape": "geometric",
+  "rim_type": "full_rim",
+  "notes": "Metal geometric frame with nose pads. Typical aviator-style proportions.",
+  "tolerance_mm": {
+    "frame_width": 5.0,
+    "lens_width": 3.0,
+    "lens_height": 3.0,
+    "bridge_width": 2.0,
+    "temple_length": 10.0
+  },
+  "source": "estimated_from_typical_proportions",
+  "last_updated": "2024-12-15"
+}
