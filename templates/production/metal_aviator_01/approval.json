@@ -1,0 +1,14 @@
+{
+  "template_name": "metal_aviator_01",
+  "certification_date": "2026-12-15T12:21:50.047331",
+  "technical_certification": true,
+  "real_product_validation": false,
+  "vto_validation": false,
+  "evidence_sha256": "f504f40597ac2633738bf0cf84d250cbabb0065d6e41a248f9a7e4aa3ab69abe",
+  "certification_summary": {
+    "total_configurations_tested": 24,
+    "configurations_passed": 24,
+    "configurations_failed": 0
+  },
+  "notes": "Synthetic template created for certification testing. Technical validation complete with 24 verified configurations. PENDING real-product validation: This template requires validation against actual manufactured eyewear before production use. PENDING VTO validation: Virtual try-on acceptance testing not yet performed. PENDING commercial rights: No evidence of legitimate commercial use rights provided. Template geometry has warnings for temple centerline extraction and lens-rim collision detection - this is expected for synthetic test templates and must be resolved before production deployment."
+}

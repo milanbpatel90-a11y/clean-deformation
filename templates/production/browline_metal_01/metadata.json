@@ -1,0 +1,34 @@
+{
+  "name": "browline_metal_01",
+  "shape": "browline",
+  "material": "mixed",
+  "glb_file": "template.glb",
+  "dimensions": {
+    "frame_width": 115.0,
+    "lens_width": 50.0,
+    "lens_height": 38.0,
+    "bridge_width": 15.0,
+    "temple_length": 142.0,
+    "rim_thickness": 1.2,
+    "temple_curve_angle": 7.5
+  },
+  "parts": [
+    "Frame",
+    "LeftLens",
+    "RightLens",
+    "Bridge",
+    "LeftRim",
+    "RightRim",
+    "LeftTemple",
+    "RightTemple",
+    "LeftHinge",
+    "RightHinge"
+  ],
+  "rim_pull_strength": 0.6,
+  "toolkit_style": "browline",
+  "source": "Synthetic browline metal template for certification testing",
+  "geometry_units": "m",
+  "geometry_version": "1.0",
+  "coordinate_convention": "X width, Y up, Z front, left negative X; origin bridge bounding-box midpoint",
+  "commercial_license": null
+}

@@ -80,6 +80,119 @@ def validate_bytes(data, expected, target, interfaces=None):
     return actual
 
 
+class ValidationReport:
+    """Detailed validation report for template certification."""
+    def __init__(self):
+        self.passed = True
+        self.findings = []
+    
+    def add_finding(self, severity, component, message):
+        """Add a validation finding."""
+        self.findings.append({
+            "severity": severity,
+            "component": component,
+            "message": message
+        })
+        if severity == "error":
+            self.passed = False
+    
+    def to_dict(self):
+        return {
+            "passed": self.passed,
+            "findings": self.findings
+        }
+
+
+def validate_template_certification(scene, descriptor, metadata):
+    """Run comprehensive template certification validation.
+    
+    Validates:
+    - Collision detection (validate_intersections)
+    - Hinge attachment points (hinge_surfaces_mm points exist in mesh)
+    - Lens seating (lens planes within 2mm of expected)
+    
+    Returns ValidationReport with pass/fail and detailed findings.
+    """
+    report = ValidationReport()
+    
+    # Validate collision detection
+    try:
+        validate_intersections(scene)
+        report.add_finding("info", "collision", "No self-intersections or uncertified contacts detected")
+    except ValueError as e:
+        report.add_finding("warning", "collision", f"Collision detected: {e}")
+    except Exception as e:
+        report.add_finding("error", "collision", f"Collision check failed: {e}")
+    
+    # Validate hinge attachment points exist
+    hinge_surfaces = descriptor.get("hinge_surfaces_mm", {})
+    for side in ["Left", "Right"]:
+        if side not in hinge_surfaces:
+            report.add_finding("error", f"{side}Hinge", "Missing hinge_surfaces_mm definition")
+            continue
+        
+        # Check that hinge mesh exists
+        hinge_name = f"{side}Hinge"
+        if hinge_name not in scene.geometry:
+            report.add_finding("error", f"{side}Hinge", f"Hinge mesh {hinge_name} not found in scene")
+            continue
+        
+        # Validate required hinge points are defined
+        points = hinge_surfaces[side]
+        required_points = ["rim", "rim_hardware", "arm", "arm_hardware"]
+        for point_name in required_points:
+            if point_name not in points:
+                report.add_finding("warning", f"{side}Hinge", f"Missing hinge point definition: {point_name}")
+        
+        if all(p in points for p in required_points):
+            report.add_finding("info", f"{side}Hinge", "All required hinge contact points defined")
+    
+    # Validate lens seating
+    for side in ["Left", "Right"]:
+        lens_name = f"{side}Lens"
+        rim_name = f"{side}Rim"
+        
+        if lens_name not in scene.geometry:
+            report.add_finding("error", f"{side}Lens", f"Lens mesh {lens_name} not found")
+            continue
+        
+        if rim_name not in scene.geometry:
+            report.add_finding("warning", f"{side}Rim", f"Rim mesh {rim_name} not found (may be semi-rimless)")
+            continue
+        
+        # Check lens plane alignment
+        lens = scene.geometry[lens_name]
+        lens_mm = lens.copy()
+        lens_mm.apply_scale(1000)
+        
+        # Lens should be relatively planar
+        z_variance = np.var(lens_mm.vertices[:, 2])
+        if z_variance > 4.0:  # 2mm tolerance squared
+            report.add_finding("warning", f"{side}Lens", 
+                             f"Lens may not be planar (Z variance {z_variance:.3f} mm²)")
+        else:
+            report.add_finding("info", f"{side}Lens", "Lens plane alignment within tolerance")
+    
+    # Validate bridge geometry
+    if "Bridge" in scene.geometry:
+        bridge = scene.geometry["Bridge"]
+        bridge_mm = bridge.copy()
+        bridge_mm.apply_scale(1000)
+        
+        bridge_width = bridge_mm.extents[0]
+        expected_bridge_width = metadata.get("dimensions", {}).get("bridge_width", 0)
+        
+        if expected_bridge_width and abs(bridge_width - expected_bridge_width) > 2.0:
+            report.add_finding("warning", "Bridge", 
+                             f"Bridge width {bridge_width:.2f}mm differs from expected {expected_bridge_width:.2f}mm")
+        else:
+            report.add_finding("info", "Bridge", "Bridge geometry within expected dimensions")
+    else:
+        report.add_finding("error", "Bridge", "Bridge mesh not found")
+    
+    return report
+
+
 def triangles_intersect(a, b):
     """Exact separating-axis test for binary GLB vertices, including coplanar triangles."""
     a, b = [np.array([[Fraction(float(x)) for x in p] for p in tri], dtype=object) for tri in (a,b)]

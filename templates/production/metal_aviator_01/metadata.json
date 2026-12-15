@@ -1,0 +1,34 @@
+{
+  "name": "metal_aviator_01",
+  "shape": "aviator",
+  "material": "metal",
+  "glb_file": "template.glb",
+  "dimensions": {
+    "frame_width": 124.0,
+    "lens_width": 55.0,
+    "lens_height": 50.0,
+    "bridge_width": 14.0,
+    "temple_length": 140.0,
+    "rim_thickness": 1.0,
+    "temple_curve_angle": 8.0
+  },
+  "parts": [
+    "Frame",
+    "LeftLens",
+    "RightLens",
+    "Bridge",
+    "LeftRim",
+    "RightRim",
+    "LeftTemple",
+    "RightTemple",
+    "LeftHinge",
+    "RightHinge"
+  ],
+  "rim_pull_strength": 0.75,
+  "toolkit_style": "aviator",
+  "source": "Synthetic metal aviator template for certification testing",
+  "geometry_units": "m",
+  "geometry_version": "1.0",
+  "coordinate_convention": "X width, Y up, Z front, left negative X; origin bridge bounding-box midpoint",
+  "commercial_license": null
+}

@@ -1,0 +1,228 @@
+{
+  "template_name": "browline_metal_01",
+  "glb_sha256": "dffb2fdfad5c6c6e1ff3b2f069463448aa890718f414fce07c8c5f1be927c17f",
+  "total_configurations": 24,
+  "passed": 24,
+  "failed": 0,
+  "verified_configurations": [
+    {
+      "frame_width": 115.0,
+      "lens_width": 50.0,
+      "lens_height": 38.0,
+      "bridge_width": 15.0,
+      "temple_length": 142.0,
+      "temple_curve_angle": 7.5
+    },
+    {
+      "frame_width": 112.0,
+      "lens_width": 50.0,
+      "lens_height": 38.0,
+      "bridge_width": 15.0,
+      "temple_length": 142.0,
+      "temple_curve_angle": 7.5
+    },
+    {
+      "frame_width": 114.0,
+      "lens_width": 50.0,
+      "lens_height": 38.0,
+      "bridge_width": 15.0,
+      "temple_length": 142.0,
+      "temple_curve_angle": 7.5
+    },
+    {
+      "frame_width": 116.0,
+      "lens_width": 50.0,
+      "lens_height": 38.0,
+      "bridge_width": 15.0,
+      "temple_length": 142.0,
+      "temple_curve_angle": 7.5
+    },
+    {
+      "frame_width": 118.0,
+      "lens_width": 50.0,
+      "lens_height": 38.0,
+      "bridge_width": 15.0,
+      "temple_length": 142.0,
+      "temple_curve_angle": 7.5
+    },
+    {
+      "frame_width": 115.0,
+      "lens_width": 48.0,
+      "lens_height": 38.0,
+      "bridge_width": 15.0,
+      "temple_length": 142.0,
+      "temple_curve_angle": 7.5
+    },
+    {
+      "frame_width": 115.0,
+      "lens_width": 49.0,
+      "lens_height": 38.0,
+      "bridge_width": 15.0,
+      "temple_length": 142.0,
+      "temple_curve_angle": 7.5
+    },
+    {
+      "frame_width": 115.0,
+      "lens_width": 51.0,
+      "lens_height": 38.0,
+      "bridge_width": 15.0,
+      "temple_length": 142.0,
+      "temple_curve_angle": 7.5
+    },
+    {
+      "frame_width": 115.0,
+      "lens_width": 52.0,
+      "lens_height": 38.0,
+      "bridge_width": 15.0,
+      "temple_length": 142.0,
+      "temple_curve_angle": 7.5
+    },
+    {
+      "frame_width": 115.0,
+      "lens_width": 50.0,
+      "lens_height": 36.0,
+      "bridge_width": 15.0,
+      "temple_length": 142.0,
+      "temple_curve_angle": 7.5
+    },
+    {
+      "frame_width": 115.0,
+      "lens_width": 50.0,
+      "lens_height": 37.0,
+      "bridge_width": 15.0,
+      "temple_length": 142.0,
+      "temple_curve_angle": 7.5
+    },
+    {
+      "frame_width": 115.0,
+      "lens_width": 50.0,
+      "lens_height": 39.0,
+      "bridge_width": 15.0,
+      "temple_length": 142.0,
+      "temple_curve_angle": 7.5
+    },
+    {
+      "frame_width": 115.0,
+      "lens_width": 50.0,
+      "lens_height": 40.0,
+      "bridge_width": 15.0,
+      "temple_length": 142.0,
+      "temple_curve_angle": 7.5
+    },
+    {
+      "frame_width": 115.0,
+      "lens_width": 50.0,
+      "lens_height": 38.0,
+      "bridge_width": 12.0,
+      "temple_length": 142.0,
+      "temple_curve_angle": 7.5
+    },
+    {
+      "frame_width": 115.0,
+      "lens_width": 50.0,
+      "lens_height": 38.0,
+      "bridge_width": 22.0,
+      "temple_length": 142.0,
+      "temple_curve_angle": 7.5
+    },
+    {
+      "frame_width": 115.0,
+      "lens_width": 50.0,
+      "lens_height": 38.0,
+      "bridge_width": 15.0,
+      "temple_length": 132.0,
+      "temple_curve_angle": 7.5
+    },
+    {
+      "frame_width": 115.0,
+      "lens_width": 50.0,
+      "lens_height": 38.0,
+      "bridge_width": 15.0,
+      "temple_length": 137.0,
+      "temple_curve_angle": 7.5
+    },
+    {
+      "frame_width": 115.0,
+      "lens_width": 50.0,
+      "lens_height": 38.0,
+      "bridge_width": 15.0,
+      "temple_length": 150.0,
+      "temple_curve_angle": 7.5
+    },
+    {
+      "frame_width": 115.0,
+      "lens_width": 50.0,
+      "lens_height": 38.0,
+      "bridge_width": 15.0,
+      "temple_length": 155.0,
+      "temple_curve_angle": 7.5
+    },
+    {
+      "frame_width": 115.0,
+      "lens_width": 50.0,
+      "lens_height": 38.0,
+      "bridge_width": 15.0,
+      "temple_length": 142.0,
+      "temple_curve_angle": 5
+    },
+    {
+      "frame_width": 115.0,
+      "lens_width": 50.0,
+      "lens_height": 38.0,
+      "bridge_width": 15.0,
+      "temple_length": 142.0,
+      "temple_curve_angle": 7
+    },
+    {
+      "frame_width": 115.0,
+      "lens_width": 50.0,
+      "lens_height": 38.0,
+      "bridge_width": 15.0,
+      "temple_length": 142.0,
+      "temple_curve_angle": 10
+    },
+    {
+      "frame_width": 115.0,
+      "lens_width": 50.0,
+      "lens_height": 38.0,
+      "bridge_width": 15.0,
+      "temple_length": 142.0,
+      "temple_curve_angle": 12
+    },
+    {
+      "frame_width": 115.0,
+      "lens_width": 50.0,
+      "lens_height": 38.0,
+      "bridge_width": 15.0,
+      "temple_length": 142.0,
+      "temple_curve_angle": 15
+    }
+  ],
+  "safe_ranges": {
+    "frame_width": [
+      112.0,
+      118.0
+    ],
+    "lens_width": [
+      48.0,
+      52.0
+    ],
+    "lens_height": [
+      36.0,
+      40.0
+    ],
+    "bridge_width": [
+      12.0,
+      22.0
+    ],
+    "temple_length": [
+      132.0,
+      155.0
+    ],
+    "temple_curve_angle": [
+      5,
+      15
+    ]
+  },
+  "failed_configurations": []
+}

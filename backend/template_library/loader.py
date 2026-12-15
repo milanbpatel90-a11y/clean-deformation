@@ -139,6 +139,92 @@ class TemplateLibrary:
             names.append(name)
         return names
 
+    def validate_template_completeness(self, name: str) -> dict[str, bool]:
+        """Validate that a template bundle has all required fields for certification."""
+        bundle = self.templates_dir / "production" / name
+        if not bundle.is_dir():
+            return {"complete": False, "error": "Template bundle directory not found"}
+        
+        results = {"complete": True}
+        
+        # Check descriptor.json
+        descriptor_path = bundle / "descriptor.json"
+        if not descriptor_path.exists():
+            results["descriptor_exists"] = False
+            results["complete"] = False
+        else:
+            try:
+                with open(descriptor_path, encoding="utf-8") as f:
+                    descriptor = json.load(f)
+                
+                required_fields = ["hinges", "bridge", "rim_loops", "vertex_groups", "hinge_surfaces_mm"]
+                results["descriptor_has_required_fields"] = all(field in descriptor for field in required_fields)
+                
+                # Check hinge_surfaces_mm has Left and Right
+                if "hinge_surfaces_mm" in descriptor:
+                    hinge_sides = set(descriptor["hinge_surfaces_mm"].keys())
+                    results["hinge_surfaces_complete"] = hinge_sides == {"Left", "Right"}
+                else:
+                    results["hinge_surfaces_complete"] = False
+                
+                # Check verified_configurations
+                verified_configs = descriptor.get("verified_configurations", [])
+                results["has_verified_configurations"] = len(verified_configs) >= 10
+                results["verified_configuration_count"] = len(verified_configs)
+                
+                # Check safe_ranges
+                safe_ranges = descriptor.get("safe_ranges", {})
+                results["has_safe_ranges"] = len(safe_ranges) >= 5
+                results["safe_ranges_parameters"] = list(safe_ranges.keys())
+                
+                if not all([results.get("descriptor_has_required_fields", False),
+                           results.get("hinge_surfaces_complete", False),
+                           results.get("has_verified_configurations", False),
+                           results.get("has_safe_ranges", False)]):
+                    results["complete"] = False
+                    
+            except (json.JSONDecodeError, OSError) as e:
+                results["descriptor_valid"] = False
+                results["descriptor_error"] = str(e)
+                results["complete"] = False
+        
+        # Check metadata.json
+        metadata_path = bundle / "metadata.json"
+        if not metadata_path.exists():
+            results["metadata_exists"] = False
+            results["complete"] = False
+        else:
+            try:
+                with open(metadata_path, encoding="utf-8") as f:
+                    metadata = json.load(f)
+                
+                results["metadata_has_dimensions"] = "dimensions" in metadata
+                if "dimensions" in metadata:
+                    dims = metadata["dimensions"]
+                    required_dims = ["frame_width", "lens_width", "lens_height", "bridge_width", "temple_length"]
+                    results["metadata_dimensions_complete"] = all(dim in dims for dim in required_dims)
+                else:
+                    results["metadata_dimensions_complete"] = False
+                
+                results["metadata_has_constraints"] = "constraints" in descriptor if descriptor_path.exists() else False
+                
+                if not all([results.get("metadata_has_dimensions", False),
+                           results.get("metadata_dimensions_complete", False)]):
+                    results["complete"] = False
+                    
+            except (json.JSONDecodeError, OSError) as e:
+                results["metadata_valid"] = False
+                results["metadata_error"] = str(e)
+                results["complete"] = False
+        
+        # Check template.glb exists
+        glb_path = bundle / "template.glb"
+        results["glb_exists"] = glb_path.exists()
+        if not results["glb_exists"]:
+            results["complete"] = False
+        
+        return results
+
     def _build_profile(
         self,
         name: str,
