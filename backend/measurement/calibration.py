@@ -88,10 +88,11 @@ def apply_calibration(base, calibration, pixels=None):
     if calibration.hinge_left_mm and calibration.hinge_right_mm and "frame_width" in anchors:
         hinge_spacing = abs(calibration.hinge_right_mm[0] - calibration.hinge_left_mm[0])
         frame_width = anchors["frame_width"]
-        # Hinges should be near ±frame_width/2
-        expected_hinge_spacing = frame_width * 0.95  # Typically 95% of frame width
-        if abs(hinge_spacing - expected_hinge_spacing) > frame_width * 0.15:
-            raise ValueError(f"Hinge spacing {hinge_spacing:.1f}mm inconsistent with frame width {frame_width:.1f}mm")
+        # Hinges should be near ±frame_width/2 (typically 95% of frame width)
+        # Allow 5% tolerance to accommodate temple attachment geometry variations
+        expected_hinge_spacing = frame_width * 0.95
+        if abs(hinge_spacing - expected_hinge_spacing) > frame_width * 0.05:
+            raise ValueError(f"Hinge spacing {hinge_spacing:.1f}mm inconsistent with frame width {frame_width:.1f}mm (expected ~{expected_hinge_spacing:.1f}mm ± {frame_width * 0.05:.1f}mm)")
     
     scales = []
     if calibration.marker_mm is not None or calibration.marker_pixels is not None:

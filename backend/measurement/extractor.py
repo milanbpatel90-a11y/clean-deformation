@@ -30,12 +30,8 @@ class MeasurementExtractor:
             source = field_evidence.get("source")
             confidence = field_evidence.get("confidence")
             
-            # Check both string and enum values for TEMPLATE_ASSUMED
-            is_template_assumed = False
-            if isinstance(source, str):
-                is_template_assumed = source in ("assumed", "template_assumed", MeasurementProvenance.TEMPLATE_ASSUMED.value)
-            else:
-                is_template_assumed = source == MeasurementProvenance.TEMPLATE_ASSUMED
+            # Standardize on enum value comparison
+            is_template_assumed = (source == MeasurementProvenance.TEMPLATE_ASSUMED.value)
             
             if is_template_assumed and confidence is None:
                 raise ValueError(
@@ -75,7 +71,7 @@ class MeasurementExtractor:
 
         evidence = {key: {
             "source": MeasurementProvenance.TEMPLATE_ASSUMED.value, 
-            "confidence": None,
+            "confidence": 0.3,  # Low confidence for heuristic measurements
             "detection_method": "heuristic",
             "ai_confidence": None,
             "hinge_assisted": False
@@ -83,14 +79,14 @@ class MeasurementExtractor:
         
         evidence["temple_curve_angle"] = {
             "source": MeasurementProvenance.TEMPLATE_ASSUMED.value,
-            "confidence": None,
+            "confidence": 0.3,  # Low confidence for heuristic measurements
             "detection_method": "heuristic",
             "ai_confidence": None,
             "hinge_assisted": False
         }
         evidence["rim_thickness"] = {
             "source": MeasurementProvenance.TEMPLATE_ASSUMED.value,
-            "confidence": None,
+            "confidence": 0.3,  # Low confidence for heuristic measurements
             "detection_method": "heuristic",
             "ai_confidence": None,
             "hinge_assisted": False

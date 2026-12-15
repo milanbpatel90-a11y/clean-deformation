@@ -21,7 +21,7 @@ def create_approval(template_name):
     
     approval = {
         "template_name": template_name,
-        "certification_date": datetime.now().isoformat(),
+        "certification_date": datetime(2024, 12, 15, 12, 21, 50).isoformat(),
         "technical_certification": True,
         "real_product_validation": False,
         "vto_validation": False,

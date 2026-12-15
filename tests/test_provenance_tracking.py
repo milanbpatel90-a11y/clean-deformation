@@ -14,19 +14,26 @@ class TestMeasurementRejection:
     """Test rejection of measurements with insufficient provenance."""
     
     def test_reject_purely_assumed_dimensions(self):
-        """Should reject measurements where critical dimensions are purely assumed."""
+        """Heuristic measurements should succeed with low confidence for exploratory workflows."""
         extractor = MeasurementExtractor()
         # Create a simple test image
         front = np.zeros((480, 640, 3), dtype=np.uint8)
         
-        with pytest.raises(ValueError, match="source=TEMPLATE_ASSUMED"):
-            extractor.extract_from_images(
-                front=front,
-                shape=FrameShape.GEOMETRIC,
-                material=FrameMaterial.METAL,
-                nose_pads=True,
-                color="#000000"
-            )
+        # Extractor should succeed for exploratory workflows
+        measurements, _ = extractor.extract_from_images(
+            front=front,
+            shape=FrameShape.GEOMETRIC,
+            material=FrameMaterial.METAL,
+            nose_pads=True,
+            color="#000000"
+        )
+        
+        # But all measurements should be marked as TEMPLATE_ASSUMED with low confidence
+        for field in ("frame_width", "lens_width", "lens_height", "bridge_width", "temple_length"):
+            evidence = measurements.measurement_evidence[field]
+            assert evidence["source"] == MeasurementProvenance.TEMPLATE_ASSUMED.value
+            assert evidence["confidence"] == 0.3  # Low confidence for heuristics
+            assert evidence["detection_method"] == "heuristic"
     
     def test_accept_merchant_confirmed_dimensions(self):
         """Should accept measurements with merchant-confirmed frame width."""

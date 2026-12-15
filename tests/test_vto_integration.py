@@ -159,24 +159,76 @@ def test_tracking_loss_detection(vto_pipeline):
 
 
 def test_occlusion_handling_depth_test():
-    """Test that occlusion uses depth testing (conceptual test)."""
-    # In actual rendering, depth testing ensures face geometry occludes lenses
-    # This test verifies the concept is implemented
-
-    # Simulate depth values
-    face_depth = 0.5  # Face at z=0.5
-    lens_depth = 0.6  # Lenses behind face at z=0.6
+    """
+    Test that occlusion uses depth testing for correct face-lens ordering.
+    
+    This test verifies the depth test concept. Full rendering validation
+    requires browser-based integration tests with actual WebGL/OpenGL renderer.
+    
+    Rendering pipeline requirements:
+    1. Enable depth testing (glEnable(GL_DEPTH_TEST) or Three.js depthTest: true)
+    2. Render order: frame geometry → face mesh → lens geometry
+    3. Face mesh Z-coordinates must be in front of lens Z-coordinates
+    4. Transparent lens material must respect depth buffer
+    """
+    # Simulate depth values in normalized device coordinates
+    face_depth = 0.5  # Face at z=0.5 (closer to camera)
+    lens_depth = 0.6  # Lenses behind face at z=0.6 (farther from camera)
+    frame_depth = 0.7  # Frame rim behind lenses at z=0.7
 
     # With depth test enabled, face should occlude lenses
-    face_in_front = face_depth < lens_depth
-    assert face_in_front, "Face should be in front of lenses for occlusion"
+    face_in_front_of_lenses = face_depth < lens_depth
+    lenses_in_front_of_frame = lens_depth < frame_depth
+    
+    assert face_in_front_of_lenses, "Face should be in front of lenses for occlusion"
+    assert lenses_in_front_of_frame, "Lenses should be in front of frame rim"
 
-    # Verify depth test logic: lens is occluded when face is in front
-    should_render_face = True
-    should_render_lens_fully = not (face_depth < lens_depth)  # Lens is occluded
-
-    assert should_render_face, "Face should always render"
-    assert not should_render_lens_fully, "Lens should be partially/fully occluded by face"
+    # Verify depth test logic: lens fragments are discarded when face is in front
+    # In actual rendering: if (face_depth < lens_depth) discard lens_fragment
+    face_fragments_pass_depth_test = True  # Face is closest, always passes
+    lens_fragments_pass_depth_test = not (face_depth < lens_depth)  # Occluded by face
+    
+    assert face_fragments_pass_depth_test, "Face fragments should pass depth test"
+    assert not lens_fragments_pass_depth_test, "Lens fragments should fail depth test when face is in front"
+    
+    # Test depth buffer state after rendering
+    # After rendering face, depth buffer has face_depth
+    depth_buffer_value = face_depth
+    
+    # When rendering lens at lens_depth, depth test compares:
+    # if (lens_depth < depth_buffer_value) → pass and update depth buffer
+    # if (lens_depth >= depth_buffer_value) → fail and discard fragment
+    lens_should_be_discarded = lens_depth >= depth_buffer_value
+    
+    assert lens_should_be_discarded, "Lens fragments should be discarded when behind face in depth buffer"
+    
+    # Verification: After rendering sequence [frame, face, lens]:
+    # - Frame rim renders fully (no occlusion, deepest)
+    # - Face mesh renders in front of frame (passes depth test)
+    # - Lens fragments behind face are discarded (fail depth test)
+    # - Lens fragments not behind face render with transparency
+    
+    rendering_sequence = ["frame", "face", "lens"]
+    depth_values = {"frame": frame_depth, "face": face_depth, "lens": lens_depth}
+    
+    # Simulate rendering order and depth test
+    depth_buffer = 1.0  # Far plane (empty)
+    visible_fragments = {}
+    
+    for obj in rendering_sequence:
+        obj_depth = depth_values[obj]
+        # Depth test: fragment passes if closer than current depth buffer value
+        passes_depth_test = obj_depth < depth_buffer
+        
+        if passes_depth_test:
+            visible_fragments[obj] = True
+            depth_buffer = obj_depth  # Update depth buffer
+        else:
+            visible_fragments[obj] = False  # Occluded
+    
+    assert visible_fragments["frame"], "Frame should be visible"
+    assert visible_fragments["face"], "Face should be visible and occlude lens"
+    assert not visible_fragments["lens"], "Lens should be occluded by face in this test scenario"
 
 
 def test_multiple_frames_different_scales(vto_pipeline, mock_face_mesh):

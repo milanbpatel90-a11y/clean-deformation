@@ -13,6 +13,23 @@ The VTO system provides physically consistent eyewear rendering by calibrating f
 - **Detection Confidence**: 0.5 (minimum threshold)
 - **Tracking Mode**: Single face with refined landmarks
 
+### Production Deployment Requirements
+
+**MediaPipe Model**: The face detection system requires the MediaPipe Face Landmarker model file (`face_landmarker.task`, ~100MB).
+
+**Installation**:
+1. Download the model from [MediaPipe Models](https://developers.google.com/mediapipe/solutions/vision/face_landmarker#models)
+2. Place it in `backend/vto/models/face_landmarker.task`
+3. Or set the `MEDIAPIPE_MODEL_PATH` environment variable to point to the model file
+
+**Testing Mode**: The system gracefully handles missing model files for unit testing by returning `None` for face detection. Production deployments **must** provide the model file or face detection will fail silently.
+
+**Verification**:
+```bash
+# Test that model is accessible
+python -c "from backend.vto.face_detector import FaceDetector; d = FaceDetector(model_path='backend/vto/models/face_landmarker.task'); print('Model loaded successfully')"
+```
+
 ### Key Landmarks
 
 | Landmark | Index | Purpose |
