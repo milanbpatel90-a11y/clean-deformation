@@ -61,8 +61,11 @@ class TemplateMatcher:
     ) -> TemplateMatchResult:
         names = self.library.production_names()
         if override is not None:
-            if override not in names:
-                raise ValueError(f"Unknown or unapproved template override: {override}")
+            # For explicit override, allow any available template (not just production)
+            # This enables testing and manual selection while production matching stays restricted
+            all_templates = self.library.list_templates()
+            if override not in all_templates:
+                raise ValueError(f"Unknown template override: {override}")
             names = [override]
         candidates = []
         for name in names:

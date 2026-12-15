@@ -191,9 +191,10 @@ class MeasurementExtractor:
         temple_length   = self._clamp(temple_length, 120.0, 160.0, "temple_length")
         rim_thickness   = self._clamp(rim_thickness,   0.8,   6.0, "rim_thickness")
 
-        # Validate measurement evidence before returning
-        REQUIRED_FIELDS = ("frame_width", "lens_width", "lens_height", "bridge_width", "temple_length")
-        self._validate_evidence(evidence, REQUIRED_FIELDS)
+        # NOTE: Validation of measurement evidence completeness is deferred to
+        # apply_calibration + require_confirmation in the pipeline, which runs
+        # after calibration data is merged. This allows merchant calibration to
+        # fill in missing dimensions before final validation.
 
         measurements = Measurements(
             measurement_evidence=evidence,

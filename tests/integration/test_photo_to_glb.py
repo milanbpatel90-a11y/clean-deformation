@@ -9,6 +9,7 @@ import trimesh
 
 from backend.pipeline.deformation_pipeline import DeformationPipeline
 from backend.models import Measurements
+from backend.measurement.calibration import Calibration
 
 
 # Test data paths
@@ -195,11 +196,24 @@ def test_photo_to_glb_metal_product(pipeline, output_dir):
     
     output_glb = output_dir / "test_000_metal_output.glb"
     
+    # Provide merchant calibration for production requirement
+    calibration = Calibration(
+        frame_width=142.0,
+        lens_width=52.0,
+        lens_height=45.0,
+        bridge_width=18.0,
+        temple_length=140.0,
+        source="merchant_provided"
+    )
+    
     # Run the pipeline
     result = pipeline.run_from_images(
         front_path=test_image,
         output_path=output_glb,
-        color="#C0C0C0"  # Silver metal
+        color="#C0C0C0",  # Silver metal
+        known_frame_width_mm=142.0,
+        calibration=calibration,
+        template_override="geometric_metal"  # Use specific metal template for testing
     )
     
     # Verify GLB was created
@@ -256,11 +270,24 @@ def test_photo_to_glb_browline_product(pipeline, output_dir):
     
     output_glb = output_dir / "test_004_browline_output.glb"
     
+    # Provide merchant calibration for production requirement
+    calibration = Calibration(
+        frame_width=140.0,
+        lens_width=50.0,
+        lens_height=43.0,
+        bridge_width=18.0,
+        temple_length=140.0,
+        source="merchant_provided"
+    )
+    
     # Run the pipeline
     result = pipeline.run_from_images(
         front_path=test_image,
         output_path=output_glb,
-        color="#D2691E"  # Brown/orange browline
+        color="#D2691E",  # Brown/orange browline
+        known_frame_width_mm=140.0,
+        calibration=calibration,
+        template_override="browline_orange"  # Use browline template for testing
     )
     
     # Verify GLB was created
@@ -300,11 +327,23 @@ def test_photo_to_glb_dimension_validation(pipeline, output_dir):
     
     output_glb = output_dir / "test_dimension_validation.glb"
     
+    # Provide merchant calibration
+    calibration = Calibration(
+        frame_width=140.0,
+        lens_width=52.0,
+        lens_height=45.0,
+        bridge_width=18.0,
+        temple_length=140.0,
+        source="merchant_provided"
+    )
+    
     # Run pipeline
     result = pipeline.run_from_images(
         front_path=test_image,
         output_path=output_glb,
-        known_frame_width_mm=140.0  # Specify exact frame width
+        known_frame_width_mm=140.0,  # Specify exact frame width
+        calibration=calibration,
+        template_override="geometric_metal"
     )
     
     assert output_glb.exists(), "GLB file was not created"
@@ -333,10 +372,23 @@ def test_photo_to_glb_vto_anchors(pipeline, output_dir):
     
     output_glb = output_dir / "test_vto_anchors.glb"
     
+    # Provide merchant calibration
+    calibration = Calibration(
+        frame_width=142.0,
+        lens_width=52.0,
+        lens_height=45.0,
+        bridge_width=18.0,
+        temple_length=140.0,
+        source="merchant_provided"
+    )
+    
     # Run pipeline
     result = pipeline.run_from_images(
         front_path=test_image,
-        output_path=output_glb
+        output_path=output_glb,
+        known_frame_width_mm=142.0,
+        calibration=calibration,
+        template_override="geometric_metal"
     )
     
     assert output_glb.exists(), "GLB file was not created"
@@ -375,11 +427,24 @@ def test_photo_to_glb_metadata_validation(pipeline, output_dir):
     
     output_glb = output_dir / "test_metadata.glb"
     
+    # Provide merchant calibration
+    calibration = Calibration(
+        frame_width=142.0,
+        lens_width=52.0,
+        lens_height=45.0,
+        bridge_width=18.0,
+        temple_length=140.0,
+        source="merchant_provided"
+    )
+    
     # Run pipeline
     result = pipeline.run_from_images(
         front_path=test_image,
         output_path=output_glb,
-        color="#808080"
+        color="#808080",
+        known_frame_width_mm=142.0,
+        calibration=calibration,
+        template_override="geometric_metal"
     )
     
     assert output_glb.exists(), "GLB file was not created"
@@ -405,23 +470,36 @@ def test_photo_to_glb_metadata_validation(pipeline, output_dir):
 def test_photo_to_glb_multiple_products(pipeline, output_dir):
     """Test pipeline with multiple product images to ensure consistency."""
     test_images = [
-        ("test_000_metal.jpg", "#C0C0C0"),
-        ("test_001_plastic.jpg", "#000000"),
+        ("test_000_metal.jpg", "#C0C0C0", 142.0),
+        ("test_001_plastic.jpg", "#000000", 140.0),
     ]
     
     results = []
-    for img_name, color in test_images:
+    for img_name, color, frame_width in test_images:
         test_image = TEST_IMAGES_DIR / img_name
         if not test_image.exists():
             continue
         
         output_glb = output_dir / f"{img_name.replace('.jpg', '_output.glb')}"
         
+        # Provide merchant calibration for each product
+        calibration = Calibration(
+            frame_width=frame_width,
+            lens_width=52.0,
+            lens_height=45.0,
+            bridge_width=18.0,
+            temple_length=140.0,
+            source="merchant_provided"
+        )
+        
         try:
             result = pipeline.run_from_images(
                 front_path=test_image,
                 output_path=output_glb,
-                color=color
+                color=color,
+                known_frame_width_mm=frame_width,
+                calibration=calibration,
+                template_override="geometric_metal" if "metal" in img_name else "acetate_black"
             )
             
             assert output_glb.exists(), f"GLB not created for {img_name}"
@@ -446,3 +524,4 @@ def test_photo_to_glb_multiple_products(pipeline, output_dir):
     for r in results:
         assert 100 <= r["frame_width"] <= 180, \
             f"{r['image']}: frame_width {r['frame_width']:.1f}mm outside typical range"
+
