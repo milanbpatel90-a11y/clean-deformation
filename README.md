@@ -40,6 +40,7 @@ Upload 3 photos of glasses (front, side angles) → Get a custom 3D GLB model wi
 - **Multi-view fusion** - Combines measurements from 3 angles
 - **GLB export** - Industry-standard 3D format
 - **Web viewer** - Three.js-based 3D preview
+- **Virtual Try-On (VTO)** - Face detection with physically consistent scale calibration
 - **REST API** - FastAPI backend
 - **Test suite** - Comprehensive unit tests
 

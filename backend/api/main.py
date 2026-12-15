@@ -86,13 +86,14 @@ pipeline = DeformationPipeline()
 library = TemplateLibrary()
 viewer_dir = Path(__file__).resolve().parents[2] / "viewer"
 
-from backend.api import reconstruction_routes, asset_access
+from backend.api import reconstruction_routes, asset_access, vto_routes
 
 app.include_router(reconstruction_routes.router)
 app.include_router(auth_router)
 app.include_router(admin_router)
 app.include_router(rim_detection_routes.router)
 app.include_router(video_extraction_routes.router)
+app.include_router(vto_routes.router)
 
 
 def _pick_active_template(available: list[str]) -> str | None:
