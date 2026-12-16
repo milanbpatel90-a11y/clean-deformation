@@ -18,7 +18,15 @@ from backend.measurement.extractor import MeasurementExtractor
 from backend.models import ExportMetadata, Measurements, PipelineReport, StyleClassification
 from backend.segmentation.segmenter import GlassesSegmenter
 from backend.segmentation.anatomy_segmenter import AnatomySegmenter
-from backend.segmentation.anatomy_schema import ANATOMY_IDS, COMPONENT_NAMES
+from backend.segmentation.anatomy_schema import (
+    ANATOMY_IDS,
+    COMPONENT_NAMES,
+    LEGACY_COMPONENT_NAMES,
+    STATUS_AI_DETECTED,
+    STATUS_GEOMETRY_PROPOSED,
+    STATUS_UNAVAILABLE,
+)
+from backend.segmentation.multi_view import fuse_views
 from backend.template_library.loader import TemplateLibrary
 from backend.template_matching import FeatureExtractor, TemplateMatcher
 from backend.deformer.descriptor_loader import DescriptorLoader
@@ -54,24 +62,131 @@ class DeformationPipeline:
         return self._anatomy_segmenter
 
     @staticmethod
-    def _merge_anatomy_components(masks: dict, observation) -> dict:
+    def _mask_quality(mask, detections, name: str) -> float:
+        """Evidence quality of one component mask.
+
+        AI confidence dominates; mask area breaks ties. Returns -1 for
+        missing/empty masks so they can never beat real evidence.
+        """
+        if mask is None or not np.any(mask):
+            return -1.0
+        area = float(cv2.countNonZero(mask))
+        conf = max(
+            (float(d.get("confidence") or 0.0) for d in detections or []
+             if d.get("class_name") == name and d.get("confidence") is not None),
+            default=0.0,
+        )
+        return conf * 1e6 + min(area, 1e6) / 1e6
+
+    def _merge_anatomy_components(self, masks: dict, observation) -> dict:
         """Merge canonical anatomy masks into the legacy components dict.
 
-        Only adds per-side keys (left_rim, right_rim, ...) that the legacy
-        segmenter does not produce; existing keys are never overwritten.
+        Deterministic evidence-based merge:
+        - Anatomy masks for names absent from ``components`` are added.
+        - An anatomy mask replaces a legacy mask only when its evidence
+          quality (AI confidence, then area) is strictly higher; empty or
+          lower-quality anatomy masks never overwrite valid evidence.
+        - ``component_detections`` is kept consistent: entries describing a
+          replaced mask are removed and anatomy provenance entries added.
+        - Per-component provenance is recorded under ``anatomy_provenance``.
         """
         components = masks.setdefault("components", {})
-        name_by_id = {
-            1: "left_lens", 2: "right_lens", 3: "left_rim", 4: "right_rim",
-            5: "bridge", 6: "left_temple", 7: "right_temple",
-            8: "left_hinge", 9: "right_hinge",
-            10: "left_nose_pad", 11: "right_nose_pad",
-        }
+        detections = masks.setdefault("component_detections", [])
+        provenance = masks.setdefault("anatomy_provenance", {})
+
+        def anatomy_quality(aid: int, mask) -> tuple[float, float | None, str]:
+            conf = max(
+                (float(d.get("confidence") or 0.0) for d in observation.detections
+                 if d.get("annotation_id") == aid and d.get("provenance") == "ai"),
+                default=None,
+            )
+            prov = STATUS_AI_DETECTED if aid in observation.ai_detected else STATUS_GEOMETRY_PROPOSED
+            q = (conf or 0.0) * 1e6 + min(float(cv2.countNonZero(mask)), 1e6) / 1e6
+            return q, conf, prov
+
         for aid, mask in observation.masks.items():
-            name = name_by_id.get(aid)
-            if name and name not in components and mask.any():
+            name = LEGACY_COMPONENT_NAMES.get(aid)
+            if not name or mask is None or not mask.any():
+                continue
+            aq, aconf, aprob = anatomy_quality(aid, mask)
+            legacy_mask = components.get(name)
+            legacy_dets = [d for d in detections if d.get("class_name") == name]
+            lq = self._mask_quality(legacy_mask, legacy_dets, name)
+
+            replaced = False
+            if lq < 0 or aq > lq:
                 components[name] = mask
+                replaced = lq >= 0
+                if replaced:
+                    detections[:] = [d for d in detections if d.get("class_name") != name]
+                x, y, w, h = cv2.boundingRect(mask)
+                detections.append({
+                    "class_name": name,
+                    "confidence": aconf,
+                    "bbox": [int(x), int(y), int(x + w), int(y + h)],
+                    "source": "anatomy",
+                    "annotation_id": aid,
+                    "provenance": aprob,
+                    "view": observation.view,
+                })
+            provenance[name] = {
+                "annotation_id": aid,
+                "provenance": aprob,
+                "confidence": aconf,
+                "view": observation.view,
+                "replaced_legacy": replaced,
+                "legacy_quality": lq,
+                "anatomy_quality": aq,
+            }
         return components
+
+    def _anatomy_report(self, observations: list, fused=None, error: str | None = None,
+                        rejected_views: list | None = None) -> dict:
+        """Diagnostics for the canonical anatomy layer (schema vs detection)."""
+        anat = self._anatomy_segmenter
+        names = COMPONENT_NAMES
+
+        def obs_summary(o):
+            return {
+                "view": o.view,
+                "ai_detected": sorted(names.get(i, str(i)) for i in o.ai_detected),
+                "geometry_proposed": sorted(names.get(i, str(i)) for i in o.geometry_proposed),
+                "unavailable": sorted(names.get(i, str(i)) for i in o.unavailable),
+                "unresolved": sorted(
+                    names.get(i, str(i)) for i, s in o.component_status.items()
+                    if s not in (STATUS_AI_DETECTED, STATUS_GEOMETRY_PROPOSED, STATUS_UNAVAILABLE)
+                    and i not in o.masks
+                ),
+                "unpaired_evidence": sorted(o.unpaired_masks),
+                "orientation_assumption": o.orientation_assumption,
+                "requires_manual_review": o.requires_manual_review,
+                "detections": len(o.detections),
+            }
+
+        return {
+            "schema": "jigu-v2-11-component",
+            "model_type": getattr(anat, "model_type", None),
+            "checkpoint_classes": getattr(anat, "checkpoint_classes", []),
+            "supports_full_v2_schema": bool(getattr(anat, "supports_full_v2", False)),
+            "note": "supports_full_v2_schema describes class coverage only; "
+                    "detection performance is reported per view below",
+            "per_view": [obs_summary(o) for o in observations],
+            "rejected_views": list(rejected_views or []),
+            "fused": (
+                {
+                    "ai_detected": sorted(names.get(i, str(i)) for i in fused.ai_detected),
+                    "geometry_proposed": sorted(names.get(i, str(i)) for i in fused.geometry_proposed),
+                    "unavailable": sorted(names.get(i, str(i)) for i in fused.unavailable),
+                    "unresolved": sorted(names.get(i, str(i)) for i in fused.unresolved),
+                    "component_sources": {
+                        names.get(int(k), str(k)): v for k, v in fused.component_sources.items()
+                    },
+                    "unpaired_evidence": fused.unpaired_evidence,
+                }
+                if fused is not None else None
+            ),
+            "error": error,
+        }
 
     def _style_from_measurements(self, measurements: Measurements) -> StyleClassification:
         aspect_ratio = measurements.lens_width / max(measurements.lens_height, 1e-6)
@@ -241,35 +356,21 @@ class DeformationPipeline:
 
         s1 = report.add("YOLO Segmentation")
         t = s1.start()
-        masks = self.segmenter.segment(front)
+        yolo_results = self.segmenter.infer(front)
+        masks = self.segmenter.segment(front, results=yolo_results)
         if not np.any(masks["front"]):
             raise ValueError("No eyewear detected in the front image; provide a clear front view")
         anatomy_obs = None
+        anatomy_error = None
         try:
-            anatomy_obs = self._anatomy().segment_anatomy(front, view="front")
+            anatomy_obs = self._anatomy().segment_anatomy(front, view="front", results=yolo_results)
             self._merge_anatomy_components(masks, anatomy_obs)
-        except Exception:
-            anatomy_obs = None  # anatomy layer must never break the base pipeline
-        s1.finish(
-            t,
-            model=masks.get("model_type", "unknown"),
-            detections=masks.get("detections", 0),
-            anatomy={
-                "ai_detected_components": sorted(
-                    COMPONENT_NAMES[i] for i in (anatomy_obs.ai_detected if anatomy_obs else set())
-                ),
-                "geometry_proposed_components": sorted(
-                    COMPONENT_NAMES[i] for i in (anatomy_obs.geometry_proposed if anatomy_obs else set())
-                ),
-                "unavailable_components": sorted(
-                    COMPONENT_NAMES[i]
-                    for i in (anatomy_obs.unavailable if anatomy_obs else set(ANATOMY_IDS))
-                ),
-                "supports_full_v2": bool(
-                    self._anatomy_segmenter.supports_full_v2 if self._anatomy_segmenter else False
-                ),
-            },
-        )
+        except Exception as exc:  # anatomy layer must never break the base pipeline
+            anatomy_error = f"{type(exc).__name__}: {exc}"
+        anatomy_report = self._anatomy_report(
+            [anatomy_obs] if anatomy_obs is not None else [], error=anatomy_error)
+        s1.finish(t, model=masks.get("model_type", "unknown"), detections=masks.get("detections", 0),
+                  anatomy=anatomy_report)
 
         s2 = report.add("Shape Classification")
         t = s2.start()
@@ -417,6 +518,7 @@ class DeformationPipeline:
             },
             "scale_factors": self._scale_summary(measurements, template_info.dimensions),
             "lens_contour": lens_contour.model_dump(),
+            "anatomy": anatomy_report,
             "pipeline": report.to_dict(),
         }
 
@@ -453,7 +555,10 @@ class DeformationPipeline:
         front_image = None
         front_observations = []
         front_lens_contour = None
-        
+        anatomy_observations = []
+        rejected_views = []
+        anatomy_errors = []
+
         if view_roles is not None:
             if (len(view_roles) != len(image_paths) or 'front' not in view_roles
                     or any(v not in {'front','side','top','folded','perspective'} for v in view_roles)):
@@ -461,14 +566,30 @@ class DeformationPipeline:
         for index,path in enumerate(image_paths):
             img = self._imread(path)
             if img is None:
+                rejected_views.append({"path": str(path), "reason": "unreadable_image"})
                 continue
-            
-            masks = self.segmenter.segment(img)
+
+            # One YOLO inference per accepted photo feeds both the legacy
+            # segmenter and the canonical anatomy layer.
+            yolo_results = self.segmenter.infer(img)
+            masks = self.segmenter.segment(img, results=yolo_results)
             if not np.any(masks["front"]):
+                rejected_views.append({"path": str(path), "reason": "no_foreground_mask"})
                 continue
             view_type = (view_roles[index] if view_roles is not None
                          else view_classifier.classify_view(img, masks["front"]))
-            
+
+            anatomy_obs = None
+            try:
+                anatomy_obs = self._anatomy().segment_anatomy(img, view=view_type, results=yolo_results)
+                self._merge_anatomy_components(masks, anatomy_obs)
+                anatomy_observations.append(anatomy_obs)
+            except Exception as exc:  # anatomy layer must never break the base pipeline
+                anatomy_errors.append({
+                    "path": str(path), "view": view_type,
+                    "error": f"{type(exc).__name__}: {exc}",
+                })
+
             style = self.classifier.classify_style(img, masks["front"])
             measurements, lens_contour = self.measurer.extract_from_images(
                 img,
@@ -516,7 +637,14 @@ class DeformationPipeline:
         fused_measurements.lens_color = lens_color
         fused_measurements.lens_opacity = lens_opacity
         
-        s1.finish(t, views=[v[0] for v in extracted_views])
+        fused_anatomy = fuse_views(anatomy_observations, rejected_views=rejected_views)
+        anatomy_report = self._anatomy_report(
+            anatomy_observations, fused=fused_anatomy, rejected_views=rejected_views,
+            error="; ".join(f"{e['path']}: {e['error']}" for e in anatomy_errors) or None,
+        )
+        anatomy_report["anatomy_errors"] = anatomy_errors
+
+        s1.finish(t, views=[v[0] for v in extracted_views], anatomy=anatomy_report)
         
         # Run template selection, deformation, material mapping, and export
         s2 = report.add("Template Scoring")
@@ -617,6 +745,7 @@ class DeformationPipeline:
             "features": features.model_dump(mode="json"),
             "scale_factors": self._scale_summary(fused_measurements, template_info.dimensions),
             "lens_contour": front_lens_contour.model_dump(),
+            "anatomy": anatomy_report,
             "pipeline": report.to_dict(),
         }
         if return_quality:

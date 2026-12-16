@@ -62,7 +62,19 @@ class GlassesSegmenter:
             self._model = model
             self.model_type = f"yolo:{resolved.name}"
 
-    def segment(self, image: np.ndarray) -> dict[str, np.ndarray]:
+    def infer(self, image: np.ndarray):
+        """Run the YOLO model once and return raw ultralytics results.
+
+        Callers that need both legacy masks and anatomy observations should
+        call this once and pass the result to segment()/segment_detailed()/
+        AnatomySegmenter.segment_anatomy() to avoid duplicate inference.
+        Returns None when no model is loaded.
+        """
+        if self._model is None:
+            return None
+        return self._model(image, verbose=False, retina_masks=True)
+
+    def segment(self, image: np.ndarray, results=None) -> dict[str, np.ndarray]:
         """
         Return binary masks + metadata for frame regions.
 
@@ -72,7 +84,7 @@ class GlassesSegmenter:
             class_names = getattr(self._model, "names", {})
             labels = class_names.values() if isinstance(class_names, dict) else class_names
             if {"left_lens", "right_lens"} <= set(labels):
-                result = self.segment_detailed(image)
+                result = self.segment_detailed(image, results=results)
                 mask = np.zeros(image.shape[:2], dtype=np.uint8)
                 for component in result["masks"].values():
                     mask = cv2.bitwise_or(mask, component)
@@ -88,11 +100,11 @@ class GlassesSegmenter:
                         "geometry_assisted": geometry_assisted, "requires_image_review": geometry_assisted,
                         "components": result["masks"], "component_detections": result["detections"],
                         "detections": len(result["detections"])}
-            return self._segment_yolo(image)
+            return self._segment_yolo(image, results=results)
         return self._segment_opencv(image)
 
 
-    def segment_detailed(self, image: np.ndarray) -> dict:
+    def segment_detailed(self, image: np.ndarray, results=None) -> dict:
         """Return per-class instance masks and confidences for video extraction.
 
         Class IDs are fixed to the repository eyewear dataset:
@@ -107,7 +119,11 @@ class GlassesSegmenter:
         height, width = image.shape[:2]
         masks: dict[str, np.ndarray] = {}
         detections: list[dict] = []
-        for result in self._model(image, verbose=False, retina_masks=True):
+        if results is None:
+            results = self.infer(image)
+        if results is None:
+            return {"model_type": self.model_type, "masks": {}, "detections": [], "semantic_model_available": False}
+        for result in results:
             if result.masks is None or result.boxes is None:
                 continue
             for index, box in enumerate(result.boxes):
@@ -135,8 +151,12 @@ class GlassesSegmenter:
                 })
         return {"model_type": self.model_type, "masks": masks, "detections": detections, "semantic_model_available": True}
 
-    def _segment_yolo(self, image: np.ndarray) -> dict[str, np.ndarray]:
-        results = self._model(image, verbose=False, retina_masks=True)
+    def _segment_yolo(self, image: np.ndarray, results=None) -> dict[str, np.ndarray]:
+        if results is None:
+            results = self.infer(image)
+        if results is None:
+            return {"front": np.zeros(image.shape[:2], np.uint8), "side": np.zeros(image.shape[:2], np.uint8),
+                    "full": np.zeros(image.shape[:2], np.uint8), "model_type": self.model_type, "detections": 0}
         h, w = image.shape[:2]
         mask = np.zeros((h, w), dtype=np.uint8)
         detections = 0

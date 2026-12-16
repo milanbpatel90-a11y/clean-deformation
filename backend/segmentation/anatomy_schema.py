@@ -60,6 +60,30 @@ COMPONENT_NAMES: dict[int, str] = {
 # All anatomical component IDs required for the V2 11-component interface.
 ANATOMY_IDS: tuple[int, ...] = tuple(range(1, 12))
 
+# Canonical annotation ID -> legacy pipeline component key. Hinge IDs are
+# included so downstream consumers that support them receive the masks;
+# consumers that do not simply ignore the extra keys.
+LEGACY_COMPONENT_NAMES: dict[int, str] = {
+    LEFT_LENS: "left_lens",
+    RIGHT_LENS: "right_lens",
+    LEFT_RIM: "left_rim",
+    RIGHT_RIM: "right_rim",
+    BRIDGE: "bridge",
+    LEFT_TEMPLE: "left_temple",
+    RIGHT_TEMPLE: "right_temple",
+    LEFT_HINGE: "left_hinge",
+    RIGHT_HINGE: "right_hinge",
+    LEFT_NOSE_PAD: "left_nose_pad",
+    RIGHT_NOSE_PAD: "right_nose_pad",
+}
+
+# Per-component resolution statuses reported by the anatomy layer.
+STATUS_AI_DETECTED = "ai_detected"
+STATUS_GEOMETRY_PROPOSED = "geometry_proposed"
+STATUS_UNAVAILABLE = "unavailable_no_evidence"
+STATUS_UNRESOLVED_ORIENTATION = "unresolved_orientation"
+STATUS_SPLIT_FAILED = "split_failed"
+
 # Checkpoint class label -> (annotation id, provenance).
 # provenance is "ai" when the checkpoint emits a wearer-side-resolved class,
 # or "ai_unpaired" when it emits a class covering both sides (left/right
@@ -111,6 +135,10 @@ _NAME_ALIASES = {
     "right_pad": "right_nose_pad",
     "left_arm": "left_temple",
     "right_arm": "right_temple",
+    "left_hinge_area": "left_hinge",
+    "right_hinge_area": "right_hinge",
+    "hinge_left": "left_hinge",
+    "hinge_right": "right_hinge",
 }
 
 
@@ -145,3 +173,10 @@ class AnatomyObservation:
     detections: list[dict] = field(default_factory=list)
     confidence_threshold: float = 0.6
     requires_manual_review: bool = True
+    # Unpaired checkpoint masks that could not be wearer-side resolved for
+    # this view (e.g. side/top/folded). Keys are checkpoint class labels.
+    unpaired_masks: dict[str, "np.ndarray"] = field(default_factory=dict)  # type: ignore[name-defined]
+    # annotation_id -> resolution status (see STATUS_* constants).
+    component_status: dict[int, str] = field(default_factory=dict)
+    # Documented assumption applied, e.g. "unmirrored_front_photo".
+    orientation_assumption: str | None = None

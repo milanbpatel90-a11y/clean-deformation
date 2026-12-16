@@ -78,7 +78,7 @@ def test_fuse_views_preserves_provenance_and_identity():
     obs_b = _obs("side", {LEFT_LENS: m2}, ai={LEFT_LENS})
     fused = fuse_views([obs_a, obs_b])
     assert LEFT_LENS in fused.ai_detected
-    assert fused.component_sources[LEFT_LENS]["provenance"] == "ai"
+    assert fused.component_sources[LEFT_LENS]["provenance"] == "ai_detected"
     # identity is annotation-id based; never re-derived from view
     assert LEFT_LENS in fused.masks and RIGHT_LENS in fused.unavailable
 

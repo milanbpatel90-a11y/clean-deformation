@@ -64,7 +64,8 @@ class MeasurementExtractor:
                 lens_h_px = (left[3] + right[3]) / 2
                 bridge_w_px = gap
                 scores = [d["confidence"] for d in component_detections or []
-                          if d.get("class_name") in {"left_lens", "right_lens"}]
+                          if d.get("class_name") in {"left_lens", "right_lens"}
+                          and d.get("confidence") is not None]
                 for key in ("lens_width", "lens_height", "bridge_width"):
                     evidence[key] = {"source": "projected_lens_masks", "confidence": min(scores, default=None),
                                      "confidence_kind": "segmentation", "scale_calibrated": known_frame_width_mm is not None}
