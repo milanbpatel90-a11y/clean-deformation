@@ -17,6 +17,8 @@ from backend.materials.pbr import apply_materials
 from backend.measurement.extractor import MeasurementExtractor
 from backend.models import ExportMetadata, Measurements, PipelineReport, StyleClassification
 from backend.segmentation.segmenter import GlassesSegmenter
+from backend.segmentation.anatomy_segmenter import AnatomySegmenter
+from backend.segmentation.anatomy_schema import ANATOMY_IDS, COMPONENT_NAMES
 from backend.template_library.loader import TemplateLibrary
 from backend.template_matching import FeatureExtractor, TemplateMatcher
 from backend.deformer.descriptor_loader import DescriptorLoader
@@ -44,6 +46,32 @@ class DeformationPipeline:
         self.matcher = TemplateMatcher(self.library)
         self.exporter = GLBExporter()
         self.descriptor_loader = DescriptorLoader(self.library.templates_dir)
+        self._anatomy_segmenter: AnatomySegmenter | None = None
+
+    def _anatomy(self) -> AnatomySegmenter:
+        if self._anatomy_segmenter is None:
+            self._anatomy_segmenter = AnatomySegmenter(self.segmenter)
+        return self._anatomy_segmenter
+
+    @staticmethod
+    def _merge_anatomy_components(masks: dict, observation) -> dict:
+        """Merge canonical anatomy masks into the legacy components dict.
+
+        Only adds per-side keys (left_rim, right_rim, ...) that the legacy
+        segmenter does not produce; existing keys are never overwritten.
+        """
+        components = masks.setdefault("components", {})
+        name_by_id = {
+            1: "left_lens", 2: "right_lens", 3: "left_rim", 4: "right_rim",
+            5: "bridge", 6: "left_temple", 7: "right_temple",
+            8: "left_hinge", 9: "right_hinge",
+            10: "left_nose_pad", 11: "right_nose_pad",
+        }
+        for aid, mask in observation.masks.items():
+            name = name_by_id.get(aid)
+            if name and name not in components and mask.any():
+                components[name] = mask
+        return components
 
     def _style_from_measurements(self, measurements: Measurements) -> StyleClassification:
         aspect_ratio = measurements.lens_width / max(measurements.lens_height, 1e-6)
@@ -216,7 +244,32 @@ class DeformationPipeline:
         masks = self.segmenter.segment(front)
         if not np.any(masks["front"]):
             raise ValueError("No eyewear detected in the front image; provide a clear front view")
-        s1.finish(t, model=masks.get("model_type", "unknown"), detections=masks.get("detections", 0))
+        anatomy_obs = None
+        try:
+            anatomy_obs = self._anatomy().segment_anatomy(front, view="front")
+            self._merge_anatomy_components(masks, anatomy_obs)
+        except Exception:
+            anatomy_obs = None  # anatomy layer must never break the base pipeline
+        s1.finish(
+            t,
+            model=masks.get("model_type", "unknown"),
+            detections=masks.get("detections", 0),
+            anatomy={
+                "ai_detected_components": sorted(
+                    COMPONENT_NAMES[i] for i in (anatomy_obs.ai_detected if anatomy_obs else set())
+                ),
+                "geometry_proposed_components": sorted(
+                    COMPONENT_NAMES[i] for i in (anatomy_obs.geometry_proposed if anatomy_obs else set())
+                ),
+                "unavailable_components": sorted(
+                    COMPONENT_NAMES[i]
+                    for i in (anatomy_obs.unavailable if anatomy_obs else set(ANATOMY_IDS))
+                ),
+                "supports_full_v2": bool(
+                    self._anatomy_segmenter.supports_full_v2 if self._anatomy_segmenter else False
+                ),
+            },
+        )
 
         s2 = report.add("Shape Classification")
         t = s2.start()
