@@ -20,9 +20,46 @@ _MODEL_EXTENSIONS = {".pt", ".pth", ".onnx", ".engine", ".xml", ".mlpackage", ".
 _CANDIDATE_PATHS = [
     os.environ.get("DEFIRM_YOLO_MODEL"),
     _PROJECT_ROOT / "models" / "best.pt",
+    # Versioned 11-component Jigu anatomy checkpoint. Kept after best.pt so
+    # the legacy 6-class model remains the default; activate explicitly via
+    # DEFIRM_YOLO_MODEL=models/jigu_anatomy_11_best.pt.
+    _PROJECT_ROOT / "models" / "jigu_anatomy_11_best.pt",
     _PROJECT_ROOT / "models" / "glasses_seg.pt",
     _PROJECT_ROOT / "runs" / "segment" / "train" / "weights" / "best.pt",
 ]
+
+
+# Label sets this loader accepts. Includes the canonical Jigu V2 11-component
+# wearer-resolved schema (see backend/segmentation/anatomy_schema.py).
+_KNOWN_EYEWEAR_LABELS = {
+    "eyewear",
+    # legacy 6-class checkpoint (models/best.pt)
+    "eyewear_rim", "rim", "temple", "eyewear_temple",
+    "left_lens", "right_lens", "nose_pad", "bridge",
+    # V2 11-component schema
+    "left_lens", "right_lens", "left_rim", "right_rim", "bridge",
+    "left_temple", "right_temple", "left_hinge", "right_hinge",
+    "left_nose_pad", "right_nose_pad",
+    # accepted aliases mapped by anatomy_schema._NAME_ALIASES
+    "left_lens_area", "right_lens_area", "left_pad", "right_pad",
+    "left_arm", "right_arm", "left_hinge_area", "right_hinge_area",
+    "hinge_left", "hinge_right",
+}
+
+
+def _schema_supported(labels: set) -> bool:
+    """Accept known eyewear schemas; reject anything unrecognized."""
+    if not labels:
+        return False
+    if labels == {"eyewear"}:
+        return True
+    if not labels <= _KNOWN_EYEWEAR_LABELS:
+        return False
+    # Must carry both wearer-resolved lens classes to be an eyewear
+    # segmenter (mirrors the previous {left_lens,right_lens,bridge} floor,
+    # extended to also accept bridge-less V2 subsets).
+    return {"left_lens", "right_lens"} <= labels or {
+        "left_lens_area", "right_lens_area"} <= labels
 
 
 def _find_model() -> Path | None:
@@ -55,9 +92,7 @@ class GlassesSegmenter:
         if resolved and resolved.is_file():
             model = YOLO(str(resolved))
             labels = set(model.names.values())
-            if model.task != "segment" or not (labels == {"eyewear"} or
-                    {"left_lens", "right_lens", "bridge"} <= labels <=
-                    {"eyewear_rim", "rim", "temple", "eyewear_temple", "left_lens", "right_lens", "nose_pad", "bridge"}):
+            if model.task != "segment" or not _schema_supported(labels):
                 raise ValueError(f"Unsupported eyewear segmentation schema in {resolved}")
             self._model = model
             self.model_type = f"yolo:{resolved.name}"
