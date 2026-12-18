@@ -1,0 +1,143 @@
+{
+  "sample_ids": [
+    "real_000017",
+    "real_000121",
+    "real_000229",
+    "real_000917",
+    "real_000165",
+    "real_000769",
+    "real_000589",
+    "real_000677",
+    "real_000613",
+    "real_000581",
+    "real_000565",
+    "real_000669",
+    "real_000862",
+    "real_000066",
+    "real_000062",
+    "real_000318",
+    "real_000094",
+    "real_000306",
+    "real_000574",
+    "real_000570",
+    "real_000602",
+    "real_000594",
+    "real_000694",
+    "real_000850",
+    "real_000787",
+    "real_000743",
+    "real_000939",
+    "real_000907",
+    "real_000371",
+    "real_000811",
+    "real_000591",
+    "real_000655",
+    "real_000983",
+    "real_000603",
+    "real_000623",
+    "real_000991",
+    "real_000284",
+    "real_000384",
+    "real_000376",
+    "real_000304",
+    "real_000472",
+    "real_000752",
+    "real_000632",
+    "real_000628",
+    "real_000696",
+    "real_000656",
+    "real_000572",
+    "real_000824"
+  ],
+  "sample_size": 48,
+  "overlay_ids": [
+    "real_000017",
+    "real_000862",
+    "real_000787",
+    "real_000284"
+  ],
+  "per_component": {
+    "left_lens": {
+      "instances": 48,
+      "mean_iou": 0.9989,
+      "min_iou": 0.9862,
+      "p10_iou": 0.9977,
+      "extra_pixels_from_fill": 3242
+    },
+    "right_lens": {
+      "instances": 48,
+      "mean_iou": 0.9992,
+      "min_iou": 0.9945,
+      "p10_iou": 0.998,
+      "extra_pixels_from_fill": 3031
+    },
+    "left_rim": {
+      "instances": 48,
+      "mean_iou": 0.5834,
+      "min_iou": 0.1364,
+      "p10_iou": 0.1897,
+      "extra_pixels_from_fill": 8298918
+    },
+    "right_rim": {
+      "instances": 48,
+      "mean_iou": 0.5828,
+      "min_iou": 0.1358,
+      "p10_iou": 0.2022,
+      "extra_pixels_from_fill": 7858249
+    },
+    "bridge": {
+      "instances": 48,
+      "mean_iou": 0.988,
+      "min_iou": 0.7276,
+      "p10_iou": 0.981,
+      "extra_pixels_from_fill": 15295
+    },
+    "left_hinge": {
+      "instances": 44,
+      "mean_iou": 0.9907,
+      "min_iou": 0.9132,
+      "p10_iou": 0.9696,
+      "extra_pixels_from_fill": 1569
+    },
+    "right_hinge": {
+      "instances": 33,
+      "mean_iou": 0.9945,
+      "min_iou": 0.9297,
+      "p10_iou": 0.9913,
+      "extra_pixels_from_fill": 424
+    },
+    "left_nose_pad": {
+      "instances": 3,
+      "mean_iou": 0.9509,
+      "min_iou": 0.8883,
+      "p10_iou": 0.9058,
+      "extra_pixels_from_fill": 308
+    },
+    "right_nose_pad": {
+      "instances": 3,
+      "mean_iou": 0.9304,
+      "min_iou": 0.8699,
+      "p10_iou": 0.8805,
+      "extra_pixels_from_fill": 1370
+    },
+    "left_temple": {
+      "instances": 36,
+      "mean_iou": 0.9937,
+      "min_iou": 0.915,
+      "p10_iou": 0.9923,
+      "extra_pixels_from_fill": 5998
+    },
+    "right_temple": {
+      "instances": 36,
+      "mean_iou": 0.9957,
+      "min_iou": 0.9607,
+      "p10_iou": 0.9935,
+      "extra_pixels_from_fill": 6840
+    }
+  },
+  "topology_flags": {
+    "hole_fill_defect": 62,
+    "disjoint_components": 161
+  },
+  "note": "YOLO polygons use external contours only; holes inside components (e.g. lens openings inside rims) are filled on rasterization. IoU measures conversion fidelity, not annotation accuracy."
+}

@@ -1,0 +1,1057 @@
+[
+  {
+    "product": "1034/pm1067",
+    "model": "jigu_anatomy_11_best.pt",
+    "photos": [
+      "real_000853",
+      "real_000854",
+      "real_000855",
+      "real_000856"
+    ],
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "release_error": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "preview": {
+      "params": {
+        "frame_width": 135.0,
+        "lens_width": 52.0,
+        "lens_height": 43.0,
+        "temple_length": 145.0,
+        "bridge_width": 18.4,
+        "rim_thickness": 1.08
+      },
+      "sha256": "3e19b585da34414f413a59e6e49580e98cc0e5c11ab6350235d9c2dd7b7ce3a1"
+    },
+    "estimates": {
+      "ear_bend_delta": 0.0,
+      "frame_width": 135.0,
+      "lens_width": 52.2,
+      "lens_height": 42.5,
+      "bridge_width": 18.4,
+      "temple_length": 154.0,
+      "rim_thickness": 1.08,
+      "material": "acetate",
+      "shape": "geometric",
+      "nose_pads": false,
+      "temple_curve_angle": 10.0,
+      "nose_pad_distance": null,
+      "nose_pad_angle": null,
+      "nose_pad_height": null,
+      "color": "#d9a7a2",
+      "lens_color": null,
+      "lens_opacity": null
+    },
+    "before_span_fix": {
+      "lens_width": 52.2,
+      "lens_height": 42.5,
+      "bridge_width": 18.4,
+      "temple_length": 154.0
+    }
+  },
+  {
+    "product": "1106/pl8726",
+    "model": "jigu_anatomy_11_best.pt",
+    "photos": [
+      "real_000857",
+      "real_000858",
+      "real_000859",
+      "real_000860"
+    ],
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "release_error": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "preview": {
+      "params": {
+        "frame_width": 135.0,
+        "lens_width": 51.2,
+        "lens_height": 46.0,
+        "temple_length": 145.0,
+        "bridge_width": 19.7,
+        "rim_thickness": 1.08
+      },
+      "sha256": "5aaae67c7f5c67bb1400eaa34e48d30b72ba714c92a0233b9724dd6f9b5279a2"
+    },
+    "estimates": {
+      "ear_bend_delta": 0.0,
+      "frame_width": 135.0,
+      "lens_width": 51.2,
+      "lens_height": 46.0,
+      "bridge_width": 19.7,
+      "temple_length": 153.6,
+      "rim_thickness": 1.08,
+      "material": "acetate",
+      "shape": "geometric",
+      "nose_pads": false,
+      "temple_curve_angle": 10.0,
+      "nose_pad_distance": null,
+      "nose_pad_angle": null,
+      "nose_pad_height": null,
+      "color": "#d9a7a2",
+      "lens_color": null,
+      "lens_opacity": null
+    },
+    "before_span_fix": {
+      "lens_width": 51.2,
+      "lens_height": 46.0,
+      "bridge_width": 19.7,
+      "temple_length": 153.6
+    }
+  },
+  {
+    "product": "116/mt6606",
+    "model": "jigu_anatomy_11_best.pt",
+    "photos": [
+      "real_000861",
+      "real_000862",
+      "real_000863",
+      "real_000864"
+    ],
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "release_error": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "preview": {
+      "params": {
+        "frame_width": 135.0,
+        "lens_width": 48.4,
+        "lens_height": 46.9,
+        "temple_length": 140.1,
+        "bridge_width": 20.0,
+        "rim_thickness": 1.08
+      },
+      "sha256": "c65a5dcd1b8fcd13fd7bd7aa07d0160d3322bc93f34d6d698ea6d1b09d9ad933"
+    },
+    "estimates": {
+      "ear_bend_delta": 0.0,
+      "frame_width": 135.0,
+      "lens_width": 48.4,
+      "lens_height": 46.9,
+      "bridge_width": 23.2,
+      "temple_length": 140.1,
+      "rim_thickness": 1.08,
+      "material": "acetate",
+      "shape": "geometric",
+      "nose_pads": false,
+      "temple_curve_angle": 10.0,
+      "nose_pad_distance": null,
+      "nose_pad_angle": null,
+      "nose_pad_height": null,
+      "color": "#d9a7a2",
+      "lens_color": null,
+      "lens_opacity": null
+    },
+    "before_span_fix": {
+      "lens_width": 48.4,
+      "lens_height": 46.9,
+      "bridge_width": 23.2,
+      "temple_length": 140.1
+    }
+  },
+  {
+    "product": "1232/mt7614",
+    "model": "jigu_anatomy_11_best.pt",
+    "photos": [
+      "real_000865",
+      "real_000866",
+      "real_000867",
+      "real_000868"
+    ],
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "release_error": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "preview": {
+      "params": {
+        "frame_width": 135.0,
+        "lens_width": 50.5,
+        "lens_height": 44.3,
+        "temple_length": 145.0,
+        "bridge_width": 16.9,
+        "rim_thickness": 1.08
+      },
+      "sha256": "306a5be928c9f854f3e42727f1b38f17edc82688fe7d1d2ba61fde21f4efcfbc"
+    },
+    "estimates": {
+      "ear_bend_delta": 0.0,
+      "frame_width": 135.0,
+      "lens_width": 50.5,
+      "lens_height": 44.3,
+      "bridge_width": 16.9,
+      "temple_length": 154.1,
+      "rim_thickness": 1.08,
+      "material": "acetate",
+      "shape": "geometric",
+      "nose_pads": false,
+      "temple_curve_angle": 10.0,
+      "nose_pad_distance": null,
+      "nose_pad_angle": null,
+      "nose_pad_height": null,
+      "color": "#d9a7a2",
+      "lens_color": null,
+      "lens_opacity": null
+    },
+    "before_span_fix": {
+      "lens_width": 62.0,
+      "lens_height": 56.0,
+      "bridge_width": 28.0,
+      "temple_length": 154.1
+    }
+  },
+  {
+    "product": "1232/mt7615",
+    "model": "jigu_anatomy_11_best.pt",
+    "photos": [
+      "real_000869",
+      "real_000870",
+      "real_000871",
+      "real_000872"
+    ],
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "release_error": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "preview": {
+      "params": {
+        "frame_width": 135.0,
+        "lens_width": 50.9,
+        "lens_height": 44.7,
+        "temple_length": 135.0,
+        "bridge_width": 16.6,
+        "rim_thickness": 1.08
+      },
+      "sha256": "bc48c7f80a9330d6a56a26a1ad9dbca8d1af9899b80145967e141643ffffc511"
+    },
+    "estimates": {
+      "ear_bend_delta": 0.0,
+      "frame_width": 135.0,
+      "lens_width": 50.9,
+      "lens_height": 44.7,
+      "bridge_width": 16.6,
+      "temple_length": 120.0,
+      "rim_thickness": 1.08,
+      "material": "metal",
+      "shape": "geometric",
+      "nose_pads": true,
+      "temple_curve_angle": 10.0,
+      "nose_pad_distance": 10.0,
+      "nose_pad_angle": 15.0,
+      "nose_pad_height": 3.0,
+      "color": "#d9a7a2",
+      "lens_color": null,
+      "lens_opacity": null
+    },
+    "before_span_fix": {
+      "lens_width": 62.0,
+      "lens_height": 56.0,
+      "bridge_width": 28.0,
+      "temple_length": 120.0
+    }
+  },
+  {
+    "product": "116/spm0359",
+    "model": "jigu_anatomy_11_best.pt",
+    "photos": [
+      "real_000973",
+      "real_000974",
+      "real_000975",
+      "real_000976"
+    ],
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "release_error": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "preview": {
+      "params": {
+        "frame_width": 135.0,
+        "lens_width": 52.0,
+        "lens_height": 45.4,
+        "temple_length": 145.0,
+        "bridge_width": 18.5,
+        "rim_thickness": 1.08
+      },
+      "sha256": "a27e27493531fe2d7e883998f47f0a8e981121ec9b95e9e29bd6579f49b95686"
+    },
+    "estimates": {
+      "ear_bend_delta": 0.0,
+      "frame_width": 135.0,
+      "lens_width": 53.6,
+      "lens_height": 45.4,
+      "bridge_width": 18.5,
+      "temple_length": 160.0,
+      "rim_thickness": 1.08,
+      "material": "acetate",
+      "shape": "geometric",
+      "nose_pads": false,
+      "temple_curve_angle": 10.0,
+      "nose_pad_distance": null,
+      "nose_pad_angle": null,
+      "nose_pad_height": null,
+      "color": "#d9a7a2",
+      "lens_color": null,
+      "lens_opacity": null
+    },
+    "before_span_fix": {
+      "lens_width": 62.0,
+      "lens_height": 56.0,
+      "bridge_width": 28.0,
+      "temple_length": 160.0
+    }
+  },
+  {
+    "product": "137/spl6210",
+    "model": "jigu_anatomy_11_best.pt",
+    "photos": [
+      "real_000977",
+      "real_000978",
+      "real_000979",
+      "real_000980"
+    ],
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "release_error": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "preview": {
+      "params": {
+        "frame_width": 135.0,
+        "lens_width": 52.0,
+        "lens_height": 47.0,
+        "temple_length": 145.0,
+        "bridge_width": 16.3,
+        "rim_thickness": 1.08
+      },
+      "sha256": "72b3ef8c747c3cec28b1b8302d6c41c1d02a4d51c428048eaba9e0d1cdae1c4c"
+    },
+    "estimates": {
+      "ear_bend_delta": 0.0,
+      "frame_width": 135.0,
+      "lens_width": 56.2,
+      "lens_height": 48.1,
+      "bridge_width": 16.3,
+      "temple_length": 160.0,
+      "rim_thickness": 1.08,
+      "material": "acetate",
+      "shape": "geometric",
+      "nose_pads": false,
+      "temple_curve_angle": 10.0,
+      "nose_pad_distance": null,
+      "nose_pad_angle": null,
+      "nose_pad_height": null,
+      "color": "#d9a7a2",
+      "lens_color": null,
+      "lens_opacity": null
+    },
+    "before_span_fix": {
+      "lens_width": 62.0,
+      "lens_height": 56.0,
+      "bridge_width": 28.0,
+      "temple_length": 160.0
+    }
+  },
+  {
+    "product": "164/luspl00883",
+    "model": "jigu_anatomy_11_best.pt",
+    "photos": [
+      "real_000981",
+      "real_000982",
+      "real_000983",
+      "real_000984"
+    ],
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "release_error": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "preview": {
+      "params": {
+        "frame_width": 135.0,
+        "lens_width": 52.0,
+        "lens_height": 44.3,
+        "temple_length": 135.0,
+        "bridge_width": 16.1,
+        "rim_thickness": 1.08
+      },
+      "sha256": "1a33a692859127cfa291c58798864926e5e121372db7acb7fbdf042d2c41e022"
+    },
+    "estimates": {
+      "ear_bend_delta": 0.0,
+      "frame_width": 135.0,
+      "lens_width": 55.9,
+      "lens_height": 44.3,
+      "bridge_width": 16.1,
+      "temple_length": 124.5,
+      "rim_thickness": 1.08,
+      "material": "acetate",
+      "shape": "geometric",
+      "nose_pads": false,
+      "temple_curve_angle": 45.0,
+      "nose_pad_distance": null,
+      "nose_pad_angle": null,
+      "nose_pad_height": null,
+      "color": "#d9a7a2",
+      "lens_color": null,
+      "lens_opacity": null
+    },
+    "before_span_fix": {
+      "lens_width": 55.9,
+      "lens_height": 44.3,
+      "bridge_width": 16.1,
+      "temple_length": 124.5
+    }
+  },
+  {
+    "product": "222/luspl00880",
+    "model": "jigu_anatomy_11_best.pt",
+    "photos": [
+      "real_000985",
+      "real_000986",
+      "real_000987",
+      "real_000988"
+    ],
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "release_error": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "preview": {
+      "params": {
+        "frame_width": 135.0,
+        "lens_width": 52.0,
+        "lens_height": 43.2,
+        "temple_length": 145.0,
+        "bridge_width": 19.2,
+        "rim_thickness": 1.08
+      },
+      "sha256": "a3ba9dcc7c98e07e2383e14a2782e3e7b906e8532cb43c39d504b872158ec651"
+    },
+    "estimates": {
+      "ear_bend_delta": 0.0,
+      "frame_width": 135.0,
+      "lens_width": 53.3,
+      "lens_height": 43.2,
+      "bridge_width": 19.2,
+      "temple_length": 154.5,
+      "rim_thickness": 1.08,
+      "material": "metal",
+      "shape": "geometric",
+      "nose_pads": true,
+      "temple_curve_angle": 10.0,
+      "nose_pad_distance": 11.5,
+      "nose_pad_angle": 15.0,
+      "nose_pad_height": 3.0,
+      "color": "#d9a7a2",
+      "lens_color": null,
+      "lens_opacity": null
+    },
+    "before_span_fix": {
+      "lens_width": 53.3,
+      "lens_height": 43.2,
+      "bridge_width": 19.2,
+      "temple_length": 154.5
+    }
+  },
+  {
+    "product": "289/lusmt00474",
+    "model": "jigu_anatomy_11_best.pt",
+    "photos": [
+      "real_000993",
+      "real_000994",
+      "real_000995",
+      "real_000996"
+    ],
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "release_error": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "preview": {
+      "params": {
+        "frame_width": 135.0,
+        "lens_width": 52.0,
+        "lens_height": 47.0,
+        "temple_length": 145.0,
+        "bridge_width": 18.1,
+        "rim_thickness": 1.08
+      },
+      "sha256": "da9567b1d00f1694d3a18f038e1ba9666097c8c4be4f304bba6385a44a610f17"
+    },
+    "estimates": {
+      "ear_bend_delta": 0.0,
+      "frame_width": 135.0,
+      "lens_width": 55.4,
+      "lens_height": 48.2,
+      "bridge_width": 18.1,
+      "temple_length": 151.2,
+      "rim_thickness": 1.08,
+      "material": "acetate",
+      "shape": "geometric",
+      "nose_pads": false,
+      "temple_curve_angle": 10.0,
+      "nose_pad_distance": null,
+      "nose_pad_angle": null,
+      "nose_pad_height": null,
+      "color": "#d9a7a2",
+      "lens_color": null,
+      "lens_opacity": null
+    },
+    "before_span_fix": {
+      "lens_width": 62.0,
+      "lens_height": 56.0,
+      "bridge_width": 28.0,
+      "temple_length": 151.2
+    }
+  },
+  {
+    "product": "1034/pm1067",
+    "model": "best.pt",
+    "photos": [
+      "real_000853",
+      "real_000854",
+      "real_000855",
+      "real_000856"
+    ],
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "release_error": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "preview": {
+      "params": {
+        "frame_width": 135.0,
+        "lens_width": 52.0,
+        "lens_height": 46.7,
+        "temple_length": 145.0,
+        "bridge_width": 19.2,
+        "rim_thickness": 1.08
+      },
+      "sha256": "2c6775759794eed2105fc8dcce837811b14d7c5a9bd16a8a9cdf5b2a4855eb1d"
+    },
+    "estimates": {
+      "ear_bend_delta": 0.0,
+      "frame_width": 135.0,
+      "lens_width": 57.9,
+      "lens_height": 46.7,
+      "bridge_width": 19.2,
+      "temple_length": 154.0,
+      "rim_thickness": 1.08,
+      "material": "metal",
+      "shape": "geometric",
+      "nose_pads": true,
+      "temple_curve_angle": 10.0,
+      "nose_pad_distance": 11.5,
+      "nose_pad_angle": 15.0,
+      "nose_pad_height": 3.0,
+      "color": "#d9a7a2",
+      "lens_color": null,
+      "lens_opacity": null
+    },
+    "before_span_fix": {
+      "lens_width": 62.0,
+      "lens_height": 56.0,
+      "bridge_width": 28.0,
+      "temple_length": 154.0
+    }
+  },
+  {
+    "product": "1106/pl8726",
+    "model": "best.pt",
+    "photos": [
+      "real_000857",
+      "real_000858",
+      "real_000859",
+      "real_000860"
+    ],
+    "views": [
+      "front",
+      "perspective",
+      "folded"
+    ],
+    "release_error": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "preview": {
+      "params": {
+        "frame_width": 135.0,
+        "lens_width": 52.0,
+        "lens_height": 47.0,
+        "temple_length": 135.0,
+        "bridge_width": 20.0,
+        "rim_thickness": 1.08
+      },
+      "sha256": "4865f76d104b5090616d3aff24c5c5ec3662ba237ba01c2c89d6e9521371d65a"
+    },
+    "estimates": {
+      "ear_bend_delta": 0.0,
+      "frame_width": 135.0,
+      "lens_width": 56.8,
+      "lens_height": 51.5,
+      "bridge_width": 20.6,
+      "temple_length": 130.9,
+      "rim_thickness": 1.08,
+      "material": "acetate",
+      "shape": "geometric",
+      "nose_pads": false,
+      "temple_curve_angle": 28.0,
+      "nose_pad_distance": null,
+      "nose_pad_angle": null,
+      "nose_pad_height": null,
+      "color": "#d9a7a2",
+      "lens_color": null,
+      "lens_opacity": null
+    },
+    "before_span_fix": {
+      "lens_width": 62.0,
+      "lens_height": 56.0,
+      "bridge_width": 28.0,
+      "temple_length": 130.9
+    }
+  },
+  {
+    "product": "116/mt6606",
+    "model": "best.pt",
+    "photos": [
+      "real_000861",
+      "real_000862",
+      "real_000863",
+      "real_000864"
+    ],
+    "views": [
+      "front",
+      "perspective",
+      "folded"
+    ],
+    "release_error": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "preview": {
+      "params": {
+        "frame_width": 135.0,
+        "lens_width": 52.0,
+        "lens_height": 47.0,
+        "temple_length": 135.0,
+        "bridge_width": 20.0,
+        "rim_thickness": 1.08
+      },
+      "sha256": "b57a269376c174cc789281faf759d7d4dba2953b8cae811416e3e7ed7da9c024"
+    },
+    "estimates": {
+      "ear_bend_delta": 0.0,
+      "frame_width": 135.0,
+      "lens_width": 54.6,
+      "lens_height": 52.7,
+      "bridge_width": 25.8,
+      "temple_length": 130.9,
+      "rim_thickness": 1.08,
+      "material": "metal",
+      "shape": "geometric",
+      "nose_pads": true,
+      "temple_curve_angle": 28.0,
+      "nose_pad_distance": 15.5,
+      "nose_pad_angle": 15.0,
+      "nose_pad_height": 3.0,
+      "color": "#d9a7a2",
+      "lens_color": null,
+      "lens_opacity": null
+    },
+    "before_span_fix": {
+      "lens_width": 62.0,
+      "lens_height": 56.0,
+      "bridge_width": 28.0,
+      "temple_length": 130.9
+    }
+  },
+  {
+    "product": "1232/mt7614",
+    "model": "best.pt",
+    "photos": [
+      "real_000865",
+      "real_000866",
+      "real_000867",
+      "real_000868"
+    ],
+    "views": [
+      "front",
+      "perspective",
+      "folded"
+    ],
+    "release_error": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "preview": {
+      "params": {
+        "frame_width": 135.0,
+        "lens_width": 52.0,
+        "lens_height": 47.0,
+        "temple_length": 135.0,
+        "bridge_width": 18.3,
+        "rim_thickness": 1.08
+      },
+      "sha256": "1e377cf02c90449903d63bb89700757d69625758c928abf01ea5b5004283efa9"
+    },
+    "estimates": {
+      "ear_bend_delta": 0.0,
+      "frame_width": 135.0,
+      "lens_width": 58.4,
+      "lens_height": 51.3,
+      "bridge_width": 18.3,
+      "temple_length": 130.9,
+      "rim_thickness": 1.08,
+      "material": "acetate",
+      "shape": "geometric",
+      "nose_pads": false,
+      "temple_curve_angle": 28.0,
+      "nose_pad_distance": null,
+      "nose_pad_angle": null,
+      "nose_pad_height": null,
+      "color": "#d9a7a2",
+      "lens_color": null,
+      "lens_opacity": null
+    },
+    "before_span_fix": {
+      "lens_width": 62.0,
+      "lens_height": 56.0,
+      "bridge_width": 28.0,
+      "temple_length": 130.9
+    }
+  },
+  {
+    "product": "1232/mt7615",
+    "model": "best.pt",
+    "photos": [
+      "real_000869",
+      "real_000870",
+      "real_000871",
+      "real_000872"
+    ],
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "release_error": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "preview": {
+      "params": {
+        "frame_width": 135.0,
+        "lens_width": 52.0,
+        "lens_height": 47.0,
+        "temple_length": 135.0,
+        "bridge_width": 17.8,
+        "rim_thickness": 1.08
+      },
+      "sha256": "d7b049d07f0171e48e3c355bdb737ddd45eaa4bc7597ea4fdcd4518ca9559a59"
+    },
+    "estimates": {
+      "ear_bend_delta": 0.0,
+      "frame_width": 135.0,
+      "lens_width": 57.3,
+      "lens_height": 50.2,
+      "bridge_width": 17.8,
+      "temple_length": 120.0,
+      "rim_thickness": 1.08,
+      "material": "metal",
+      "shape": "geometric",
+      "nose_pads": true,
+      "temple_curve_angle": 10.0,
+      "nose_pad_distance": 10.7,
+      "nose_pad_angle": 15.0,
+      "nose_pad_height": 3.0,
+      "color": "#d9a7a2",
+      "lens_color": null,
+      "lens_opacity": null
+    },
+    "before_span_fix": {
+      "lens_width": 62.0,
+      "lens_height": 56.0,
+      "bridge_width": 28.0,
+      "temple_length": 120.0
+    }
+  },
+  {
+    "product": "116/spm0359",
+    "model": "best.pt",
+    "photos": [
+      "real_000973",
+      "real_000974",
+      "real_000975",
+      "real_000976"
+    ],
+    "views": [
+      "front",
+      "perspective",
+      "folded"
+    ],
+    "release_error": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "preview": {
+      "params": {
+        "frame_width": 135.0,
+        "lens_width": 52.0,
+        "lens_height": 47.0,
+        "temple_length": 135.0,
+        "bridge_width": 20.0,
+        "rim_thickness": 1.08
+      },
+      "sha256": "9d05ab303aa471589d72762649373a9132c7f4baf6413dc7f257b4656ee9bd03"
+    },
+    "estimates": {
+      "ear_bend_delta": 0.0,
+      "frame_width": 135.0,
+      "lens_width": 55.3,
+      "lens_height": 48.8,
+      "bridge_width": 20.6,
+      "temple_length": 130.9,
+      "rim_thickness": 1.08,
+      "material": "plastic",
+      "shape": "geometric",
+      "nose_pads": false,
+      "temple_curve_angle": 28.0,
+      "nose_pad_distance": null,
+      "nose_pad_angle": null,
+      "nose_pad_height": null,
+      "color": "#d9a7a2",
+      "lens_color": null,
+      "lens_opacity": null
+    },
+    "before_span_fix": {
+      "lens_width": 62.0,
+      "lens_height": 56.0,
+      "bridge_width": 28.0,
+      "temple_length": 130.9
+    }
+  },
+  {
+    "product": "137/spl6210",
+    "model": "best.pt",
+    "photos": [
+      "real_000977",
+      "real_000978",
+      "real_000979",
+      "real_000980"
+    ],
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "release_error": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "preview": {
+      "params": {
+        "frame_width": 135.0,
+        "lens_width": 52.0,
+        "lens_height": 47.0,
+        "temple_length": 145.0,
+        "bridge_width": 18.0,
+        "rim_thickness": 1.08
+      },
+      "sha256": "e2b48f1f3fab659dfe3caeeead2394d9f4576dac5f51c873c971b32c18ed0ca5"
+    },
+    "estimates": {
+      "ear_bend_delta": 0.0,
+      "frame_width": 135.0,
+      "lens_width": 58.5,
+      "lens_height": 50.9,
+      "bridge_width": 18.0,
+      "temple_length": 160.0,
+      "rim_thickness": 1.08,
+      "material": "metal",
+      "shape": "round",
+      "nose_pads": true,
+      "temple_curve_angle": 10.0,
+      "nose_pad_distance": 10.8,
+      "nose_pad_angle": 15.0,
+      "nose_pad_height": 3.0,
+      "color": "#d9a7a2",
+      "lens_color": null,
+      "lens_opacity": null
+    },
+    "before_span_fix": {
+      "lens_width": 62.0,
+      "lens_height": 56.0,
+      "bridge_width": 28.0,
+      "temple_length": 160.0
+    }
+  },
+  {
+    "product": "164/luspl00883",
+    "model": "best.pt",
+    "photos": [
+      "real_000981",
+      "real_000982",
+      "real_000983",
+      "real_000984"
+    ],
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "release_error": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "preview": {
+      "params": {
+        "frame_width": 135.0,
+        "lens_width": 52.0,
+        "lens_height": 47.0,
+        "temple_length": 135.0,
+        "bridge_width": 20.0,
+        "rim_thickness": 1.08
+      },
+      "sha256": "90e0a957a10f8ca588b69cd4ebc33ab2738df0c6989c63ffe716aa797286bdfc"
+    },
+    "estimates": {
+      "ear_bend_delta": 0.0,
+      "frame_width": 135.0,
+      "lens_width": 56.9,
+      "lens_height": 48.3,
+      "bridge_width": 21.2,
+      "temple_length": 124.5,
+      "rim_thickness": 1.08,
+      "material": "metal",
+      "shape": "round",
+      "nose_pads": true,
+      "temple_curve_angle": 45.0,
+      "nose_pad_distance": 12.7,
+      "nose_pad_angle": 15.0,
+      "nose_pad_height": 3.0,
+      "color": "#d9a7a2",
+      "lens_color": null,
+      "lens_opacity": null
+    },
+    "before_span_fix": {
+      "lens_width": 62.0,
+      "lens_height": 56.0,
+      "bridge_width": 28.0,
+      "temple_length": 124.5
+    }
+  },
+  {
+    "product": "222/luspl00880",
+    "model": "best.pt",
+    "photos": [
+      "real_000985",
+      "real_000986",
+      "real_000987",
+      "real_000988"
+    ],
+    "views": [
+      "front",
+      "perspective",
+      "folded"
+    ],
+    "release_error": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "preview": {
+      "params": {
+        "frame_width": 135.0,
+        "lens_width": 52.0,
+        "lens_height": 47.0,
+        "temple_length": 135.0,
+        "bridge_width": 20.0,
+        "rim_thickness": 1.08
+      },
+      "sha256": "69ca0e044fb43804d550f73ddaf4b84773a264286ceb76af1e6e62b98714d143"
+    },
+    "estimates": {
+      "ear_bend_delta": 0.0,
+      "frame_width": 135.0,
+      "lens_width": 55.6,
+      "lens_height": 49.3,
+      "bridge_width": 23.8,
+      "temple_length": 130.9,
+      "rim_thickness": 1.08,
+      "material": "acetate",
+      "shape": "geometric",
+      "nose_pads": false,
+      "temple_curve_angle": 28.0,
+      "nose_pad_distance": null,
+      "nose_pad_angle": null,
+      "nose_pad_height": null,
+      "color": "#d9a7a2",
+      "lens_color": null,
+      "lens_opacity": null
+    },
+    "before_span_fix": {
+      "lens_width": 62.0,
+      "lens_height": 56.0,
+      "bridge_width": 28.0,
+      "temple_length": 130.9
+    }
+  },
+  {
+    "product": "289/lusmt00474",
+    "model": "best.pt",
+    "photos": [
+      "real_000993",
+      "real_000994",
+      "real_000995",
+      "real_000996"
+    ],
+    "views": [
+      "front",
+      "perspective",
+      "side",
+      "folded"
+    ],
+    "release_error": "Merchant measurement confirmation required for frame_width, lens_width, lens_height, bridge_width, temple_length",
+    "preview": {
+      "params": {
+        "frame_width": 135.0,
+        "lens_width": 52.0,
+        "lens_height": 47.0,
+        "temple_length": 145.0,
+        "bridge_width": 20.0,
+        "rim_thickness": 1.08
+      },
+      "sha256": "85d1a6148b4edb6ff3280f90c0a8865cae97cd6e2227aa6cec46c53d85d7c29e"
+    },
+    "estimates": {
+      "ear_bend_delta": 0.0,
+      "frame_width": 135.0,
+      "lens_width": 57.0,
+      "lens_height": 50.7,
+      "bridge_width": 21.0,
+      "temple_length": 151.2,
+      "rim_thickness": 1.08,
+      "material": "metal",
+      "shape": "geometric",
+      "nose_pads": true,
+      "temple_curve_angle": 10.0,
+      "nose_pad_distance": 12.6,
+      "nose_pad_angle": 15.0,
+      "nose_pad_height": 3.0,
+      "color": "#d9a7a2",
+      "lens_color": null,
+      "lens_opacity": null
+    },
+    "before_span_fix": {
+      "lens_width": 62.0,
+      "lens_height": 56.0,
+      "bridge_width": 28.0,
+      "temple_length": 151.2
+    }
+  }
+]

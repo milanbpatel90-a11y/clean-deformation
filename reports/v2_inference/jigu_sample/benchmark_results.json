@@ -1,0 +1,480 @@
+{
+  "checkpoint_model_type": "yolo:best.pt",
+  "supports_full_v2_11_component": false,
+  "images_processed": 8,
+  "records": [
+    {
+      "image": "C:\\Users\\PETPOO~1\\AppData\\Local\\Temp\\jigu_sample\\real_000001.jpg",
+      "shape": [
+        1200,
+        2400
+      ],
+      "inference_ms": 759.5,
+      "model_type": "yolo:best.pt",
+      "supports_full_v2": false,
+      "ai_detected": [],
+      "ai_detected_names": [],
+      "geometry_proposed": [
+        3,
+        4
+      ],
+      "geometry_proposed_names": [
+        "left_rim",
+        "right_rim"
+      ],
+      "unavailable": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "unavailable_names": [
+        "left_lens",
+        "right_lens",
+        "bridge",
+        "left_temple",
+        "right_temple",
+        "left_hinge",
+        "right_hinge",
+        "left_nose_pad",
+        "right_nose_pad"
+      ],
+      "detections": [
+        {
+          "class_label": "eyewear_rim",
+          "confidence": 0.9898326396942139,
+          "bbox": [
+            118,
+            233,
+            2284,
+            1007
+          ],
+          "annotation_id": null,
+          "provenance": "ai_unpaired"
+        },
+        {
+          "class_label": "eyewear_rim",
+          "annotation_id": 3,
+          "confidence": null,
+          "provenance": "geometry_proposed",
+          "note": "wearer side resolved geometrically; not an AI detection"
+        },
+        {
+          "class_label": "eyewear_rim",
+          "annotation_id": 4,
+          "confidence": null,
+          "provenance": "geometry_proposed",
+          "note": "wearer side resolved geometrically; not an AI detection"
+        }
+      ],
+      "requires_manual_review": true,
+      "overlay": "reports\\v2_inference\\jigu_sample\\real_000001_anatomy.png"
+    },
+    {
+      "image": "C:\\Users\\PETPOO~1\\AppData\\Local\\Temp\\jigu_sample\\real_000050.jpg",
+      "shape": [
+        1200,
+        2400
+      ],
+      "inference_ms": 112.5,
+      "model_type": "yolo:best.pt",
+      "supports_full_v2": false,
+      "ai_detected": [],
+      "ai_detected_names": [],
+      "geometry_proposed": [],
+      "geometry_proposed_names": [],
+      "unavailable": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "unavailable_names": [
+        "left_lens",
+        "right_lens",
+        "left_rim",
+        "right_rim",
+        "bridge",
+        "left_temple",
+        "right_temple",
+        "left_hinge",
+        "right_hinge",
+        "left_nose_pad",
+        "right_nose_pad"
+      ],
+      "detections": [],
+      "requires_manual_review": true,
+      "overlay": "reports\\v2_inference\\jigu_sample\\real_000050_anatomy.png"
+    },
+    {
+      "image": "C:\\Users\\PETPOO~1\\AppData\\Local\\Temp\\jigu_sample\\real_000100.jpg",
+      "shape": [
+        1200,
+        2400
+      ],
+      "inference_ms": 204.7,
+      "model_type": "yolo:best.pt",
+      "supports_full_v2": false,
+      "ai_detected": [],
+      "ai_detected_names": [],
+      "geometry_proposed": [
+        3,
+        4
+      ],
+      "geometry_proposed_names": [
+        "left_rim",
+        "right_rim"
+      ],
+      "unavailable": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "unavailable_names": [
+        "left_lens",
+        "right_lens",
+        "bridge",
+        "left_temple",
+        "right_temple",
+        "left_hinge",
+        "right_hinge",
+        "left_nose_pad",
+        "right_nose_pad"
+      ],
+      "detections": [
+        {
+          "class_label": "eyewear_rim",
+          "confidence": 0.8353884816169739,
+          "bbox": [
+            102,
+            288,
+            2242,
+            1190
+          ],
+          "annotation_id": null,
+          "provenance": "ai_unpaired"
+        },
+        {
+          "class_label": "eyewear_rim",
+          "annotation_id": 3,
+          "confidence": null,
+          "provenance": "geometry_proposed",
+          "note": "wearer side resolved geometrically; not an AI detection"
+        },
+        {
+          "class_label": "eyewear_rim",
+          "annotation_id": 4,
+          "confidence": null,
+          "provenance": "geometry_proposed",
+          "note": "wearer side resolved geometrically; not an AI detection"
+        }
+      ],
+      "requires_manual_review": true,
+      "overlay": "reports\\v2_inference\\jigu_sample\\real_000100_anatomy.png"
+    },
+    {
+      "image": "C:\\Users\\PETPOO~1\\AppData\\Local\\Temp\\jigu_sample\\real_000150.jpg",
+      "shape": [
+        1200,
+        2400
+      ],
+      "inference_ms": 262.5,
+      "model_type": "yolo:best.pt",
+      "supports_full_v2": false,
+      "ai_detected": [],
+      "ai_detected_names": [],
+      "geometry_proposed": [],
+      "geometry_proposed_names": [],
+      "unavailable": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "unavailable_names": [
+        "left_lens",
+        "right_lens",
+        "left_rim",
+        "right_rim",
+        "bridge",
+        "left_temple",
+        "right_temple",
+        "left_hinge",
+        "right_hinge",
+        "left_nose_pad",
+        "right_nose_pad"
+      ],
+      "detections": [
+        {
+          "class_label": "eyewear_rim",
+          "confidence": 0.7170813083648682,
+          "bbox": [
+            110,
+            245,
+            2211,
+            1054
+          ],
+          "annotation_id": null,
+          "provenance": "ai_unpaired"
+        }
+      ],
+      "requires_manual_review": true,
+      "overlay": "reports\\v2_inference\\jigu_sample\\real_000150_anatomy.png"
+    },
+    {
+      "image": "C:\\Users\\PETPOO~1\\AppData\\Local\\Temp\\jigu_sample\\real_000200.jpg",
+      "shape": [
+        1200,
+        2400
+      ],
+      "inference_ms": 258.2,
+      "model_type": "yolo:best.pt",
+      "supports_full_v2": false,
+      "ai_detected": [],
+      "ai_detected_names": [],
+      "geometry_proposed": [
+        3,
+        4
+      ],
+      "geometry_proposed_names": [
+        "left_rim",
+        "right_rim"
+      ],
+      "unavailable": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "unavailable_names": [
+        "left_lens",
+        "right_lens",
+        "bridge",
+        "left_temple",
+        "right_temple",
+        "left_hinge",
+        "right_hinge",
+        "left_nose_pad",
+        "right_nose_pad"
+      ],
+      "detections": [
+        {
+          "class_label": "eyewear_rim",
+          "confidence": 0.9835214614868164,
+          "bbox": [
+            213,
+            235,
+            2283,
+            1009
+          ],
+          "annotation_id": null,
+          "provenance": "ai_unpaired"
+        },
+        {
+          "class_label": "eyewear_rim",
+          "annotation_id": 3,
+          "confidence": null,
+          "provenance": "geometry_proposed",
+          "note": "wearer side resolved geometrically; not an AI detection"
+        },
+        {
+          "class_label": "eyewear_rim",
+          "annotation_id": 4,
+          "confidence": null,
+          "provenance": "geometry_proposed",
+          "note": "wearer side resolved geometrically; not an AI detection"
+        }
+      ],
+      "requires_manual_review": true,
+      "overlay": "reports\\v2_inference\\jigu_sample\\real_000200_anatomy.png"
+    },
+    {
+      "image": "C:\\Users\\PETPOO~1\\AppData\\Local\\Temp\\jigu_sample\\real_000250.jpg",
+      "shape": [
+        1200,
+        2400
+      ],
+      "inference_ms": 156.0,
+      "model_type": "yolo:best.pt",
+      "supports_full_v2": false,
+      "ai_detected": [],
+      "ai_detected_names": [],
+      "geometry_proposed": [],
+      "geometry_proposed_names": [],
+      "unavailable": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "unavailable_names": [
+        "left_lens",
+        "right_lens",
+        "left_rim",
+        "right_rim",
+        "bridge",
+        "left_temple",
+        "right_temple",
+        "left_hinge",
+        "right_hinge",
+        "left_nose_pad",
+        "right_nose_pad"
+      ],
+      "detections": [],
+      "requires_manual_review": true,
+      "overlay": "reports\\v2_inference\\jigu_sample\\real_000250_anatomy.png"
+    },
+    {
+      "image": "C:\\Users\\PETPOO~1\\AppData\\Local\\Temp\\jigu_sample\\real_000300.jpg",
+      "shape": [
+        1200,
+        2400
+      ],
+      "inference_ms": 213.1,
+      "model_type": "yolo:best.pt",
+      "supports_full_v2": false,
+      "ai_detected": [],
+      "ai_detected_names": [],
+      "geometry_proposed": [
+        3,
+        4
+      ],
+      "geometry_proposed_names": [
+        "left_rim",
+        "right_rim"
+      ],
+      "unavailable": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "unavailable_names": [
+        "left_lens",
+        "right_lens",
+        "bridge",
+        "left_temple",
+        "right_temple",
+        "left_hinge",
+        "right_hinge",
+        "left_nose_pad",
+        "right_nose_pad"
+      ],
+      "detections": [
+        {
+          "class_label": "eyewear_rim",
+          "confidence": 0.6123248338699341,
+          "bbox": [
+            122,
+            187,
+            2282,
+            1150
+          ],
+          "annotation_id": null,
+          "provenance": "ai_unpaired"
+        },
+        {
+          "class_label": "eyewear_rim",
+          "annotation_id": 3,
+          "confidence": null,
+          "provenance": "geometry_proposed",
+          "note": "wearer side resolved geometrically; not an AI detection"
+        },
+        {
+          "class_label": "eyewear_rim",
+          "annotation_id": 4,
+          "confidence": null,
+          "provenance": "geometry_proposed",
+          "note": "wearer side resolved geometrically; not an AI detection"
+        }
+      ],
+      "requires_manual_review": true,
+      "overlay": "reports\\v2_inference\\jigu_sample\\real_000300_anatomy.png"
+    },
+    {
+      "image": "C:\\Users\\PETPOO~1\\AppData\\Local\\Temp\\jigu_sample\\real_000350.jpg",
+      "shape": [
+        1200,
+        2400
+      ],
+      "inference_ms": 172.1,
+      "model_type": "yolo:best.pt",
+      "supports_full_v2": false,
+      "ai_detected": [],
+      "ai_detected_names": [],
+      "geometry_proposed": [],
+      "geometry_proposed_names": [],
+      "unavailable": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "unavailable_names": [
+        "left_lens",
+        "right_lens",
+        "left_rim",
+        "right_rim",
+        "bridge",
+        "left_temple",
+        "right_temple",
+        "left_hinge",
+        "right_hinge",
+        "left_nose_pad",
+        "right_nose_pad"
+      ],
+      "detections": [],
+      "requires_manual_review": true,
+      "overlay": "reports\\v2_inference\\jigu_sample\\real_000350_anatomy.png"
+    }
+  ]
+}

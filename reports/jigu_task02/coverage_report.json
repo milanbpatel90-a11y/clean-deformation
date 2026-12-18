@@ -1,0 +1,186 @@
+{
+  "component_pixels_total": {
+    "left_lens": 265225331,
+    "right_lens": 253810133,
+    "left_rim": 72699509,
+    "right_rim": 76363660,
+    "bridge": 18323699,
+    "left_temple": 50672351,
+    "right_temple": 38570039,
+    "left_hinge": 5194479,
+    "right_hinge": 3921928,
+    "left_nose_pad": 372583,
+    "right_nose_pad": 454358
+  },
+  "component_present_images": {
+    "left_lens": 989,
+    "right_lens": 1000,
+    "left_rim": 1000,
+    "right_rim": 1000,
+    "bridge": 1000,
+    "left_temple": 748,
+    "right_temple": 749,
+    "left_hinge": 965,
+    "right_hinge": 718,
+    "left_nose_pad": 76,
+    "right_nose_pad": 84
+  },
+  "present_by_view": {
+    "front": {
+      "left_lens": 250,
+      "right_lens": 250,
+      "left_rim": 250,
+      "right_rim": 250,
+      "bridge": 250,
+      "left_hinge": 234,
+      "right_hinge": 235,
+      "left_nose_pad": 74,
+      "right_nose_pad": 74
+    },
+    "angled": {
+      "left_lens": 250,
+      "right_lens": 250,
+      "left_rim": 250,
+      "right_rim": 250,
+      "bridge": 250,
+      "left_temple": 250,
+      "right_temple": 250,
+      "left_hinge": 250,
+      "right_nose_pad": 7
+    },
+    "side": {
+      "left_lens": 239,
+      "right_lens": 250,
+      "left_rim": 250,
+      "right_rim": 250,
+      "bridge": 250,
+      "left_temple": 250,
+      "right_temple": 250,
+      "left_hinge": 250,
+      "right_hinge": 250
+    },
+    "folded/alternate": {
+      "left_lens": 250,
+      "right_lens": 250,
+      "left_rim": 250,
+      "right_rim": 250,
+      "bridge": 250,
+      "left_temple": 248,
+      "right_temple": 249,
+      "left_hinge": 231,
+      "right_hinge": 233,
+      "left_nose_pad": 2,
+      "right_nose_pad": 3
+    }
+  },
+  "tiny_components_lt200px": 18,
+  "tiny_component_examples": [
+    [
+      "real_000048",
+      "right_hinge",
+      84
+    ],
+    [
+      "real_000051",
+      "left_hinge",
+      96
+    ],
+    [
+      "real_000255",
+      "left_hinge",
+      192
+    ],
+    [
+      "real_000459",
+      "left_hinge",
+      2
+    ],
+    [
+      "real_000559",
+      "bridge",
+      180
+    ],
+    [
+      "real_000612",
+      "left_hinge",
+      72
+    ],
+    [
+      "real_000628",
+      "left_hinge",
+      12
+    ],
+    [
+      "real_000632",
+      "left_hinge",
+      52
+    ],
+    [
+      "real_000648",
+      "left_hinge",
+      164
+    ],
+    [
+      "real_000681",
+      "right_hinge",
+      164
+    ],
+    [
+      "real_000828",
+      "left_hinge",
+      176
+    ],
+    [
+      "real_000837",
+      "right_hinge",
+      116
+    ],
+    [
+      "real_000840",
+      "left_hinge",
+      116
+    ],
+    [
+      "real_000872",
+      "left_hinge",
+      24
+    ],
+    [
+      "real_000883",
+      "left_hinge",
+      140
+    ],
+    [
+      "real_000973",
+      "left_hinge",
+      96
+    ],
+    [
+      "real_000989",
+      "right_hinge",
+      120
+    ],
+    [
+      "real_000992",
+      "right_hinge",
+      160
+    ]
+  ],
+  "missing_view_expected_examples": [],
+  "missing_view_expected_count": 0,
+  "rows_with_unknown_255": 100,
+  "unknown_pct_max": 1.03,
+  "flag_counts": {
+    "verify_pads": 84,
+    "side_lens_visibility": 11
+  },
+  "source_status": {
+    "HUMAN_APPROVED_VALIDATED": 6,
+    "PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY)": 189,
+    "AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED": 804,
+    "HUMAN_APPROVED_REJECTED_GATE (false_label_on_ambiguous_side_view)": 1
+  },
+  "draft_status": {
+    "UNREVIEWED": 1000
+  }
+}

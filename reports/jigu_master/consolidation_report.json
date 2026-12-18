@@ -1,0 +1,169 @@
+{
+  "checks": {
+    "integrity": {
+      "image_hash_ok": 1000,
+      "image_hash_bad": [],
+      "mask_hash_ok": 1000,
+      "mask_hash_bad": [],
+      "prev_hash_ok": 1000,
+      "prev_hash_bad": []
+    },
+    "human_review_ids": [
+      "real_000001",
+      "real_000002",
+      "real_000003",
+      "real_000004",
+      "real_000005",
+      "real_000561",
+      "real_000562",
+      "real_000563",
+      "real_000564"
+    ],
+    "human_approved_ids": [
+      "real_000001",
+      "real_000002",
+      "real_000005",
+      "real_000561",
+      "real_000562",
+      "real_000563",
+      "real_000564"
+    ],
+    "human_draft_only_ids": [
+      "real_000003",
+      "real_000004"
+    ],
+    "human_review_status": {
+      "real_000003:draft": 1,
+      "real_000004:draft": 1,
+      "real_000562:approved": 1,
+      "real_000561:approved": 1,
+      "real_000563:approved": 1,
+      "real_000564:approved": 1,
+      "real_000001:approved": 1,
+      "real_000002:approved": 1,
+      "real_000005:approved": 1
+    },
+    "v5_fused_count": 250,
+    "v9_label_rows": 43,
+    "rejected_gate_rows": [
+      "real_000563"
+    ],
+    "splits": {
+      "usable_rows": {
+        "train": 699,
+        "val": 148,
+        "test": 152
+      },
+      "usable_products": {
+        "train": 175,
+        "val": 37,
+        "test": 38
+      },
+      "quarantined": 1,
+      "expected": {
+        "train": [
+          175,
+          700
+        ],
+        "val": [
+          37,
+          148
+        ],
+        "test": [
+          38,
+          152
+        ]
+      }
+    },
+    "v1_to_v2_pixel_delta": {
+      "left_lens": -6114888,
+      "right_lens": -7600084,
+      "left_rim": -2525154,
+      "right_rim": -9620779,
+      "bridge": 2575985,
+      "left_temple": -4592875,
+      "right_temple": 3352770,
+      "left_hinge": -235707,
+      "right_hinge": -732454,
+      "left_nose_pad": -367592,
+      "right_nose_pad": -408157
+    },
+    "v5_pad_stats": {
+      "both_present": 148,
+      "conflict": 26,
+      "agree": 122,
+      "v5_only_candidate": 24
+    },
+    "v9_folded_pad_stats": {
+      "pads_predicted": 16,
+      "v9_pad_candidate_no_v2_pad": 16
+    },
+    "human_adoptions": [
+      {
+        "id": "real_000001",
+        "kind": "v83",
+        "status": "approved",
+        "reviewer": "jigu",
+        "source_file": "jigu_v83_reviews (12).json",
+        "tier": 5,
+        "adopted": true,
+        "lens_iou_vs_v2": 0.9878916797915085
+      },
+      {
+        "id": "real_000002",
+        "kind": "v83",
+        "status": "approved",
+        "reviewer": "jigu",
+        "source_file": "jigu_v83_reviews (12).json",
+        "tier": 5,
+        "adopted": true,
+        "lens_iou_vs_v2": 0.9801020386122403
+      },
+      {
+        "id": "real_000005",
+        "kind": "v83",
+        "status": "approved",
+        "reviewer": "jigu",
+        "source_file": "jigu_v83_reviews (12).json",
+        "tier": 5,
+        "adopted": true,
+        "lens_iou_vs_v2": 0.9903640089477059
+      },
+      {
+        "id": "real_000561",
+        "kind": "v83",
+        "status": "approved",
+        "reviewer": "jigu",
+        "source_file": "jigu_v83_reviews (12).json",
+        "tier": 5,
+        "adopted": true,
+        "lens_iou_vs_v2": 0.9339308786779212
+      },
+      {
+        "id": "real_000562",
+        "kind": "v83",
+        "status": "approved",
+        "reviewer": "jigu",
+        "source_file": "jigu_v83_reviews (12).json",
+        "tier": 5,
+        "adopted": true,
+        "lens_iou_vs_v2": 0.913259928263227
+      },
+      {
+        "id": "real_000564",
+        "kind": "v83",
+        "status": "approved",
+        "reviewer": "jigu",
+        "source_file": "jigu_v83_reviews (12).json",
+        "tier": 5,
+        "adopted": false,
+        "lens_iou_vs_v2": 0.0
+      }
+    ],
+    "component_source_counts": {
+      "human_v83_approved": 47,
+      "jigu_v2": 10942
+    }
+  },
+  "errors": []
+}
