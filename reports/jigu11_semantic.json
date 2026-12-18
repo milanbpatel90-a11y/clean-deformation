@@ -1,0 +1,115 @@
+{
+  "rim_pixels_inside_lenses": 1542742,
+  "lens_pixels": 82752552,
+  "weights": "models\\jigu_anatomy_11_best.pt",
+  "split": "test",
+  "images_evaluated": 152,
+  "overall_mean_iou": 0.7418,
+  "overall_mean_dice": 0.8189,
+  "per_component": {
+    "left_lens": {
+      "mean_iou": 0.9344,
+      "mean_dice": 0.9612,
+      "n": 150
+    },
+    "right_lens": {
+      "mean_iou": 0.9368,
+      "mean_dice": 0.9649,
+      "n": 152
+    },
+    "left_rim": {
+      "mean_iou": 0.735,
+      "mean_dice": 0.8346,
+      "n": 152
+    },
+    "right_rim": {
+      "mean_iou": 0.7158,
+      "mean_dice": 0.8212,
+      "n": 152
+    },
+    "bridge": {
+      "mean_iou": 0.679,
+      "mean_dice": 0.7759,
+      "n": 152
+    },
+    "left_temple": {
+      "mean_iou": 0.78,
+      "mean_dice": 0.8571,
+      "n": 114
+    },
+    "right_temple": {
+      "mean_iou": 0.7803,
+      "mean_dice": 0.8517,
+      "n": 114
+    },
+    "left_hinge": {
+      "mean_iou": 0.5711,
+      "mean_dice": 0.662,
+      "n": 148
+    },
+    "right_hinge": {
+      "mean_iou": 0.5814,
+      "mean_dice": 0.6818,
+      "n": 107
+    },
+    "left_nose_pad": {
+      "mean_iou": 0.4664,
+      "mean_dice": 0.5835,
+      "n": 14
+    },
+    "right_nose_pad": {
+      "mean_iou": 0.3827,
+      "mean_dice": 0.4514,
+      "n": 18
+    }
+  },
+  "groups": {
+    "lens_iou": 0.9356,
+    "rim_iou": 0.7254,
+    "bridge_iou": 0.679,
+    "temple_iou": 0.7802,
+    "hinge_iou": 0.5754,
+    "nose_pad_iou": 0.4193
+  },
+  "beta_targets": {
+    "overall_miou": 0.8,
+    "mean_dice": 0.85,
+    "left_lens": 0.85,
+    "right_lens": 0.85,
+    "rim": 0.75,
+    "bridge": 0.75,
+    "temple": 0.75,
+    "hinge": 0.65,
+    "nose_pad": 0.65
+  },
+  "by_view": {
+    "front": {
+      "mean_iou": 0.7711,
+      "n_component_evals": 290
+    },
+    "angled": {
+      "mean_iou": 0.7979,
+      "n_component_evals": 307
+    },
+    "side": {
+      "mean_iou": 0.6963,
+      "n_component_evals": 340
+    },
+    "folded": {
+      "mean_iou": 0.7112,
+      "n_component_evals": 336
+    }
+  },
+  "by_category": {
+    "eyeglasses": {
+      "mean_iou": 0.782,
+      "n_component_evals": 1048
+    },
+    "sunglasses": {
+      "mean_iou": 0.5544,
+      "n_component_evals": 225
+    }
+  },
+  "macro_iou": 0.6875,
+  "macro_dice": 0.7678
+}

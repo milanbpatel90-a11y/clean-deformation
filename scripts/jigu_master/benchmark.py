@@ -2,7 +2,7 @@
 
 Evaluates a trained YOLOv8-seg checkpoint against the held-out test split
 of Jigu-11-Component-Master (product-disjoint from train/val) and reports
-per-component IoU/Dice plus breakdowns by category, view and temple state.
+per-component IoU/Dice plus breakdowns by category and view.
 
 Usage:
     python scripts/jigu_master/benchmark.py \
@@ -12,7 +12,7 @@ Usage:
         --html Jigu-11-Component-Benchmark.html
 
 IoU/Dice are computed per image per class between predicted instance masks
-(union of all instances of the class) and the polygon-rasterized ground
+(union of all instances of the class) and the original semantic ground
 truth, restricted to pixels where the source annotation is not 255.
 """
 from __future__ import annotations
@@ -21,7 +21,7 @@ import argparse
 import csv
 import json
 import sys
-from collections import Counter, defaultdict
+from collections import defaultdict
 from pathlib import Path
 
 import cv2
@@ -40,29 +40,8 @@ BETA_TARGETS = {
 }
 
 
-def rasterize_label(lab_path: Path, shape) -> tuple[dict[int, np.ndarray], np.ndarray]:
-    """Return {class: mask} and valid-domain mask (source != 255 unknown).
-
-    The valid domain is approximated by the union of all annotated polygons
-    dilated generously plus everything not covered — for benchmark purposes
-    we treat all pixels as valid (255 fractions are <= ~1%)."""
-    h, w = shape
-    gt: dict[int, np.ndarray] = {i: np.zeros((h, w), np.uint8) for i in range(11)}
-    if not lab_path.exists():
-        return gt, np.ones((h, w), bool)
-    for line in open(lab_path):
-        parts = line.split()
-        if len(parts) < 7:
-            continue
-        cls = int(parts[0])
-        pts = np.array(parts[1:], dtype=np.float64).reshape(-1, 2)
-        p = np.clip((pts * np.array([w, h])), 0, max(w, h) - 1).astype(np.int32)
-        cv2.fillPoly(gt[cls], [p], 255)
-    return gt, np.ones((h, w), bool)
-
-
-def predict_masks(model, img: np.ndarray, imgsz: int):
-    res = model.predict(img, imgsz=imgsz, retina_masks=True,
+def predict_masks(model, img: np.ndarray, imgsz: int, device=None):
+    res = model.predict(img, imgsz=imgsz, retina_masks=True, device=device,
                         verbose=False)[0]
     h, w = img.shape[:2]
     pred = {i: np.zeros((h, w), np.uint8) for i in range(11)}
@@ -84,7 +63,7 @@ def main() -> int:
     ap.add_argument("--split", default="test")
     ap.add_argument("--imgsz", type=int, default=1280)
     ap.add_argument("--batch", type=int, default=8)
-    ap.add_argument("--device", default="0")
+    ap.add_argument("--device")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--html", type=Path, default=None)
     args = ap.parse_args()
@@ -92,28 +71,34 @@ def main() -> int:
     from ultralytics import YOLO
     model = YOLO(str(args.weights))
 
+    if model.task != "segment" or model.names != dict(enumerate(CLASS_NAMES)):
+        raise ValueError("Expected the ordered 11-class segmentation schema")
     man = [r for r in csv.DictReader(
         open(args.master / "manifests" / "dataset_manifest.csv",
              encoding="utf-8")) if r["split"] == args.split]
 
+    if not man:
+        raise ValueError(f"No images for split {args.split}")
     per_class_iou = {n: [] for n in CLASS_NAMES}
     per_class_dice = {n: [] for n in CLASS_NAMES}
     # breakdown buckets
     buckets = defaultdict(lambda: {"iou": defaultdict(list),
                                    "dice": defaultdict(list)})
     n_eval = 0
+    spill = opening = 0
 
     for r in man:
         rid = r["id"]
         img_path = args.master / "images" / args.split / f"{rid}.jpg"
-        lab_path = args.master / "labels" / args.split / f"{rid}.txt"
-        if not img_path.exists() or not lab_path.exists():
-            continue
+
         img = cv2.imread(str(img_path))
         if img is None:
-            continue
-        gt, valid = rasterize_label(lab_path, img.shape[:2])
-        pred = predict_masks(model, img, args.imgsz)
+            raise ValueError(rid)
+        semantic = cv2.imread(str(args.master / "original_masks" / f"{rid}.png"), cv2.IMREAD_UNCHANGED)
+        if semantic is None or semantic.shape != img.shape[:2]:
+            raise ValueError(f"Missing or misaligned semantic mask for {rid}")
+        valid = semantic != 255
+        pred = predict_masks(model, img, args.imgsz, args.device)
         n_eval += 1
 
         keys = {
@@ -122,8 +107,12 @@ def main() -> int:
             "product": r["product"],
         }
         for i, name in enumerate(CLASS_NAMES):
-            g = gt[i] > 0
-            p = pred[i] > 0
+            g = semantic == i + 1
+            p = (pred[i] > 0) & valid
+            if i in (2, 3):
+                lens = semantic == i - 1
+                spill += int((p & lens).sum())
+                opening += int(lens.sum())
             if not g.any() and not p.any():
                 continue
             inter = float((g & p).sum())
@@ -133,8 +122,8 @@ def main() -> int:
             per_class_iou[name].append(iou)
             per_class_dice[name].append(dice)
             for bk, bv in keys.items():
-                buckets[bv]["iou"][name].append(iou)
-                buckets[bv]["dice"][name].append(dice)
+                buckets[bk, bv]["iou"][name].append(iou)
+                buckets[bk, bv]["dice"][name].append(dice)
 
     overall_iou = [v for vs in per_class_iou.values() for v in vs]
     overall_dice = [v for vs in per_class_dice.values() for v in vs]
@@ -154,9 +143,12 @@ def main() -> int:
         return agg(vals)
 
     report = {
+        "rim_pixels_inside_lenses": spill, "lens_pixels": opening,
         "weights": str(args.weights),
         "split": args.split,
         "images_evaluated": n_eval,
+        "macro_iou": agg([np.mean(v) for v in per_class_iou.values() if v]),
+        "macro_dice": agg([np.mean(v) for v in per_class_dice.values() if v]),
         "overall_mean_iou": agg(overall_iou),
         "overall_mean_dice": agg(overall_dice),
         "per_component": per_component,
@@ -174,7 +166,9 @@ def main() -> int:
     # per-group pooled IoU accumulated during inference
     for bname, key in (("view_name", "by_view"), ("category", "by_category")):
         out = {}
-        for bv, d in buckets.items():
+        for (kind, bv), d in buckets.items():
+            if kind != bname.removesuffix("_name"):
+                continue
             vals = [v for n in CLASS_NAMES for v in d["iou"].get(n, [])]
             out[bv] = {"mean_iou": agg(vals), "n_component_evals": len(vals)}
         report[key] = out

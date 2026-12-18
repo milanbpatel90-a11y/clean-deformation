@@ -13,7 +13,6 @@ import sys
 from pathlib import Path
 
 REQUIRED_CLASSES = {
-    "background",
     "left_lens", "right_lens",
     "left_rim", "right_rim",
     "bridge",
@@ -25,6 +24,7 @@ REQUIRED_CLASSES = {
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 CANDIDATE_PATHS = [
+    PROJECT_ROOT / "models" / "jigu_anatomy_11_best.pt",
     PROJECT_ROOT / "models" / "best.pt",
     PROJECT_ROOT / "models" / "glasses_seg.pt",
     PROJECT_ROOT / "yolov8n-seg.pt",
@@ -59,7 +59,7 @@ def inspect(path: Path) -> dict:
                 "task": getattr(model, "task", None),
                 "nc": len(labels),
                 "class_names": sorted(labels),
-                "supports_v2_11_component": REQUIRED_CLASSES <= labels,
+                "supports_v2_11_component": model.task == "segment" and REQUIRED_CLASSES == labels,
             }
         )
     except Exception as exc:  # noqa: BLE001 - report any load failure verbatim

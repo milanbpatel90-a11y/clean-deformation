@@ -41,8 +41,11 @@ def test_build_class_map_v2_checkpoint():
     assert all(v.provenance == "ai" for v in m.values())
 
 
-def test_anatomy_segmenter_reports_no_full_v2():
-    seg = AnatomySegmenter()
+def test_six_class_baseline_reports_no_full_v2():
+    from pathlib import Path
+    from backend.segmentation.segmenter import GlassesSegmenter
+
+    seg = AnatomySegmenter(GlassesSegmenter(Path(__file__).resolve().parents[1] / "models/best.pt"))
     assert seg.supports_full_v2 is False
     assert seg.class_map  # 6-class map resolved from the real checkpoint
 

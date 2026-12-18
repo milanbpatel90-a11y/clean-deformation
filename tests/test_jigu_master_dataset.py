@@ -185,3 +185,146 @@ def test_trained_checkpoint_identity_if_present():
     model = YOLO(str(ckpt))
     assert set(model.names.values()) == set(V2_LABELS)
     assert model.task == "segment"
+
+
+def test_jigu_default_and_override(monkeypatch, tmp_path):
+    from backend.segmentation import segmenter
+    from backend.segmentation.anatomy_segmenter import AnatomySegmenter
+
+    monkeypatch.delenv("DEFIRM_YOLO_MODEL", raising=False)
+    anatomy = AnatomySegmenter()
+    assert anatomy.supports_full_v2
+    assert anatomy._model.names == dict(enumerate(V2_LABELS))
+    assert anatomy.model_type == "yolo:jigu_anatomy_11_best.pt"
+    monkeypatch.setenv("DEFIRM_YOLO_MODEL", str(ROOT / "models/best.pt"))
+    assert not AnatomySegmenter().supports_full_v2
+    damaged = tmp_path / segmenter.JIGU_FILE
+    damaged.write_bytes(b"damaged")
+    with pytest.raises(ValueError, match="SHA-256"):
+        segmenter.GlassesSegmenter(damaged)
+
+
+def test_all_components_reach_segment_and_anatomy(monkeypatch):
+    import torch
+    from ultralytics.engine.results import Results
+    from backend.segmentation import segmenter
+    from backend.segmentation.anatomy_segmenter import AnatomySegmenter
+
+    image = np.zeros((40, 220, 3), np.uint8)
+    masks = torch.zeros((11, 40, 220))
+    boxes = []
+    for i in range(11):
+        masks[i, 5:25, i*20:i*20+12] = 1
+        boxes.append([i*20, 5, i*20+12, 25, .9, i])
+
+    class Fake:
+        names = dict(enumerate(V2_LABELS))
+        task = "segment"
+
+        def __call__(self, img, **kwargs):
+            assert kwargs["imgsz"] == 1280 and kwargs["retina_masks"]
+            return [Results(img, "test", self.names, boxes=torch.tensor(boxes), masks=masks)]
+
+    monkeypatch.setattr(segmenter, "YOLO", lambda path: Fake())
+    seg = segmenter.GlassesSegmenter(ROOT / "models" / segmenter.JIGU_FILE)
+    results = seg.infer(image)
+    obs = AnatomySegmenter(seg).segment_anatomy(image, results=results)
+    legacy = seg.segment(image, results=results)
+    assert obs.ai_detected == set(range(1, 12))
+    for i, name in enumerate(V2_LABELS):
+        np.testing.assert_array_equal(legacy["components"][name], obs.masks[i+1])
+    assert cv2.countNonZero(legacy["full"]) == 11 * 12 * 20
+
+
+@pytest.mark.parametrize("component", V2_LABELS)
+def test_isolated_component_influence(component):
+    """Hold silhouette fixed to distinguish direct mask use from union effects."""
+    from backend.measurement.extractor import MeasurementExtractor
+    from backend.geometry_fitting.wire_frame import build
+    from backend.models import Measurements
+
+    image = np.zeros((300, 675, 3), np.uint8)
+    silhouette = np.full(image.shape[:2], 255, np.uint8)
+    parts = {k: np.zeros_like(silhouette) for k in V2_LABELS}
+    for i, mask in enumerate(parts.values()):
+        cv2.ellipse(mask, (167 if i % 2 else 507, 150), (125, 110), 0, 0, 360, 255, -1)
+
+    def inspect():
+        m, _ = MeasurementExtractor().extract_from_images(image, mask=silhouette, components=parts)
+        target = Measurements(frame_width=135, lens_width=m.lens_width, lens_height=m.lens_height,
+                              bridge_width=m.bridge_width, temple_length=140)
+        return m, build(target, parts)
+
+    before, original = inspect()
+    parts[component][:, :] = cv2.erode(parts[component], np.ones((7, 7), np.uint8))
+    after, changed = inspect()
+    affected = {name for name, mesh in original.geometry.items()
+                if not np.allclose(mesh.vertices, changed.geometry[name].vertices)}
+    if component.endswith("_lens"):
+        assert before.lens_width != after.lens_width
+        assert {"LeftLens", "RightLens", "LeftRim", "RightRim"} <= affected
+    else:
+        assert before == after
+        assert not affected
+
+
+@pytest.mark.parametrize("key", ["left_rim", "right_rim", "left_hinge", "right_hinge"])
+def test_disconnected_front_uses_bilateral_span(key):
+    from backend.measurement.extractor import MeasurementExtractor
+    from backend.geometry_fitting.wire_frame import build
+    from backend.models import Measurements
+
+    image = np.zeros((300, 750, 3), np.uint8)
+    parts = {name: np.zeros(image.shape[:2], np.uint8) for name in V2_LABELS}
+    for side, x in (("left", 80), ("right", 420)):
+        parts[side+"_lens"][40:260, x:x+250] = 255
+        parts[side+"_rim"][30:270, x-30:x+280] = 255
+    silhouette = np.maximum(parts["left_rim"], parts["right_rim"])
+
+    def measure():
+        m, _ = MeasurementExtractor().extract_from_images(
+            image, mask=silhouette, components=parts, known_frame_width_mm=132)
+        target = Measurements(frame_width=132, lens_width=m.lens_width, lens_height=m.lens_height,
+                              bridge_width=m.bridge_width, temple_length=140)
+        return m, build(target, parts)
+
+    before, original = measure()
+    assert before.lens_width == 50.8
+    assert before.bridge_width == 18.3
+    start = 40 if key.startswith("left") else 699
+    parts[key][120:140, start:start+11] = 255
+    after, updated = measure()
+    assert after.frame_width == before.frame_width == 132
+    assert after.lens_width == 50
+    assert after.bridge_width == 18
+    assert not np.allclose(original.geometry["Bridge"].vertices, updated.geometry["Bridge"].vertices)
+
+
+def test_semantic_benchmark_counts_opening_and_ignores_unknown(tmp_path, monkeypatch):
+    import json
+    from types import SimpleNamespace
+
+    import ultralytics
+    from scripts.jigu_master import benchmark
+
+    for folder in ("manifests", "images/test", "original_masks"):
+        (tmp_path / folder).mkdir(parents=True)
+    (tmp_path / "manifests/dataset_manifest.csv").write_text(
+        "id,split,category,view_name,product\na,test,eyeglasses,front,sample\n")
+    gt = np.array([[3, 3, 3], [3, 1, 3], [3, 3, 255]], np.uint8)
+    cv2.imwrite(str(tmp_path / "images/test/a.jpg"), np.zeros((3, 3, 3), np.uint8))
+    cv2.imwrite(str(tmp_path / "original_masks/a.png"), gt)
+    model = SimpleNamespace(task="segment", names=dict(enumerate(V2_LABELS)))
+    monkeypatch.setattr(ultralytics, "YOLO", lambda path: model)
+    predictions = {k: np.zeros_like(gt) for k in range(11)}
+    predictions[2][:] = 255
+    monkeypatch.setattr(benchmark, "predict_masks", lambda *args: predictions)
+    out = tmp_path / "scores.json"
+    monkeypatch.setattr(sys, "argv", ["benchmark", "--master", str(tmp_path),
+                                     "--weights", "fixture.pt", "--out", str(out)])
+    assert benchmark.main() == 0
+    scores = json.loads(out.read_text())
+    assert scores["rim_pixels_inside_lenses"] == scores["lens_pixels"] == 1
+    assert scores["per_component"]["left_rim"]["mean_iou"] == .875
+    assert set(scores["by_view"]) == {"front"}
+    assert set(scores["by_category"]) == {"eyeglasses"}

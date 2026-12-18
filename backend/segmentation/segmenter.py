@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import hashlib
 import os
 from pathlib import Path
 
 import cv2
 import numpy as np
+
+from backend.segmentation.anatomy_schema import LEGACY_COMPONENT_NAMES
 from backend.segmentation.apertures import propose_apertures
 
 try:
@@ -17,13 +20,12 @@ except ImportError:
 # Candidate model paths searched in order. Override with DEFIRM_YOLO_MODEL env var.
 _PROJECT_ROOT = Path(__file__).resolve().parents[2]
 _MODEL_EXTENSIONS = {".pt", ".pth", ".onnx", ".engine", ".xml", ".mlpackage", ".tflite"}
+JIGU_FILE = "jigu_anatomy_11_best.pt"
+JIGU_SHA256 = "da1f959f40ef7e488c5f783379e36876184d497ad6c83daf6b8ad1b700495094"
+JIGU_NAMES = {aid - 1: name for aid, name in LEGACY_COMPONENT_NAMES.items()}
 _CANDIDATE_PATHS = [
-    os.environ.get("DEFIRM_YOLO_MODEL"),
+    _PROJECT_ROOT / "models" / JIGU_FILE,
     _PROJECT_ROOT / "models" / "best.pt",
-    # Versioned 11-component Jigu anatomy checkpoint. Kept after best.pt so
-    # the legacy 6-class model remains the default; activate explicitly via
-    # DEFIRM_YOLO_MODEL=models/jigu_anatomy_11_best.pt.
-    _PROJECT_ROOT / "models" / "jigu_anatomy_11_best.pt",
     _PROJECT_ROOT / "models" / "glasses_seg.pt",
     _PROJECT_ROOT / "runs" / "segment" / "train" / "weights" / "best.pt",
 ]
@@ -63,7 +65,7 @@ def _schema_supported(labels: set) -> bool:
 
 
 def _find_model() -> Path | None:
-    for candidate in _CANDIDATE_PATHS:
+    for candidate in (os.environ.get("DEFIRM_YOLO_MODEL"), *_CANDIDATE_PATHS):
         if not candidate:
             continue
         path = Path(candidate).expanduser()
@@ -90,7 +92,12 @@ class GlassesSegmenter:
 
         resolved = Path(model_path).expanduser() if model_path else _find_model()
         if resolved and resolved.is_file():
+            trained = resolved.name == JIGU_FILE
+            if trained and hashlib.sha256(resolved.read_bytes()).hexdigest() != JIGU_SHA256:
+                raise ValueError("JIGU checkpoint SHA-256 mismatch")
             model = YOLO(str(resolved))
+            if trained and model.names != JIGU_NAMES:
+                raise ValueError("JIGU checkpoint class mapping mismatch")
             labels = set(model.names.values())
             if model.task != "segment" or not _schema_supported(labels):
                 raise ValueError(f"Unsupported eyewear segmentation schema in {resolved}")
@@ -107,6 +114,8 @@ class GlassesSegmenter:
         """
         if self._model is None:
             return None
+        if self._model.names == JIGU_NAMES:
+            return self._model(image, imgsz=1280, verbose=False, retina_masks=True)
         return self._model(image, verbose=False, retina_masks=True)
 
     def segment(self, image: np.ndarray, results=None) -> dict[str, np.ndarray]:
@@ -142,7 +151,7 @@ class GlassesSegmenter:
     def segment_detailed(self, image: np.ndarray, results=None) -> dict:
         """Return per-class instance masks and confidences for video extraction.
 
-        Class IDs are fixed to the repository eyewear dataset:
+        Class IDs follow the loaded checkpoint. Legacy IDs are:
         0 rim, 1 temple, 2 bridge, 3 left_lens, 4 right_lens, 5 nose_pad.
         The legacy segment() method remains unchanged for existing callers.
         """
@@ -166,7 +175,7 @@ class GlassesSegmenter:
                 model_names = getattr(self._model, "names", names)
                 class_name = model_names.get(class_id) if isinstance(model_names, dict) else model_names[class_id]
                 class_name = {"eyewear_rim": "rim", "eyewear_temple": "temple"}.get(class_name, class_name)
-                if class_name not in names.values():
+                if class_name not in names.values() and class_name not in JIGU_NAMES.values():
                     continue
                 if class_name is None or index >= len(result.masks.data):
                     continue
