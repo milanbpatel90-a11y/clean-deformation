@@ -1,0 +1,190 @@
+id,product,split,view,category,source_status,reasons
+real_000001,10/mt6508,train,0,eyeglasses,HUMAN_APPROVED_VALIDATED,flag:verify_pads
+real_000004,10/mt6508,train,3,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),flag:verify_pads
+real_000010,1006/pm1044,train,1,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),unknown_pct=0.01
+real_000013,1014/mt7480,train,0,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),flag:verify_pads
+real_000021,1029/mt7580,train,0,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),flag:verify_pads
+real_000024,1029/mt7580,train,3,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),unknown_pct=0.02
+real_000025,1030/mt7315,train,0,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),flag:verify_pads
+real_000029,1030/mt7316,train,0,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),flag:verify_pads
+real_000030,1030/mt7316,train,1,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),unknown_pct=0.01
+real_000034,1047/pm1487,train,1,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.04
+real_000045,1075/hmt0313,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000046,1075/hmt0313,train,1,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000049,1088/mt7546,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000053,1107/pl8681,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.17
+real_000054,1107/pl8681,train,1,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.07
+real_000061,1113/mt6694,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000066,1139/lupl00703,val,1,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.13
+real_000069,1153/mt7689,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000080,1156/lupl00188,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.03
+real_000081,1189/mt7377,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads;unknown_pct=0.12
+real_000084,1189/mt7377,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.08
+real_000088,119/pl6550,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.05
+real_000089,1192/pm1483,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000097,1218/mt7645,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000101,1221/tt0797,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000116,1236/lupl00123,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.07
+real_000120,1238/pm1509,val,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.01
+real_000126,1250/pl9117,train,1,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.06
+real_000129,1265/mt7625,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000136,1277/pl7928,val,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.01
+real_000141,13/mt6185,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000143,13/mt6185,train,2,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:side_lens_visibility
+real_000145,1319/pl8939,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.04
+real_000148,1319/pl8939,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.03
+real_000153,1352/pl8772,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.12
+real_000154,1352/pl8772,train,1,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=1.03
+real_000175,15/pl5872,train,2,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:side_lens_visibility
+real_000177,17/rm3121,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000178,17/rm3121,train,1,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000180,17/rm3121,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000182,171/pl7773,val,1,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.2
+real_000188,19/pm0881,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.02
+real_000195,192/pl5244,test,2,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),flag:side_lens_visibility
+real_000196,192/pl5244,test,3,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),unknown_pct=0.07
+real_000202,233/pl7185,train,1,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.02
+real_000208,249/pl6762,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.01
+real_000213,284/mt6724,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000214,284/mt6724,train,1,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.01
+real_000229,299/mt6300,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000230,299/mt6300,train,1,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000231,299/mt6300,train,2,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:side_lens_visibility
+real_000241,339/mt6620,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000244,339/mt6620,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.05
+real_000245,34/hmt0158,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000246,34/hmt0158,train,1,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.28
+real_000250,371/pm1223,train,1,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.02
+real_000252,371/pm1223,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.04
+real_000253,38/rm3135,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads;unknown_pct=0.21
+real_000254,38/rm3135,train,1,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000256,38/rm3135,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000262,4/pl7485,val,1,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.03
+real_000264,4/pl7485,val,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.01
+real_000265,409/cp0031,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.07
+real_000269,41/mt6992,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000273,410/mt6189,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000274,410/mt6189,train,1,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000276,410/mt6189,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.02
+real_000281,423/mt7241,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000284,423/mt7241,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.02
+real_000289,45/mt6141,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000298,474/pl8154,train,1,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.22
+real_000301,48/lupm00254,val,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000304,48/lupm00254,val,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.03
+real_000316,5/pl5845,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.01
+real_000324,506/pl7755,val,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.01
+real_000329,565/pl8175,test,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.01
+real_000338,57/lupl00176,train,1,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.02
+real_000340,57/lupl00176,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.03
+real_000347,60/pl6199,train,2,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:side_lens_visibility
+real_000349,601/mt7331,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000357,641/mt7644,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads;unknown_pct=0.28
+real_000364,647/lupl00167,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.04
+real_000365,649/pm1024,val,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000372,651/pl7867,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.01
+real_000373,652/pl8464,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.16
+real_000374,652/pl8464,train,1,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.21
+real_000384,667/pl8615,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.03
+real_000388,667/pl8616,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.01
+real_000396,685/pl8984,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.01
+real_000402,7/pl7785,val,1,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.23
+real_000412,706/pl7901,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.1
+real_000414,714/pl8600,val,1,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.02
+real_000417,720/pm1091,val,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000424,726/lupl00697,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.07
+real_000426,728/pm1182,train,1,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.11
+real_000433,744/hmt0246,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000434,744/hmt0246,train,1,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.03
+real_000438,749/pl8082,train,1,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.01
+real_000441,751/mt7457,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000446,757/pl8496,train,1,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.06
+real_000452,765/pl7825,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.02
+real_000454,771/pl8545,val,1,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.14
+real_000459,787/pl4775,train,2,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:side_lens_visibility
+real_000461,791/pm1265,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000465,802/hmt0315,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000469,803/hmt0232,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000493,873/lumt00997,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000495,873/lumt00997,train,2,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:side_lens_visibility
+real_000497,874/pm0950,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000506,891/pl8490,val,1,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.19
+real_000512,891/pl8491,val,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.1
+real_000513,904/mt6190,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000515,904/mt6190,train,2,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:side_lens_visibility
+real_000517,923/tt0918,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000521,924/pm1461,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.01
+real_000524,924/pm1461,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.01
+real_000530,940/lupl00700,val,1,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.07
+real_000541,951/lumt00110,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000552,977/lupl00205,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.2
+real_000565,120/smt7406,train,0,sunglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000585,169/sp0142,train,0,sunglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),flag:verify_pads
+real_000605,183/sp0129,train,0,sunglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),flag:verify_pads
+real_000621,253/luspl00459,train,0,sunglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.1
+real_000629,27/smt6835,train,0,sunglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000637,29/smt6687,train,0,sunglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000641,329/lusmt01020,train,0,sunglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000645,355/smt7601,train,0,sunglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000669,444/smt7553,train,0,sunglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000673,445/lusmt00780,train,0,sunglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000681,65/smt6316,train,0,sunglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.07
+real_000684,65/smt6316,train,3,sunglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.03
+real_000704,1156/lupl00189,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.07
+real_000705,1356/mt7586,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads;unknown_pct=0.24
+real_000708,1356/mt7586,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.96
+real_000709,1366/pm1451,val,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.05
+real_000710,1366/pm1451,val,1,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.01
+real_000713,1383/tt0822,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000716,1383/tt0822,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.07
+real_000717,204/mt6249,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000728,247/pl8058,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.01
+real_000733,254/pm0902,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000736,254/pm0902,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.18
+real_000737,261/mt7214,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000740,261/mt7214,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.03
+real_000748,374/pl6749,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.02
+real_000749,550/pm1336,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.64
+real_000752,550/pm1336,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.94
+real_000754,553/pl8654,train,1,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.05
+real_000756,553/pl8654,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.07
+real_000765,674/wd0036,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000781,708/pl8423,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.02
+real_000797,861/wd0022,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000804,88/pl7647,train,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.04
+real_000805,935/mt7462,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000807,935/mt7462,train,2,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:side_lens_visibility
+real_000809,966/hmt0255,train,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000821,12/spm0007,train,0,sunglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000822,12/spm0007,train,1,sunglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.1
+real_000825,140/smt6977,train,0,sunglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000850,348/spl8854,train,1,sunglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=1.02
+real_000853,1034/pm1067,test,0,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),flag:verify_pads
+real_000865,1232/mt7614,test,0,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),flag:verify_pads
+real_000869,1232/mt7615,test,0,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),flag:verify_pads
+real_000873,1259/pl8824,test,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.42
+real_000876,1259/pl8824,test,3,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,unknown_pct=0.01
+real_000881,1306/mt7635,test,0,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),flag:verify_pads;unknown_pct=0.08
+real_000882,1306/mt7635,test,1,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),unknown_pct=0.26
+real_000884,1306/mt7635,test,3,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),unknown_pct=0.01
+real_000885,1316/pm0917,test,0,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),flag:verify_pads
+real_000893,1337/pm1457,test,0,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000899,137/pl5782,test,2,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),flag:side_lens_visibility
+real_000900,137/pl5782,test,3,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),unknown_pct=0.01
+real_000901,173/hmt0073,test,0,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),flag:verify_pads
+real_000902,173/hmt0073,test,1,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),flag:verify_pads
+real_000908,195/pl6347,test,3,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),unknown_pct=0.01
+real_000913,22/mt6809,test,0,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),flag:verify_pads
+real_000914,22/mt6809,test,1,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),flag:verify_pads;unknown_pct=0.04
+real_000920,257/pl5972,test,3,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),unknown_pct=0.05
+real_000929,447/mt7219,test,0,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),flag:verify_pads
+real_000940,594/pl6337,test,3,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),unknown_pct=0.01
+real_000945,648/lumt00287,test,0,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),flag:verify_pads
+real_000951,78/pl6147,test,2,eyeglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:side_lens_visibility
+real_000953,782/tt0928,test,0,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),flag:verify_pads
+real_000965,958/pl8895,test,0,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),unknown_pct=0.02
+real_000968,958/pl8895,test,3,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),unknown_pct=0.02
+real_000969,980/hmt0257,test,0,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),flag:verify_pads
+real_000972,980/hmt0257,test,3,eyeglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),unknown_pct=0.01
+real_000973,116/spm0359,test,0,sunglasses,AUTO_PSEUDOLABEL_NOT_HUMAN_VERIFIED,flag:verify_pads
+real_000993,289/lusmt00474,test,0,sunglasses,PILOT_PENDING_HUMAN_REVIEW (AUTO_PROPOSAL_ONLY),flag:verify_pads

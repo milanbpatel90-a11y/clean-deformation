@@ -60,11 +60,35 @@ class MeasurementExtractor:
             left, right = boxes
             gap = right[0] - left[0] - left[2]
             if gap > 0:
+                # Separate semantic regions can leave a gap at each rim.
+                # Never scale a bilateral pair by just one connected lens.
+                if (x > left[0] or x + w < right[0] + right[2]) and (
+                    "left_rim" in components or "right_rim" in components
+                ):
+                    span_start, span_end = left[0], right[0] + right[2]
+                    for key in ("left_rim", "right_rim", "left_hinge", "right_hinge"):
+                        region = components.get(key)
+                        if region is None:
+                            continue
+                        boundary = self._largest_contour(region)
+                        if boundary is None:
+                            continue
+                        rx, ry, rw, rh = cv2.boundingRect(boundary)
+                        # Ignore detached outliers well outside the lens pair.
+                        margin = .25 * max(left[2], right[2])
+                        if (rx >= left[0] - margin and rx + rw <= right[0] + right[2] + margin
+                                and ry < max(left[1]+left[3], right[1]+right[3])
+                                and ry + rh > min(left[1], right[1])):
+                            span_start = min(span_start, rx)
+                            span_end = max(span_end, rx + rw)
+                    mm_per_px = (known_frame_width_mm or self.DEFAULT_FRAME_WIDTH_MM) / (span_end - span_start)
+                    w = span_end - span_start
                 lens_w_px = (left[2] + right[2]) / 2
                 lens_h_px = (left[3] + right[3]) / 2
                 bridge_w_px = gap
                 scores = [d["confidence"] for d in component_detections or []
-                          if d.get("class_name") in {"left_lens", "right_lens"}]
+                          if d.get("class_name") in {"left_lens", "right_lens"}
+                          and d.get("confidence") is not None]
                 for key in ("lens_width", "lens_height", "bridge_width"):
                     evidence[key] = {"source": "projected_lens_masks", "confidence": min(scores, default=None),
                                      "confidence_kind": "segmentation", "scale_calibrated": known_frame_width_mm is not None}

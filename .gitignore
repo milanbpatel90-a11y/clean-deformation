@@ -37,3 +37,7 @@ data/*.db
 .idea/
 
 !reports/production_hardening_phase4/samples/*.glb
+
+# Jigu master dataset (large binary artifacts, delivered as zip)
+data/jigu-11-component-master/
+artifacts/

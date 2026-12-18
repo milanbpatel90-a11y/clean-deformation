@@ -1,0 +1,73 @@
+{
+  "checks": {
+    "index_rows": 1000,
+    "version_comparison": {
+      "v2_files": 1000,
+      "prev_files": 1000,
+      "draft_files": 1000,
+      "v2_hash_ok": 1000,
+      "v2_hash_bad": [],
+      "prev_hash_ok": 1000,
+      "prev_hash_bad": [],
+      "draft_eq_prev": 1000,
+      "draft_ne_prev": 0,
+      "draft_hash_eq_prev_index": 1000
+    },
+    "repo_index_identical": true,
+    "integrity": {
+      "unique_ids": 1000,
+      "dim_mismatch": [],
+      "invalid_class_ids": {},
+      "empty_masks": [],
+      "image_hash_ok": 1000,
+      "image_hash_bad": [],
+      "dup_source_sha": [],
+      "dup_images_across_splits": []
+    },
+    "splits": {
+      "rows": {
+        "train": 700,
+        "val": 148,
+        "test": 152
+      },
+      "products": {
+        "train": 175,
+        "val": 37,
+        "test": 38
+      },
+      "product_split_leakage": {},
+      "expected": {
+        "train": [
+          175,
+          700
+        ],
+        "val": [
+          37,
+          148
+        ],
+        "test": [
+          38,
+          152
+        ]
+      }
+    },
+    "coverage_summary": {
+      "present_images": {
+        "left_lens": 989,
+        "right_lens": 1000,
+        "left_rim": 1000,
+        "right_rim": 1000,
+        "bridge": 1000,
+        "left_temple": 748,
+        "right_temple": 749,
+        "left_hinge": 965,
+        "right_hinge": 718,
+        "left_nose_pad": 76,
+        "right_nose_pad": 84
+      },
+      "missing_expected_count": 0
+    },
+    "needs_correction_count": 189
+  },
+  "errors": []
+}

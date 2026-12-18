@@ -1,0 +1,115 @@
+{
+  "images_converted": 999,
+  "per_component_roundtrip_iou": {
+    "left_lens": {
+      "instances_evaluated": 988,
+      "mean_iou": 0.9948,
+      "min_iou": 0.9511,
+      "p10_iou": 0.9855
+    },
+    "right_lens": {
+      "instances_evaluated": 999,
+      "mean_iou": 0.9958,
+      "min_iou": 0.974,
+      "p10_iou": 0.9908
+    },
+    "left_rim": {
+      "instances_evaluated": 999,
+      "mean_iou": 0.9725,
+      "min_iou": 0.6354,
+      "p10_iou": 0.9504
+    },
+    "right_rim": {
+      "instances_evaluated": 999,
+      "mean_iou": 0.9728,
+      "min_iou": 0.6541,
+      "p10_iou": 0.951
+    },
+    "bridge": {
+      "instances_evaluated": 999,
+      "mean_iou": 0.9807,
+      "min_iou": 0.8724,
+      "p10_iou": 0.9605
+    },
+    "left_temple": {
+      "instances_evaluated": 750,
+      "mean_iou": 0.9801,
+      "min_iou": 0.8373,
+      "p10_iou": 0.9663
+    },
+    "right_temple": {
+      "instances_evaluated": 751,
+      "mean_iou": 0.9773,
+      "min_iou": 0.7397,
+      "p10_iou": 0.9636
+    },
+    "left_hinge": {
+      "instances_evaluated": 964,
+      "mean_iou": 0.9779,
+      "min_iou": 0.0,
+      "p10_iou": 0.9618
+    },
+    "right_hinge": {
+      "instances_evaluated": 718,
+      "mean_iou": 0.9771,
+      "min_iou": 0.8176,
+      "p10_iou": 0.9521
+    },
+    "left_nose_pad": {
+      "instances_evaluated": 77,
+      "mean_iou": 0.9324,
+      "min_iou": 0.6562,
+      "p10_iou": 0.8844
+    },
+    "right_nose_pad": {
+      "instances_evaluated": 84,
+      "mean_iou": 0.9383,
+      "min_iou": 0.6469,
+      "p10_iou": 0.8874
+    }
+  },
+  "topology": {
+    "dropped_tiny": 6395,
+    "dropped_degenerate": 1888,
+    "slab_decomposed": 1421
+  },
+  "quarantine_candidates": [
+    {
+      "id": "real_000069",
+      "worst_iou": 0.64693,
+      "split": "train"
+    },
+    {
+      "id": "real_000256",
+      "worst_iou": 0.63538,
+      "split": "train"
+    },
+    {
+      "id": "real_000459",
+      "worst_iou": 0.0,
+      "split": "train"
+    },
+    {
+      "id": "real_000561",
+      "worst_iou": 0.41379,
+      "split": "train"
+    },
+    {
+      "id": "real_000628",
+      "worst_iou": 0.0,
+      "split": "train"
+    },
+    {
+      "id": "real_000872",
+      "worst_iou": 0.0,
+      "split": "test"
+    }
+  ],
+  "params": {
+    "min_area": 8,
+    "slab_px": 90,
+    "min_instance_iou": 0.8,
+    "min_image_iou": 0.7
+  },
+  "note": "IoU is polygon->mask round-trip fidelity vs the source annotation, not annotation accuracy. 255 pixels are excluded from the comparison domain."
+}
