@@ -61,8 +61,10 @@
           <input id="setup-username" name="username" value="milanbpatel90-a11y" autocomplete="username" required>
           <label for="setup-name">Display name</label>
           <input id="setup-name" name="display_name" value="Milan" required>
-          <label for="setup-token">One-time setup token</label>
-          <input id="setup-token" name="bootstrap_token" type="password" autocomplete="off" required>
+          <div id="setup-token-field" class="hidden">
+            <label for="setup-token">One-time setup token</label>
+            <input id="setup-token" name="bootstrap_token" type="password" autocomplete="off" required>
+          </div>
           <label for="setup-password">Create password (12+ characters)</label>
           <input id="setup-password" name="password" type="password" minlength="12" autocomplete="new-password" required>
           <label for="setup-confirm">Confirm password</label>
@@ -80,6 +82,7 @@
     const loginView = document.getElementById('login-view');
     const setupView = document.getElementById('setup-view');
     const messageBox = document.getElementById('message');
+    let localDevelopment = false;
 
     function showMessage(message, success = false) {
       messageBox.textContent = message;
@@ -111,11 +114,19 @@
       if (status.setup_required) {
         loginView.classList.add('hidden');
         setupView.classList.remove('hidden');
-        if (!status.bootstrap_configured) {
-          const token = document.getElementById('setup-token');
-          token.disabled = true;
-          document.getElementById('setup-button').disabled = true;
-          showMessage('Owner setup is locked until the server owner configures AUTH_BOOTSTRAP_TOKEN and restarts the application. Do not place this token in source code.');
+        localDevelopment = status.local_development;
+        const tokenField = document.getElementById('setup-token-field');
+        const token = document.getElementById('setup-token');
+        if (localDevelopment) {
+          tokenField.classList.add('hidden');
+          token.required = false;
+        } else {
+          tokenField.classList.remove('hidden');
+          if (!status.bootstrap_configured) {
+            token.disabled = true;
+            document.getElementById('setup-button').disabled = true;
+            showMessage('Owner setup is locked until the server owner configures AUTH_BOOTSTRAP_TOKEN and restarts the application. Do not place this token in source code.');
+          }
         }
       }
     }
@@ -147,12 +158,15 @@
       const button = document.getElementById('setup-button');
       button.disabled = true;
       try {
-        await requestJson('/api/auth/setup', {
+        const setupBody = {
           username: document.getElementById('setup-username').value,
           display_name: document.getElementById('setup-name').value,
-          bootstrap_token: document.getElementById('setup-token').value,
           password
-        });
+        };
+        if (!localDevelopment) {
+          setupBody.bootstrap_token = document.getElementById('setup-token').value;
+        }
+        await requestJson('/api/auth/setup', setupBody);
         window.location.replace('/viewer/');
       } catch (error) {
         showMessage(error.message);

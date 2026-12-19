@@ -16,21 +16,17 @@ The Owner role is created once during initial setup. The user-management API doe
 ## Local setup
 
 1. Copy `.env.example` to `.env` in the repository root.
-2. Generate a one-time setup token:
+2. Explicitly enable local development mode and start the API bound to loopback:
 
    ```powershell
-   python -c "import secrets; print(secrets.token_urlsafe(32))"
-   ```
-
-3. Put the generated value in `.env` as `AUTH_BOOTSTRAP_TOKEN=<generated-value>`. Do not commit `.env`.
-4. Start the API:
-
-   ```powershell
+   $env:JIGU_LOCAL_VIEWER = "1"
    uvicorn backend.api.main:app --host 127.0.0.1 --port 8000
    ```
 
-5. Open `http://127.0.0.1:8000/login`. The first-run screen should offer to create the Owner account. The username is prefilled as `milanbpatel90-a11y`; change it if you prefer. Set a strong password of at least 12 characters and enter the one-time setup token.
-6. After setup, the Owner is signed in and redirected to the 3D workspace. Open **Manage users** in the workspace header to create Editor, Operator, and Viewer accounts.
+3. Open `http://127.0.0.1:8000/login`. When no Owner exists, create one with a username, display name, and strong password of at least 12 characters, then confirm the password. The username is prefilled as `milanbpatel90-a11y`; change it if you prefer. In this explicit loopback-only mode, no bootstrap token is needed.
+4. After setup, the Owner is signed in and redirected to the 3D workspace. Open **Manage users** in the workspace header to create Editor, Operator, and Viewer accounts.
+
+The local token exemption is enabled only when `JIGU_LOCAL_VIEWER=1`, the app is not in production, and the request is received over a loopback-bound server from a loopback client. Do not bind this mode to `0.0.0.0` or a network interface.
 
 The application creates a local `.auth_secret` automatically for development and stores user accounts in `data/auth.sqlite3`. Both are excluded from Git. Keep the database and signing secret backed up and private.
 
@@ -67,7 +63,7 @@ Use HTTPS in production. Do not expose `.env`, `.auth_secret`, or the SQLite dat
 | `/viewer/` | Any signed-in user |
 | `/admin/` | Owner only |
 | `GET /api/auth/status` | Public setup status |
-| `POST /api/auth/setup` | One-time Owner setup; requires bootstrap token |
+| `POST /api/auth/setup` | One-time Owner setup; requires a bootstrap token except in explicit loopback-only local development |
 | `POST /api/auth/login`, `POST /api/auth/logout` | Authentication |
 | `GET /api/auth/me` | Any signed-in user |
 | `GET/POST/PATCH /api/admin/users` | Owner only |

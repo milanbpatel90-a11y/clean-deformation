@@ -109,7 +109,7 @@ def test_review_api_is_local_owner_only(monkeypatch):
     monkeypatch.setattr(auth, "IS_PRODUCTION", False)
     monkeypatch.setattr(auth, "get_current_user_optional", lambda request: None)
     local = TestClient(
-        main.app, base_url="http://localhost", client=("127.0.0.1", 40000)
+        main.app, base_url="http://127.0.0.1", client=("127.0.0.1", 40000)
     )
     files = [("images", ("sample.jpg", bytes([i]), "image/jpeg")) for i in range(4)]
     url = "/api/review/unified.glb"

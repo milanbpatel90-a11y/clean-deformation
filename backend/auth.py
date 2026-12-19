@@ -1,6 +1,7 @@
 """Application authentication and role-based access control.
 
-The first Owner is created once through /api/auth/setup using AUTH_BOOTSTRAP_TOKEN.
+The first Owner is created once through /api/auth/setup. A bootstrap token is
+required except for explicitly enabled, loopback-only local development.
 No public sign-up or default password is provided.
 """
 
@@ -9,6 +10,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import hmac
+import ipaddress
 import json
 import os
 import re
@@ -296,9 +298,21 @@ def _owner_exists(connection: sqlite3.Connection) -> bool:
 
 
 def local_viewer_enabled(request: Request) -> bool:
-    return (not IS_PRODUCTION and os.getenv("JIGU_LOCAL_VIEWER") == "1" and request.client is not None
-            and request.client.host in {"127.0.0.1", "::1"}
-            and request.url.hostname in {"localhost", "127.0.0.1", "::1"})
+    server = request.scope.get("server")
+    if not server or not isinstance(server[0], str):
+        return False
+    try:
+        server_is_loopback = ipaddress.ip_address(server[0]).is_loopback
+    except ValueError:
+        return False
+    return (
+        not IS_PRODUCTION
+        and os.getenv("JIGU_LOCAL_VIEWER") == "1"
+        and request.client is not None
+        and request.client.host in {"127.0.0.1", "::1"}
+        and request.url.hostname in {"localhost", "127.0.0.1", "::1"}
+        and server_is_loopback
+    )
 
 
 def get_current_user_optional(request: Request) -> dict | None:
@@ -350,7 +364,7 @@ class SetupRequest(BaseModel):
     username: str = Field(min_length=3, max_length=50)
     display_name: str = Field(min_length=1, max_length=80)
     password: str = Field(min_length=12, max_length=256)
-    bootstrap_token: str = Field(min_length=1, max_length=512)
+    bootstrap_token: str | None = Field(default=None, min_length=1, max_length=512)
 
 
 class LoginRequest(BaseModel):
@@ -404,25 +418,27 @@ admin_router = APIRouter(
 
 
 @auth_router.get("/status")
-def authentication_status() -> dict:
+def authentication_status(request: Request) -> dict:
     with _db() as connection:
         setup_required = not _owner_exists(connection)
     return {
         "setup_required": setup_required,
         "bootstrap_configured": bool(BOOTSTRAP_TOKEN),
+        "local_development": local_viewer_enabled(request),
         "session_hours": SESSION_TTL_SECONDS // 3600,
     }
 
 
 @auth_router.post("/setup")
-def setup_owner(body: SetupRequest, response: Response) -> dict:
-    if not BOOTSTRAP_TOKEN:
-        raise HTTPException(
-            status_code=503,
-            detail="Initial setup is disabled. Configure AUTH_BOOTSTRAP_TOKEN in the server environment and restart the app.",
-        )
-    if not hmac.compare_digest(body.bootstrap_token, BOOTSTRAP_TOKEN):
-        raise HTTPException(status_code=403, detail="Invalid initial setup token.")
+def setup_owner(body: SetupRequest, response: Response, request: Request) -> dict:
+    if not local_viewer_enabled(request):
+        if not BOOTSTRAP_TOKEN:
+            raise HTTPException(
+                status_code=503,
+                detail="Initial setup is disabled. Configure AUTH_BOOTSTRAP_TOKEN in the server environment and restart the app.",
+            )
+        if not body.bootstrap_token or not hmac.compare_digest(body.bootstrap_token, BOOTSTRAP_TOKEN):
+            raise HTTPException(status_code=403, detail="Invalid initial setup token.")
 
     username = _normalise_username(body.username)
     display_name = body.display_name.strip()
