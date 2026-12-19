@@ -1,4 +1,4 @@
-"""Single-pass local review pipeline. No merchant export or retry on rejection."""
+"""Local review routing. Only pre-fit uncertainty can trigger studio measurement."""
 
 import hashlib
 from pathlib import Path
@@ -35,7 +35,10 @@ def reconstruct(views, destination):
     index = pair[0]
     if tinted(views[index]):
         ordered = [views[index], *views[:index], *views[index + 1 :]]
-        report, score = sunglasses.preview(ordered, None, destination)
+        try:
+            report, score = sunglasses.preview(ordered, None, destination)
+        except beta.StudioCandidate:
+            return studio_preview(views, pair, destination)
         return {
             "workflow": "sunglasses",
             "template": "sun_" + report["profile"],
@@ -45,7 +48,10 @@ def reconstruct(views, destination):
             "sha256": report["sha256"],
         }
 
-    scene, target, evidence = beta.fit(views, pair=pair)
+    try:
+        scene, target, evidence = beta.fit(views, pair=pair)
+    except beta.StudioCandidate:
+        return studio_preview(views, pair, destination)
     # Imported contours specialize a valid beta fit. A mismatch leaves the
     # independent beta profile intact. Invalid inputs or export errors propagate.
     match = (
@@ -65,6 +71,20 @@ def reconstruct(views, destination):
         "template": name,
         "front_index": index,
         "normalized_rms": score,
+        "measured": actual,
+        "sha256": hashlib.sha256(destination.read_bytes()).hexdigest(),
+    }
+
+
+def studio_preview(views, pair, destination):
+    scene, target, evidence = beta.fit(views, pair=pair, studio=True)
+    name = evidence["template"]
+    actual = export_review(scene, destination, target, name)
+    return {
+        "workflow": "beta",
+        "template": name,
+        "front_index": pair[0],
+        "normalized_rms": None,
         "measured": actual,
         "sha256": hashlib.sha256(destination.read_bytes()).hexdigest(),
     }

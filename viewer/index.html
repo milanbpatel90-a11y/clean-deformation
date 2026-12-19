@@ -177,10 +177,6 @@
     </div>
   </div>
 
-  <div id="review-controls" hidden>
-    <button type="button" id="review-btn">Preview from 4–5 photos</button>
-    <p style="font-size:12px;color:#ccc">Local review only. Uses Multi-View photos and estimated sizing. No live try-on.</p>
-  </div>
   <!-- Video-to-reference extraction -->
   <div class="section" id="section-video">
     <div class="section-title">Upload Video (automatic extraction and 3D generation)</div>
@@ -226,7 +222,11 @@
     <label class="field">Size marking <input id="size-marking" placeholder="50-18-145"></label>
     <label><input type="checkbox" id="dimensions-confirmed"> I verified the five dimensions against the product.</label>
   </fieldset>
-  <button id="generate-btn" disabled>Generate 3D Mesh</button>
+  <div id="review-controls" hidden>
+    <button type="button" id="review-btn">Preview from 4–5 photos</button>
+    <p style="font-size:12px;color:#ccc">Local review only. Uses Multi-View photos and estimated sizing. No live try-on.</p>
+  </div>
+  <button id="generate-btn" disabled>Generate production mesh</button>
   <button id="tryon-btn" style="margin-top: 8px; width: 100%; padding: 10px; border-radius: 6px; border: none; background: #8be9fd; color: #1a1a2e; font-weight: 700; font-size: 14px; cursor: pointer; transition: background .2s;">Enable Webcam Try-On</button>
 
   <div id="status-box">Upload a front image to begin.</div>
@@ -704,6 +704,16 @@ document.getElementById('generate-btn').addEventListener('click', async () => {
   if (marking) calibration.size_marking = marking;
   if(document.getElementById('rim-correction').value) calibration.rim_thickness=Number(document.getElementById('rim-correction').value);
   if(document.getElementById('material-correction').value) calibration.material=document.getElementById('material-correction').value;
+  const {frame_width, lens_width, bridge_width, rim_thickness = 0} = calibration;
+  if (frame_width && lens_width && bridge_width &&
+      2 * (lens_width + rim_thickness) + bridge_width >= frame_width - 1e-6) {
+    statusBox.className = 'error';
+    statusBox.textContent = 'No room for the outer frame. Recheck the full width, lens width, rim and bridge against the product.';
+    btn.disabled = false;
+    btn.textContent = 'Generate production mesh';
+    updateGenerateBtn();
+    return;
+  }
   form.append('calibration_json', JSON.stringify(calibration));
   form.append('color', document.getElementById('color-pick').value);
   const tpl = document.getElementById('template-input').value.trim();
@@ -721,6 +731,13 @@ document.getElementById('generate-btn').addEventListener('click', async () => {
     if (!resp.ok) {
       statusBox.className = 'error';
       statusBox.textContent = 'Error: ' + (data.detail || resp.statusText);
+      if (data.detail === 'No production-approved compatible eyewear template') {
+        if (profileData.unified_review) {
+          statusBox.textContent += '. For a local preview, select 4–5 Multi-View photos and click Preview from 4–5 photos.';
+        } else if (profileData.local_preview) {
+          statusBox.textContent += '. Sign in as owner for local previews from 4–5 Multi-View photos.';
+        }
+      }
       return;
     }
 
@@ -740,7 +757,7 @@ document.getElementById('generate-btn').addEventListener('click', async () => {
     statusBox.textContent = 'Network error: ' + err.message;
   } finally {
     btn.disabled = false;
-    btn.textContent = 'Generate 3D Mesh';
+    btn.textContent = 'Generate production mesh';
     updateGenerateBtn();
   }
 });

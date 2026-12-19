@@ -6,7 +6,7 @@ import numpy as np
 from backend.geometry_fitting.observations import appearance, studio_foreground
 from backend.geometry_fitting.profiles import loops, profile
 from backend.geometry_fitting.sun import PROFILES, generate, load, optical_loop, target
-from backend.pipeline.beta import confidence
+from backend.pipeline.beta import StudioCandidate, confidence
 
 
 def select(masks, m, folder):
@@ -58,13 +58,13 @@ def preview(views, folder, out):
     scale = 136 / w
     dist = cv2.distanceTransform(fg, cv2.DIST_L2, 5)
     if confidence(front, "bridge") < 0.6:
-        raise ValueError("Unverified bridge")
+        raise StudioCandidate("Unverified bridge")
     boxes = []
     walls = []
     hinges = []
     for s in ("right", "left"):
         if confidence(front, s + "_lens") < 0.8 or confidence(front, s + "_rim") < 0.6:
-            raise ValueError("Unverified lens or rim")
+            raise StudioCandidate("Unverified lens or rim")
         if max(confidence(v, s + "_nose_pad") for v in views) >= 0.6:
             raise ValueError("Separate pad evidence")
         if not any(

@@ -81,7 +81,7 @@ def build(target,masks,blend=1.,bend=12.,color="#ae8582"):
     return _assemble(target,masks,blend,bend,color)
 
 
-def _assemble(target,masks,blend,bend,color,*,solid=False,hinge_fraction=None):
+def _assemble(target,masks,blend,bend,color,*,solid=False,hinge_fraction=None,bridge_fraction=None):
     scene=trimesh.Scene()
     parts={};anchors={};ends={};theta=np.arange(12)*TAU/12
     def add(name,mesh,material_color=None,lens=False):
@@ -126,6 +126,16 @@ def _assemble(target,masks,blend,bend,color,*,solid=False,hinge_fraction=None):
         add(side+"Rim",surface(rings,closed=True))
         inner=int(np.argmin(sign*loop[:,0]))
         ends[side]=[sign*target.bridge_width/2,loop[inner,1],1.]
+        if bridge_fraction is not None:
+            # Find the closest available mount at the measured bridge span.
+            nasal=sign*target.bridge_width/2
+            candidates=[loop[inner,1]]
+            for i in range(len(outer)):
+                start,end=outer[i-1],outer[i]
+                if (start[0]-nasal)*(end[0]-nasal)<0:
+                    t=(nasal-start[0])/(end[0]-start[0])
+                    candidates.append(start[1]+t*(end[1]-start[1]))
+            ends[side][1]=min(candidates,key=lambda y:abs(y-(bridge_fraction*target.lens_height-3)))
         x,y=outer[idx,:2];x-=sign*.4
         hinge=trimesh.creation.box([1.0,1.3,1.8])
         hinge.apply_translation([x,y,-1.35])
