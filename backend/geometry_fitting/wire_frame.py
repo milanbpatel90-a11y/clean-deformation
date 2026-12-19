@@ -78,12 +78,16 @@ def build(target,masks,blend=1.,bend=12.,color="#ae8582"):
         raise ValueError("Outside the wire-frame internal investigation range")
     if not .95<=target.rim_thickness<=1.6:
         raise ValueError("Unsupported wire rim thickness")
+    return _assemble(target,masks,blend,bend,color)
+
+
+def _assemble(target,masks,blend,bend,color,*,solid=False,hinge_fraction=None):
     scene=trimesh.Scene()
     parts={};anchors={};ends={};theta=np.arange(12)*TAU/12
     def add(name,mesh,material_color=None,lens=False):
         if material_color is None: material_color=color
         mat=trimesh.visual.material.PBRMaterial(name=name,baseColorFactor=material_color,
-             metallicFactor=0 if lens else .7,roughnessFactor=.12 if lens else .33,alphaMode="BLEND" if lens else "OPAQUE")
+             metallicFactor=0 if lens or solid else .7,roughnessFactor=.12 if lens else .33,alphaMode="BLEND" if lens else "OPAQUE")
         mesh.visual=trimesh.visual.TextureVisuals(material=mat)
         parts[name]=mesh
         scene.add_geometry(mesh,geom_name=name,node_name=name)
@@ -105,11 +109,18 @@ def build(target,masks,blend=1.,bend=12.,color="#ae8582"):
         # Eight profile corners form a U-shaped physical lens groove.
         outer=ring(target.rim_thickness-.10,-.7)
         idx=int(np.argmax(sign*outer[:,0]))
+        if hinge_fraction is not None:
+            # Place the endpiece near the observed hinge height on the outer arc.
+            score=sign*loop[:,0]-.12*(loop[:,1]-hinge_fraction*target.lens_height)**2
+            idx=int(np.argmax(score))
         extra=target.frame_width/2-sign*outer[idx,0]
         if not 0<=extra<=12: raise ValueError("Unsupported wire-frame endpiece width")
         distance=np.minimum(abs(np.arange(len(loop))-idx),len(loop)-abs(np.arange(len(loop))-idx))
         lug=np.maximum(0,1-distance/6)**2
-        outer[:,0]+=sign*extra*lug
+        if hinge_fraction is not None:
+            outer[:,0]+=lug*(sign*target.frame_width/2-outer[:,0])
+        else:
+            outer[:,0]+=sign*extra*lug
         top=outer.copy();top[:,2]=.7
         rings=[ring(-.32,-.7),outer,top,ring(-.32,.7),ring(-.32,.29),ring(.08,.29),ring(.08,-.29),ring(-.32,-.29)]
         add(side+"Rim",surface(rings,closed=True))
@@ -121,11 +132,12 @@ def build(target,masks,blend=1.,bend=12.,color="#ae8582"):
         add(side+"Hinge",hinge)
         depths=np.linspace(-.85,-target.temple_length,42)
         shaft=[]
+        rx,ry=(1.25,2.1) if solid else (.56,.85)
         for z in depths:
             u=-z/target.temple_length
             cy=y-bend*(np.clip((u-.68)/.32,0,1)**1.4)
             cx=x+sign*2.*np.sin(np.pi*u)
-            shaft.append(np.c_[cx+.56*np.cos(theta),cy+.85*np.sin(theta),np.full(len(theta),z)])
+            shaft.append(np.c_[cx+rx*np.cos(theta),cy+ry*np.sin(theta),np.full(len(theta),z)])
         arm=surface(shaft)
         fit_temple_length(arm,target.temple_length,hinge.bounds.mean(0))
         add(side+"Temple",arm)
@@ -134,7 +146,7 @@ def build(target,masks,blend=1.,bend=12.,color="#ae8582"):
     bridge=[]
     for u in np.linspace(0,1,24):
         x,y,z=np.array(ends["Left"])*(1-u)+np.array(ends["Right"])*u
-        bridge.append(np.c_[np.full(len(theta),x),y+3*np.sin(np.pi*u)+.42*np.cos(theta),z+.28*np.sin(theta)])
+        bridge.append(np.c_[np.full(len(theta),x),y+3*np.sin(np.pi*u)+(1.5 if solid else .42)*np.cos(theta),z+.28*np.sin(theta)])
     add("Bridge",surface(bridge))
     anchors["NoseBridge"]=parts["Bridge"].bounds.mean(0).tolist()
     interfaces={}

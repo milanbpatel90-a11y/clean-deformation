@@ -441,3 +441,32 @@ def official_asset(filename, user, download):
         raise HTTPException(404, "Unavailable asset")
     return FileResponse(path, media_type="model/gltf-binary", filename=filename if download else None,
                         headers={"Cache-Control": "private, no-store"})
+
+
+@app.post("/api/review/beta.glb")
+async def beta_preview(request: Request, images: list[UploadFile] = File(...),
+                       user: dict = Depends(require_roles("owner"))):
+    """Loopback-only, temporary internal preview. Never register a merchant asset."""
+    from tempfile import TemporaryDirectory
+    from fastapi.responses import Response
+    from backend.pipeline.beta import BetaPipeline
+
+    if not local_viewer_enabled(request):
+        raise HTTPException(404, "Internal previews are disabled")
+    if len(images) not in (4, 5):
+        raise HTTPException(400, "Upload four or five product photos")
+    folder = OUTPUT_DIR / "internal-review"
+    folder.mkdir(exist_ok=True, parents=True)
+    with TemporaryDirectory(dir=folder) as work:
+        paths = []
+        try:
+            for i, upload in enumerate(images):
+                path = Path(work) / f"input-{i}"
+                path.write_bytes(await _read_product_image(upload))
+                paths.append(path)
+            glb = Path(work) / "review.glb"
+            await run_generation(lambda: BetaPipeline().run(paths, glb))
+            return Response(glb.read_bytes(), media_type="model/gltf-binary",
+                            headers={"Cache-Control": "no-store", "X-Jigu-Scope": "uncalibrated-review"})
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
