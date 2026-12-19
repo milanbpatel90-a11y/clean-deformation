@@ -1,0 +1,180 @@
+{
+  "aviator": {
+    "url": "https://mint.gg/free-3d-models/download/aviator-sunglasses.glb",
+    "sha256": "d83ac3ece5ecaccca5a586971b09b848aa9ff9685edf644c69ac6504987b5d58",
+    "audit": {
+      "errors": 0,
+      "warnings": 1,
+      "issues": [
+        "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE"
+      ],
+      "instances": 1,
+      "vertices": 14529,
+      "triangles": 19266,
+      "finite": true,
+      "zero_area": 0
+    },
+    "status": "reference_only",
+    "reason": "Single mesh without separate aperture binding"
+  },
+  "black-frame-eyeglasses": {
+    "url": "https://mint.gg/free-3d-models/download/black-frame-eyeglasses.glb",
+    "sha256": "983451e242959a0a247b92e0431bbb1a35defe55f0b393dfcb6624eee4227585",
+    "audit": {
+      "errors": 0,
+      "warnings": 1,
+      "issues": [
+        "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE"
+      ],
+      "instances": 1,
+      "vertices": 13049,
+      "triangles": 19554,
+      "finite": true,
+      "zero_area": 0
+    },
+    "status": "reference_only",
+    "reason": "Single mesh without separate aperture binding"
+  },
+  "black-square-sunglasses": {
+    "url": "https://mint.gg/free-3d-models/download/black-square-sunglasses.glb",
+    "sha256": "e4c021be862f71aa39e86bb809680f131944646ed0b4e24caf9c74109a626f37",
+    "audit": {
+      "errors": 0,
+      "warnings": 1,
+      "issues": [
+        "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE"
+      ],
+      "instances": 1,
+      "vertices": 15106,
+      "triangles": 19408,
+      "finite": true,
+      "zero_area": 0
+    },
+    "status": "reference_only",
+    "reason": "Single mesh without separate aperture binding"
+  },
+  "glasses": {
+    "url": "https://raw.githubusercontent.com/WebAR-rocks/WebAR.rocks.face/819cdbad4e87a43635d5f9724e30f277a7e7964d/VTO4Sketchfab/glasses/assets/glasses.glb",
+    "sha256": "40dd5abefa49c6076ad809eb080604bd2eadfa77311c0371bc8b0ecc8d83831d",
+    "audit": {
+      "errors": 0,
+      "warnings": 1,
+      "issues": [
+        "IMAGE_FEATURES_UNSUPPORTED"
+      ],
+      "instances": 5,
+      "vertices": 15368,
+      "triangles": 26852,
+      "finite": true,
+      "zero_area": 0
+    },
+    "status": "reference_only",
+    "reason": "Contains occluder and overlapping frames"
+  },
+  "glasses1": {
+    "url": "https://raw.githubusercontent.com/WebAR-rocks/WebAR.rocks.face/819cdbad4e87a43635d5f9724e30f277a7e7964d/demos/VTOGlasses/assets/models3D/glasses1.glb",
+    "sha256": "bfacea7f0a2445aea777208ce7aa28c691960ab74714b3e527f775d3cfc207f8",
+    "audit": {
+      "errors": 0,
+      "warnings": 0,
+      "issues": [],
+      "instances": 2,
+      "vertices": 4234,
+      "triangles": 6948,
+      "finite": true,
+      "zero_area": 0
+    },
+    "status": "aperture_source",
+    "family": "thick_full_rim",
+    "lens_node": "lens",
+    "reference_mm": {
+      "lens_width": 53,
+      "lens_height": 40,
+      "bridge_width": 16,
+      "rim_thickness": 3.4
+    },
+    "hinge_fraction": 0.24
+  },
+  "glasses2": {
+    "url": "https://raw.githubusercontent.com/WebAR-rocks/WebAR.rocks.face/819cdbad4e87a43635d5f9724e30f277a7e7964d/demos/VTOGlasses/assets/models3D/glasses2.glb",
+    "sha256": "1d627bd93a93fc8f96cb023d0c143f521fd775bd2c314b1ce55860555af26e93",
+    "audit": {
+      "errors": 0,
+      "warnings": 0,
+      "issues": [],
+      "instances": 3,
+      "vertices": 9071,
+      "triangles": 15952,
+      "finite": true,
+      "zero_area": 0
+    },
+    "status": "aperture_source",
+    "family": "aviator",
+    "lens_node": "lens",
+    "reference_mm": {
+      "lens_width": 56,
+      "lens_height": 49.5,
+      "bridge_width": 13,
+      "rim_thickness": 1.25
+    },
+    "hinge_fraction": 0.12
+  },
+  "glassesWorn": {
+    "url": "https://raw.githubusercontent.com/WebAR-rocks/WebAR.rocks.face/819cdbad4e87a43635d5f9724e30f277a7e7964d/VTO4Sketchfab/glasses/assets/glassesWorn.glb",
+    "sha256": "fb8caf15430efd2cd68b9bdd901d827356d8b363760e71854823dfe011fed3a6",
+    "audit": {
+      "errors": 0,
+      "warnings": 0,
+      "issues": [],
+      "instances": 6,
+      "vertices": 9071,
+      "triangles": 15952,
+      "finite": true,
+      "zero_area": 0
+    },
+    "status": "reference_only",
+    "reason": "Duplicate optical design with arms spread for VTO"
+  },
+  "khronos": {
+    "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/SunglassesKhronos/glTF-Binary/SunglassesKhronos.glb",
+    "sha256": "25d72dd0869c99f94a3c0d6dfe0707714eca056e531f6ff77e7545719c86ab8c",
+    "audit": {
+      "errors": 0,
+      "warnings": 0,
+      "issues": [],
+      "instances": 8,
+      "vertices": 7420,
+      "triangles": 13396,
+      "finite": true,
+      "zero_area": 0
+    },
+    "status": "aperture_source",
+    "family": "aviator",
+    "lens_node": "LensesExterior",
+    "reference_mm": {
+      "lens_width": 58,
+      "lens_height": 48.5,
+      "bridge_width": 12,
+      "rim_thickness": 1.4
+    },
+    "hinge_fraction": 0.12
+  },
+  "round": {
+    "url": "https://mint.gg/free-3d-models/download/round-tortoiseshell-eyeglasses.glb",
+    "sha256": "9974931b053c4a71653c034043d4a72b581bb96e92ae6fe527f463fc7562c891",
+    "audit": {
+      "errors": 0,
+      "warnings": 1,
+      "issues": [
+        "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE"
+      ],
+      "instances": 1,
+      "vertices": 14332,
+      "triangles": 19732,
+      "finite": true,
+      "zero_area": 0
+    },
+    "status": "reference_only",
+    "reason": "Single mesh without separate aperture binding"
+  }
+}

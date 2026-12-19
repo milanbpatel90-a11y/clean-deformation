@@ -1,0 +1,26 @@
+{
+  "id": "contour_full_rim_v1",
+  "beta_approved": true,
+  "scope": "internal_review",
+  "commercially_approved": false,
+  "vto_approved": false,
+  "family": "full_rim",
+  "material_proxy": "plastic",
+  "separate_pads": false,
+  "studio_limits_mm": {"lens_width":[44,60],"lens_height":[32,53],"bridge_width":[10,26],"rim_thickness":[1.5,5.5]},
+  "padded_profile": {
+    "id": "contour_padded_v1", "beta_approved": true, "material_proxy": "metal",
+    "studio_limits_mm": {"rim_thickness":[0.8,2.5]},
+    "limits_mm": {"rim_thickness": [0.95,1.6], "nose_pad_height": [7,14], "nose_pad_distance": [14,24]},
+    "components": {"left_nose_pad": "LeftNosePad", "right_nose_pad": "RightNosePad"}
+  },
+  "assumed_mm": {"frame_width": 136, "temple_length": 140},
+  "limits_mm": {"lens_width": [46,60], "lens_height": [32,51], "bridge_width": [11,23], "rim_thickness": [2.4,5]},
+  "components": {
+    "left_lens":"LeftLens", "right_lens":"RightLens",
+    "left_rim":"LeftRim", "right_rim":"RightRim",
+    "left_hinge":"LeftHinge", "right_hinge":"RightHinge",
+    "left_temple":"LeftTemple", "right_temple":"RightTemple",
+    "bridge":"Bridge", "left_nose_pad":null, "right_nose_pad":null
+  }
+}

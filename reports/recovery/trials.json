@@ -1,0 +1,320 @@
+[
+  {
+    "product": "192/pl5244",
+    "prior": true,
+    "workflow": "imported",
+    "template": "import_glasses1",
+    "front_index": 3,
+    "normalized_rms": 0.02476917470258976,
+    "sha256": "591854897741a7f814c194bf53360d711e153b711246b09c32f9732609046595"
+  },
+  {
+    "product": "565/pl8175",
+    "prior": true,
+    "workflow": "beta",
+    "template": "contour_full_rim_v1",
+    "front_index": 3,
+    "normalized_rms": null,
+    "sha256": "658f81d8edad725f5c6af21fa3b4d968f3cccc738a877d32e49fea9144e61a4c"
+  },
+  {
+    "product": "942/pl8591",
+    "prior": true,
+    "workflow": "imported",
+    "template": "import_glasses1",
+    "front_index": 3,
+    "normalized_rms": 0.03723573266408519,
+    "sha256": "75995aa9d127606e180381fc1b4d1afb69503e031c44916829e2aa36014ed70f"
+  },
+  {
+    "product": "372/luspl00922",
+    "prior": false,
+    "error": "Unresolved bridge structure"
+  },
+  {
+    "product": "1034/pm1067",
+    "prior": false,
+    "workflow": "beta",
+    "template": "studio_contour_padded_v1",
+    "front_index": 3,
+    "normalized_rms": null,
+    "sha256": "3a979483257e7040b334842a18a4822c1b7ae7fc33f852638af03ae79b0b33ee"
+  },
+  {
+    "product": "1106/pl8726",
+    "prior": false,
+    "workflow": "beta",
+    "template": "studio_contour_full_rim_v1",
+    "front_index": 3,
+    "normalized_rms": null,
+    "sha256": "6961785fa50c3c135e3cdbbb600fd839eecb7691150fd7e5f0f0d3e5dcad0d82"
+  },
+  {
+    "product": "116/mt6606",
+    "prior": false,
+    "workflow": "beta",
+    "template": "studio_contour_padded_v1",
+    "front_index": 3,
+    "normalized_rms": null,
+    "sha256": "2f02e531c5012d840efc0157326150de3ae64d62c343958ee323d9eadbaf9650"
+  },
+  {
+    "product": "1232/mt7614",
+    "prior": false,
+    "workflow": "beta",
+    "template": "studio_contour_padded_v1",
+    "front_index": 3,
+    "normalized_rms": null,
+    "sha256": "e39417bb04993a30695daf68035d1816018b56d0af14d2d0fdc4fd91e3b5ae56"
+  },
+  {
+    "product": "1232/mt7615",
+    "prior": false,
+    "error": "Ambiguous disconnected lens"
+  },
+  {
+    "product": "1259/pl8824",
+    "prior": true,
+    "workflow": "imported",
+    "template": "import_glasses1",
+    "front_index": 3,
+    "normalized_rms": 0.025312280265870013,
+    "sha256": "13a6d664b64d4fe0c0b9944b83a480b3e644506e9a4cdc461e5772c0658b84bc"
+  },
+  {
+    "product": "1282/lupl00352",
+    "prior": false,
+    "workflow": "beta",
+    "template": "studio_contour_full_rim_v1",
+    "front_index": 3,
+    "normalized_rms": null,
+    "sha256": "5d16c314365c0c9123e0d638e7ae5e596289e4b007bcdc0945720b6bb347e49a"
+  },
+  {
+    "product": "1306/mt7635",
+    "prior": false,
+    "workflow": "beta",
+    "template": "studio_contour_padded_v1",
+    "front_index": 3,
+    "normalized_rms": null,
+    "sha256": "c7b833a94bba4b706ca7bae792ae0ffc2998b13ffb34c4b583ff59658759c47f"
+  },
+  {
+    "product": "1316/pm0917",
+    "prior": true,
+    "workflow": "beta",
+    "template": "contour_padded_v1",
+    "front_index": 3,
+    "normalized_rms": null,
+    "sha256": "c8d57bc999c93d54d1668f4ef88128c949ec9aadfc1c5fc3b9d0929ebd04aaa7"
+  },
+  {
+    "product": "1322/pl8461",
+    "prior": true,
+    "workflow": "imported",
+    "template": "import_glasses1",
+    "front_index": 3,
+    "normalized_rms": 0.029319762766168874,
+    "sha256": "67eb6c61b3f509ec6d7ed4be3f48dcb97d0efd026e39d5294f6b351f35ee832e"
+  },
+  {
+    "product": "1337/pm1457",
+    "prior": false,
+    "error": "Incomplete rim coverage"
+  },
+  {
+    "product": "137/pl5782",
+    "prior": true,
+    "workflow": "beta",
+    "template": "contour_full_rim_v1",
+    "front_index": 3,
+    "normalized_rms": null,
+    "sha256": "f8749be9c2bca1afe7280c75f27559df859a3eab2488d4001740450c0063e217"
+  },
+  {
+    "product": "173/hmt0073",
+    "prior": false,
+    "error": "Asymmetric pad observations"
+  },
+  {
+    "product": "195/pl6347",
+    "prior": false,
+    "workflow": "beta",
+    "template": "studio_contour_full_rim_v1",
+    "front_index": 3,
+    "normalized_rms": null,
+    "sha256": "267cb9c5fec8118c3ebf09e9ab9efbbcb49334f7c2c1689ecd6cd4551a23d19e"
+  },
+  {
+    "product": "217/pl7730",
+    "prior": false,
+    "workflow": "beta",
+    "template": "studio_contour_full_rim_v1",
+    "front_index": 3,
+    "normalized_rms": null,
+    "sha256": "dd685973ce76985b79df4d2929203b14504561a429d9319c9073b9f62d85a5e4"
+  },
+  {
+    "product": "22/mt6809",
+    "prior": false,
+    "workflow": "beta",
+    "template": "studio_contour_padded_v1",
+    "front_index": 3,
+    "normalized_rms": null,
+    "sha256": "8f953f3f15ba47899da5be8c727c15ffee241b0d45b07846601553f55a7fbc2e"
+  },
+  {
+    "product": "257/pl5972",
+    "prior": true,
+    "workflow": "imported",
+    "template": "import_glasses1",
+    "front_index": 3,
+    "normalized_rms": 0.012156348796804852,
+    "sha256": "ee90de15f8d7a4d9b6b89afab6122a47759a47bbd864fa1b16269b97ad36cf55"
+  },
+  {
+    "product": "39/pl5416",
+    "prior": false,
+    "workflow": "beta",
+    "template": "studio_contour_full_rim_v1",
+    "front_index": 3,
+    "normalized_rms": null,
+    "sha256": "37a527ca2634f46ca090e6bfe51db3c9384869d60f671c2e8fed4cebae9d23cb"
+  },
+  {
+    "product": "447/mt7219",
+    "prior": false,
+    "workflow": "beta",
+    "template": "studio_contour_padded_v1",
+    "front_index": 3,
+    "normalized_rms": null,
+    "sha256": "f539d280004252a9f30e9248706d37414185728a7ad0dee23eb043598de947cc"
+  },
+  {
+    "product": "561/pm1365",
+    "prior": true,
+    "workflow": "imported",
+    "template": "import_glasses1",
+    "front_index": 3,
+    "normalized_rms": 0.014913821723677749,
+    "sha256": "9d5368b494f286733a9cbc17146c3c2cd25f9ac9c7ef01f7a506a73fc23597f7"
+  },
+  {
+    "product": "594/pl6337",
+    "prior": true,
+    "workflow": "beta",
+    "template": "contour_full_rim_v1",
+    "front_index": 3,
+    "normalized_rms": null,
+    "sha256": "83229c93e812ebbc164f6564c463a886e30946eda692aee34b127d0788170482"
+  },
+  {
+    "product": "643/pl9032",
+    "prior": true,
+    "workflow": "imported",
+    "template": "import_glasses1",
+    "front_index": 3,
+    "normalized_rms": 0.02498989642189922,
+    "sha256": "d8716c5cd8482e7223f7111af8f07a1d9c5aba6961032516684ed84cbbbf4b23"
+  },
+  {
+    "product": "648/lumt00287",
+    "prior": false,
+    "workflow": "beta",
+    "template": "studio_contour_padded_v1",
+    "front_index": 3,
+    "normalized_rms": null,
+    "sha256": "cdbc05f59b1accf97b947dfa6db616300f62878e27104959797e2468ffb4e06c"
+  },
+  {
+    "product": "78/pl6147",
+    "prior": true,
+    "workflow": "beta",
+    "template": "contour_full_rim_v1",
+    "front_index": 3,
+    "normalized_rms": null,
+    "sha256": "b66943e1371aa9452bc729ebdf74f5a31471630f335b557fbe6d54c311d82436"
+  },
+  {
+    "product": "782/tt0928",
+    "prior": false,
+    "workflow": "beta",
+    "template": "studio_contour_padded_v1",
+    "front_index": 3,
+    "normalized_rms": null,
+    "sha256": "aa9484a9f90bdea9709bc6fa9fd5f5028275c8b0464691ec62b249bebf4fafce"
+  },
+  {
+    "product": "902/pl8593",
+    "prior": true,
+    "workflow": "beta",
+    "template": "contour_full_rim_v1",
+    "front_index": 3,
+    "normalized_rms": null,
+    "sha256": "733222d96d4a3469365ac6c80b9de5b524ac24f336e29737bdb459d00b893d37"
+  },
+  {
+    "product": "958/pl8895",
+    "prior": false,
+    "workflow": "beta",
+    "template": "studio_contour_full_rim_v1",
+    "front_index": 3,
+    "normalized_rms": null,
+    "sha256": "50b106cefb9129132504ca1b428d54528d16c8e3655909ed11b2412484838d08"
+  },
+  {
+    "product": "980/hmt0257",
+    "prior": false,
+    "workflow": "beta",
+    "template": "studio_contour_padded_v1",
+    "front_index": 3,
+    "normalized_rms": null,
+    "sha256": "136ba1a28ac57fa94d8c6dd0360603492f76bbc7a23f49246502f5126d46ce73"
+  },
+  {
+    "product": "116/spm0359",
+    "prior": false,
+    "error": "Full rim not established"
+  },
+  {
+    "product": "137/spl6210",
+    "prior": true,
+    "workflow": "sunglasses",
+    "template": "sun_round",
+    "front_index": 3,
+    "normalized_rms": 0.015710969293101777,
+    "sha256": "da198d1c700f02b10142736d92151c5959863b30063e2d592c0c958654019624"
+  },
+  {
+    "product": "164/luspl00883",
+    "prior": true,
+    "workflow": "sunglasses",
+    "template": "sun_round",
+    "front_index": 3,
+    "normalized_rms": 0.029169070481421377,
+    "sha256": "f4038e25ef04c57c00e0e762eb0fe1928b422d88002a19aa7acdbb12baf3d59a"
+  },
+  {
+    "product": "222/luspl00880",
+    "prior": false,
+    "workflow": "beta",
+    "template": "studio_contour_full_rim_v1",
+    "front_index": 3,
+    "normalized_rms": null,
+    "sha256": "02be65cc7d4c892c03bb9173e2aad4c9bffef06048d67702f011b4082ce6fab9"
+  },
+  {
+    "product": "289/lusmt00474",
+    "prior": false,
+    "error": "Unresolved nasal projection"
+  },
+  {
+    "product": "296/luspl00874",
+    "prior": false,
+    "workflow": "beta",
+    "template": "studio_contour_full_rim_v1",
+    "front_index": 3,
+    "normalized_rms": null,
+    "sha256": "c55b5895878c963a3b6c3bd4b1527920a71c99812331ac2d9bcfed45ade513de"
+  }
+]

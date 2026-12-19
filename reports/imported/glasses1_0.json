@@ -1,0 +1,252 @@
+{
+  "source_sha256": "bfacea7f0a2445aea777208ce7aa28c691960ab74714b3e527f775d3cfc207f8",
+  "template": "glasses1",
+  "delta_mm": 0,
+  "coordinates": "X lateral, Y up, temples toward -Z",
+  "glb_units": "m",
+  "dimensions_assumed_mm": {
+    "ear_bend_delta": 0,
+    "measurement_evidence": {},
+    "frame_width": 136.0,
+    "lens_width": 53.0,
+    "lens_height": 40.0,
+    "bridge_width": 16.0,
+    "temple_length": 140.0,
+    "rim_thickness": 3.4,
+    "material": "plastic",
+    "shape": "geometric",
+    "nose_pads": false,
+    "temple_curve_angle": 28.0,
+    "nose_pad_distance": null,
+    "nose_pad_angle": null,
+    "nose_pad_height": null,
+    "color": "#21222A",
+    "lens_color": "#2C3941",
+    "lens_opacity": 0.78
+  },
+  "landmarks_mm": {
+    "LeftHinge": [
+      -67.6,
+      9.152023603934605,
+      -1.35
+    ],
+    "LeftLensCenter": [
+      -34.5,
+      0.0,
+      0.0
+    ],
+    "RightHinge": [
+      67.6,
+      9.152135899785957,
+      -1.35
+    ],
+    "RightLensCenter": [
+      34.5,
+      0.0,
+      0.0
+    ],
+    "NoseBridge": [
+      0.0,
+      5.451588384908252,
+      1.0
+    ]
+  },
+  "interfaces": {
+    "Left": {
+      "method": "machined_groove_v1",
+      "contact": {
+        "rim": {
+          "part": "LeftRim",
+          "vertices": [
+            28,
+            93,
+            92
+          ],
+          "weights": [
+            0.0805520716162077,
+            0.23613783673476132,
+            0.683310091649031
+          ]
+        },
+        "rim_hardware": {
+          "part": "LeftHinge",
+          "vertices": [
+            5
+          ],
+          "weights": [
+            1.0
+          ]
+        },
+        "arm": {
+          "part": "LeftTemple",
+          "vertices": [
+            8,
+            504,
+            7
+          ],
+          "weights": [
+            0.16662744240781496,
+            0.5029321347301565,
+            0.3304404228620285
+          ]
+        },
+        "arm_hardware": {
+          "part": "LeftHinge",
+          "vertices": [
+            1
+          ],
+          "weights": [
+            1.0
+          ]
+        },
+        "bridge": {
+          "part": "Bridge",
+          "vertices": [
+            9
+          ],
+          "weights": [
+            1.0
+          ]
+        },
+        "bridge_rim": {
+          "part": "LeftRim",
+          "vertices": [
+            129,
+            130,
+            194
+          ],
+          "weights": [
+            -1.1102230246251565e-16,
+            0.08839779005524867,
+            0.9116022099447515
+          ]
+        }
+      }
+    },
+    "Right": {
+      "method": "machined_groove_v1",
+      "contact": {
+        "rim": {
+          "part": "RightRim",
+          "vertices": [
+            3,
+            68,
+            67
+          ],
+          "weights": [
+            0.09844154555211326,
+            0.7606928076578079,
+            0.14086564679007885
+          ]
+        },
+        "rim_hardware": {
+          "part": "RightHinge",
+          "vertices": [
+            1
+          ],
+          "weights": [
+            1.0
+          ]
+        },
+        "arm": {
+          "part": "RightTemple",
+          "vertices": [
+            8,
+            504,
+            7
+          ],
+          "weights": [
+            0.10559448608721045,
+            0.4582529097673419,
+            0.43615260414544765
+          ]
+        },
+        "arm_hardware": {
+          "part": "RightHinge",
+          "vertices": [
+            1
+          ],
+          "weights": [
+            1.0
+          ]
+        },
+        "bridge": {
+          "part": "Bridge",
+          "vertices": [
+            237
+          ],
+          "weights": [
+            1.0
+          ]
+        },
+        "bridge_rim": {
+          "part": "RightRim",
+          "vertices": [
+            157,
+            158,
+            222
+          ],
+          "weights": [
+            0.491351621283447,
+            0.4048685562690507,
+            0.10377982244750227
+          ]
+        }
+      }
+    }
+  },
+  "components": {
+    "left_lens": "LeftLens",
+    "right_lens": "RightLens",
+    "left_rim": "LeftRim",
+    "right_rim": "RightRim",
+    "left_hinge": "LeftHinge",
+    "right_hinge": "RightHinge",
+    "left_temple": "LeftTemple",
+    "right_temple": "RightTemple",
+    "bridge": "Bridge",
+    "left_nose_pad": null,
+    "right_nose_pad": null
+  },
+  "upper_mount_gaps_mm": [],
+  "measured_mm": {
+    "frame_width": 136.0,
+    "left_lens_width": 53.0,
+    "left_lens_height": 40.0,
+    "right_lens_width": 53.0,
+    "right_lens_height": 40.0,
+    "bridge_width": 16.0,
+    "left_contour_error": 1.6489161142298943e-06,
+    "right_contour_error": 1.5836148584481207e-06,
+    "left_seat": {
+      "gap_mm": 0.0,
+      "overlap_mm": 0.3198984301094826,
+      "aperture_area_mm2": 1702.6934468931063,
+      "samples": 256,
+      "depth_samples": 256,
+      "max_depth_gap_mm": 0.03999999999999998,
+      "max_insertion_mm": 0.0
+    },
+    "left_bridge_attachment_gap": 0.020000040535273562,
+    "left_hinge_contacts_verified": true,
+    "left_hinge_drift": 0.4000000357698651,
+    "left_temple_length": 140.00147937574582,
+    "right_seat": {
+      "gap_mm": 0.0,
+      "overlap_mm": 0.3198077915162874,
+      "aperture_area_mm2": 1702.7162908410098,
+      "samples": 256,
+      "depth_samples": 256,
+      "max_depth_gap_mm": 0.03999999999999998,
+      "max_insertion_mm": 0.0
+    },
+    "right_bridge_attachment_gap": 0.020000040532962986,
+    "right_hinge_contacts_verified": true,
+    "right_hinge_drift": 0.4000000357630312,
+    "right_temple_length": 140.00147932264684
+  },
+  "glb_sha256": "039b496497c9846030ac0e08c263869727b7f6cddbb3b522c6ea84ae20b9180e",
+  "review_only": true,
+  "commercially_approved": false,
+  "vto_approved": false
+}

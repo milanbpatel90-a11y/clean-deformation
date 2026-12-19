@@ -1,0 +1,1461 @@
+[
+  {
+    "product": "192/pl5244",
+    "ids": [
+      "real_000193",
+      "real_000194",
+      "real_000195",
+      "real_000196"
+    ],
+    "result": {
+      "evidence": {
+        "template": "contour_full_rim_v1",
+        "front_index": 0,
+        "lens_boxes_px": [
+          [
+            281,
+            311,
+            774,
+            605
+          ],
+          [
+            1367,
+            309,
+            768,
+            603
+          ]
+        ],
+        "mm_per_pixel_assumed": 0.06473108043788672,
+        "assumed_mm": {
+          "frame_width": 136,
+          "temple_length": 140
+        },
+        "material_is_proxy": true,
+        "checkpoint": "da1f959f40ef7e488c5f783379e36876184d497ad6c83daf6b8ad1b700495094"
+      },
+      "target": {
+        "ear_bend_delta": 0,
+        "measurement_evidence": {},
+        "frame_width": 136.0,
+        "lens_width": 49.907663017610666,
+        "lens_height": 39.09757258448358,
+        "bridge_width": 20.196097096620658,
+        "temple_length": 140.0,
+        "rim_thickness": 4.010138871491215,
+        "material": "plastic",
+        "shape": "geometric",
+        "nose_pads": false,
+        "temple_curve_angle": 28.0,
+        "nose_pad_distance": null,
+        "nose_pad_angle": null,
+        "nose_pad_height": null,
+        "color": "#252224",
+        "lens_color": "#f5f5f5",
+        "lens_opacity": 0.18
+      },
+      "measured": {
+        "frame_width": 136.0,
+        "left_lens_width": 49.9076623916626,
+        "left_lens_height": 39.097572326660156,
+        "right_lens_width": 49.9076623916626,
+        "right_lens_height": 39.097572326660156,
+        "bridge_width": 20.196096420288086,
+        "left_contour_error": 1.6308000884772362e-06,
+        "right_contour_error": 1.6889851978624966e-06,
+        "left_seat": {
+          "gap_mm": 0.0,
+          "overlap_mm": 0.3198170160289794,
+          "aperture_area_mm2": 1509.7808620441415,
+          "samples": 256,
+          "depth_samples": 256,
+          "max_depth_gap_mm": 0.03999999999999998,
+          "max_insertion_mm": 0.0
+        },
+        "left_bridge_attachment_gap": 0.02000004053224794,
+        "left_hinge_contacts_verified": true,
+        "left_hinge_drift": 0.40000003577013116,
+        "left_temple_length": 140.00147932089476,
+        "right_seat": {
+          "gap_mm": 0.0,
+          "overlap_mm": 0.3199050852006646,
+          "aperture_area_mm2": 1513.5048348311252,
+          "samples": 256,
+          "depth_samples": 256,
+          "max_depth_gap_mm": 0.03999999999999998,
+          "max_insertion_mm": 0.0
+        },
+        "right_bridge_attachment_gap": 0.02000004053157667,
+        "right_hinge_contacts_verified": true,
+        "right_hinge_drift": 0.4000000357630594,
+        "right_temple_length": 140.00147932680275
+      },
+      "sha256": "fc6ea0bb795ae0ac090097188bc89532001b2f7b8f2d681ce1d55398e6c4c840"
+    }
+  },
+  {
+    "product": "565/pl8175",
+    "ids": [
+      "real_000329",
+      "real_000330",
+      "real_000331",
+      "real_000332"
+    ],
+    "result": {
+      "evidence": {
+        "template": "contour_full_rim_v1",
+        "front_index": 0,
+        "lens_boxes_px": [
+          [
+            272,
+            276,
+            790,
+            677
+          ],
+          [
+            1347,
+            274,
+            772,
+            672
+          ]
+        ],
+        "mm_per_pixel_assumed": 0.064,
+        "assumed_mm": {
+          "frame_width": 136,
+          "temple_length": 140
+        },
+        "material_is_proxy": true,
+        "checkpoint": "da1f959f40ef7e488c5f783379e36876184d497ad6c83daf6b8ad1b700495094"
+      },
+      "target": {
+        "ear_bend_delta": 0,
+        "measurement_evidence": {},
+        "frame_width": 136.0,
+        "lens_width": 49.984,
+        "lens_height": 43.168,
+        "bridge_width": 18.240000000000002,
+        "temple_length": 140.0,
+        "rim_thickness": 3.5826844317826843,
+        "material": "plastic",
+        "shape": "geometric",
+        "nose_pads": false,
+        "temple_curve_angle": 28.0,
+        "nose_pad_distance": null,
+        "nose_pad_angle": null,
+        "nose_pad_height": null,
+        "color": "#9fb7c4",
+        "lens_color": "#f5f5f5",
+        "lens_opacity": 0.18
+      },
+      "measured": {
+        "frame_width": 136.0,
+        "left_lens_width": 49.98400020599365,
+        "left_lens_height": 43.167999267578125,
+        "right_lens_width": 49.98400020599365,
+        "right_lens_height": 43.167999267578125,
+        "bridge_width": 18.239999771118164,
+        "left_contour_error": 1.8450503754830851e-06,
+        "right_contour_error": 1.574308062972636e-06,
+        "left_seat": {
+          "gap_mm": 0.0,
+          "overlap_mm": 0.3199463490893642,
+          "aperture_area_mm2": 1697.6650883011064,
+          "samples": 256,
+          "depth_samples": 256,
+          "max_depth_gap_mm": 0.03999999999999998,
+          "max_insertion_mm": 0.0
+        },
+        "left_bridge_attachment_gap": 0.02000004053140239,
+        "left_hinge_contacts_verified": true,
+        "left_hinge_drift": 0.40000003577005944,
+        "left_temple_length": 140.00147932235626,
+        "right_seat": {
+          "gap_mm": 0.0,
+          "overlap_mm": 0.31997165818245793,
+          "aperture_area_mm2": 1672.2589024935016,
+          "samples": 256,
+          "depth_samples": 256,
+          "max_depth_gap_mm": 0.03999999999999998,
+          "max_insertion_mm": 0.0
+        },
+        "right_bridge_attachment_gap": 0.020000040548280047,
+        "right_hinge_contacts_verified": true,
+        "right_hinge_drift": 0.400000035763121,
+        "right_temple_length": 140.00147935878653
+      },
+      "sha256": "528e692a5c49d89e7b2bbcfd499e8d9e211d512b1bbfb869b87f813eda58933d"
+    }
+  },
+  {
+    "product": "942/pl8591",
+    "ids": [
+      "real_000533",
+      "real_000534",
+      "real_000535",
+      "real_000536"
+    ],
+    "result": {
+      "evidence": {
+        "template": "contour_full_rim_v1",
+        "front_index": 0,
+        "lens_boxes_px": [
+          [
+            260,
+            283,
+            796,
+            640
+          ],
+          [
+            1344,
+            286,
+            793,
+            639
+          ]
+        ],
+        "mm_per_pixel_assumed": 0.064,
+        "assumed_mm": {
+          "frame_width": 136,
+          "temple_length": 140
+        },
+        "material_is_proxy": true,
+        "checkpoint": "da1f959f40ef7e488c5f783379e36876184d497ad6c83daf6b8ad1b700495094"
+      },
+      "target": {
+        "ear_bend_delta": 0,
+        "measurement_evidence": {},
+        "frame_width": 136.0,
+        "lens_width": 50.848,
+        "lens_height": 40.928000000000004,
+        "bridge_width": 18.432000000000002,
+        "temple_length": 140.0,
+        "rim_thickness": 2.4630901957867115,
+        "material": "plastic",
+        "shape": "geometric",
+        "nose_pads": false,
+        "temple_curve_angle": 28.0,
+        "nose_pad_distance": null,
+        "nose_pad_angle": null,
+        "nose_pad_height": null,
+        "color": "#c29a9b",
+        "lens_color": "#f5f5f5",
+        "lens_opacity": 0.18
+      },
+      "measured": {
+        "frame_width": 136.0,
+        "left_lens_width": 50.847999572753906,
+        "left_lens_height": 40.928001403808594,
+        "right_lens_width": 50.847999572753906,
+        "right_lens_height": 40.928001403808594,
+        "bridge_width": 18.43199920654297,
+        "left_contour_error": 1.8435327940860303e-06,
+        "right_contour_error": 1.2721552638169481e-06,
+        "left_seat": {
+          "gap_mm": 0.0,
+          "overlap_mm": 0.3199135316668785,
+          "aperture_area_mm2": 1581.9401043453133,
+          "samples": 256,
+          "depth_samples": 256,
+          "max_depth_gap_mm": 0.03999999999999998,
+          "max_insertion_mm": 0.0
+        },
+        "left_bridge_attachment_gap": 0.020000040531219582,
+        "left_hinge_contacts_verified": true,
+        "left_hinge_drift": 0.40000003577013116,
+        "left_temple_length": 140.00147932729658,
+        "right_seat": {
+          "gap_mm": 0.0,
+          "overlap_mm": 0.31993939181059794,
+          "aperture_area_mm2": 1567.9150589611008,
+          "samples": 256,
+          "depth_samples": 256,
+          "max_depth_gap_mm": 0.03999999999999998,
+          "max_insertion_mm": 0.0
+        },
+        "right_bridge_attachment_gap": 0.02000004053388813,
+        "right_hinge_contacts_verified": true,
+        "right_hinge_drift": 0.4000000357630312,
+        "right_temple_length": 140.0014793337565
+      },
+      "sha256": "b774ce7f8e058515de0e313a461044ba6f9baaab478685dcd1c6899a4b38fd2b"
+    }
+  },
+  {
+    "product": "372/luspl00922",
+    "ids": [
+      "real_000657",
+      "real_000658",
+      "real_000659",
+      "real_000660"
+    ],
+    "error": "Insufficient rim, hinge or bridge evidence"
+  },
+  {
+    "product": "1034/pm1067",
+    "ids": [
+      "real_000853",
+      "real_000854",
+      "real_000855",
+      "real_000856"
+    ],
+    "error": "Uncertain bilateral pad evidence"
+  },
+  {
+    "product": "1106/pl8726",
+    "ids": [
+      "real_000857",
+      "real_000858",
+      "real_000859",
+      "real_000860"
+    ],
+    "error": "Insufficient rim, hinge or bridge evidence"
+  },
+  {
+    "product": "116/mt6606",
+    "ids": [
+      "real_000861",
+      "real_000862",
+      "real_000863",
+      "real_000864"
+    ],
+    "error": "Outside beta range for bridge_width"
+  },
+  {
+    "product": "1232/mt7614",
+    "ids": [
+      "real_000865",
+      "real_000866",
+      "real_000867",
+      "real_000868"
+    ],
+    "error": "Uncertain bilateral pad evidence"
+  },
+  {
+    "product": "1232/mt7615",
+    "ids": [
+      "real_000869",
+      "real_000870",
+      "real_000871",
+      "real_000872"
+    ],
+    "error": "Uncertain bilateral pad evidence"
+  },
+  {
+    "product": "1259/pl8824",
+    "ids": [
+      "real_000873",
+      "real_000874",
+      "real_000875",
+      "real_000876"
+    ],
+    "result": {
+      "evidence": {
+        "template": "contour_full_rim_v1",
+        "front_index": 0,
+        "lens_boxes_px": [
+          [
+            291,
+            292,
+            764,
+            628
+          ],
+          [
+            1347,
+            299,
+            759,
+            623
+          ]
+        ],
+        "mm_per_pixel_assumed": 0.06439393939393939,
+        "assumed_mm": {
+          "frame_width": 136,
+          "temple_length": 140
+        },
+        "material_is_proxy": true,
+        "checkpoint": "da1f959f40ef7e488c5f783379e36876184d497ad6c83daf6b8ad1b700495094"
+      },
+      "target": {
+        "ear_bend_delta": 0,
+        "measurement_evidence": {},
+        "frame_width": 136.0,
+        "lens_width": 49.035984848484844,
+        "lens_height": 40.278409090909086,
+        "bridge_width": 18.8030303030303,
+        "temple_length": 140.0,
+        "rim_thickness": 4.641445493431059,
+        "material": "plastic",
+        "shape": "geometric",
+        "nose_pads": false,
+        "temple_curve_angle": 28.0,
+        "nose_pad_distance": null,
+        "nose_pad_angle": null,
+        "nose_pad_height": null,
+        "color": "#436ea3",
+        "lens_color": "#f5f5f5",
+        "lens_opacity": 0.18
+      },
+      "measured": {
+        "frame_width": 136.0,
+        "left_lens_width": 49.03598499298096,
+        "left_lens_height": 40.27840805053711,
+        "right_lens_width": 49.03598499298096,
+        "right_lens_height": 40.27840805053711,
+        "bridge_width": 18.803030014038086,
+        "left_contour_error": 1.693017614196004e-06,
+        "right_contour_error": 1.5720441391509223e-06,
+        "left_seat": {
+          "gap_mm": 0.0,
+          "overlap_mm": 0.3199746956477127,
+          "aperture_area_mm2": 1543.1690245084287,
+          "samples": 256,
+          "depth_samples": 256,
+          "max_depth_gap_mm": 0.03999999999999998,
+          "max_insertion_mm": 0.0
+        },
+        "left_bridge_attachment_gap": 0.02000004053797915,
+        "left_hinge_contacts_verified": true,
+        "left_hinge_drift": 0.4000000357698552,
+        "left_temple_length": 140.0014793557511,
+        "right_seat": {
+          "gap_mm": 0.0,
+          "overlap_mm": 0.3198779461475109,
+          "aperture_area_mm2": 1538.3758203216491,
+          "samples": 256,
+          "depth_samples": 256,
+          "max_depth_gap_mm": 0.03999999999999998,
+          "max_insertion_mm": 0.0
+        },
+        "right_bridge_attachment_gap": 0.020000040532703156,
+        "right_hinge_contacts_verified": true,
+        "right_hinge_drift": 0.4000000357627903,
+        "right_temple_length": 140.00147936636836
+      },
+      "sha256": "bdc556f46eb60096ec628288a892dcffa657952ca7980bd07492a6baa3735e26"
+    }
+  },
+  {
+    "product": "1282/lupl00352",
+    "ids": [
+      "real_000877",
+      "real_000878",
+      "real_000879",
+      "real_000880"
+    ],
+    "error": "Outside beta range for lens_width"
+  },
+  {
+    "product": "1306/mt7635",
+    "ids": [
+      "real_000881",
+      "real_000882",
+      "real_000883",
+      "real_000884"
+    ],
+    "error": "Insufficient rim, hinge or bridge evidence"
+  },
+  {
+    "product": "1316/pm0917",
+    "ids": [
+      "real_000885",
+      "real_000886",
+      "real_000887",
+      "real_000888"
+    ],
+    "result": {
+      "evidence": {
+        "template": "contour_padded_v1",
+        "front_index": 0,
+        "lens_boxes_px": [
+          [
+            241,
+            279,
+            822,
+            660
+          ],
+          [
+            1325,
+            279,
+            829,
+            660
+          ]
+        ],
+        "mm_per_pixel_assumed": 0.06427221172022685,
+        "assumed_mm": {
+          "frame_width": 136,
+          "temple_length": 140
+        },
+        "material_is_proxy": true,
+        "checkpoint": "da1f959f40ef7e488c5f783379e36876184d497ad6c83daf6b8ad1b700495094"
+      },
+      "target": {
+        "ear_bend_delta": 0,
+        "measurement_evidence": {},
+        "frame_width": 136.0,
+        "lens_width": 53.056710775047264,
+        "lens_height": 42.41965973534972,
+        "bridge_width": 16.839319470699433,
+        "temple_length": 140.0,
+        "rim_thickness": 1.4835314135018318,
+        "material": "metal",
+        "shape": "geometric",
+        "nose_pads": true,
+        "temple_curve_angle": 28.0,
+        "nose_pad_distance": 17.38563327032136,
+        "nose_pad_angle": null,
+        "nose_pad_height": 11.697542533081286,
+        "color": "#6d2b2e",
+        "lens_color": "#f5f5f5",
+        "lens_opacity": 0.18
+      },
+      "measured": {
+        "frame_width": 136.0,
+        "left_lens_width": 53.05671215057373,
+        "left_lens_height": 42.41965866088868,
+        "right_lens_width": 53.05671215057373,
+        "right_lens_height": 42.41965866088868,
+        "bridge_width": 16.839319229125977,
+        "left_contour_error": 1.8684094378064275e-06,
+        "right_contour_error": 1.4586838897200964e-06,
+        "left_seat": {
+          "gap_mm": 0.0,
+          "overlap_mm": 0.31988113669232954,
+          "aperture_area_mm2": 1825.0157800654604,
+          "samples": 256,
+          "depth_samples": 256,
+          "max_depth_gap_mm": 0.03999999999999998,
+          "max_insertion_mm": 0.0
+        },
+        "left_bridge_attachment_gap": 0.02000004053189389,
+        "left_hinge_contacts_verified": true,
+        "left_hinge_drift": 0.21413027763760548,
+        "left_temple_length": 140.00147936580026,
+        "right_seat": {
+          "gap_mm": 0.0,
+          "overlap_mm": 0.31995508768608166,
+          "aperture_area_mm2": 1818.2682414454484,
+          "samples": 256,
+          "depth_samples": 256,
+          "max_depth_gap_mm": 0.03999999999999998,
+          "max_insertion_mm": 0.0
+        },
+        "right_bridge_attachment_gap": 0.020000040531878528,
+        "right_hinge_contacts_verified": true,
+        "right_hinge_drift": 0.2010530339504751,
+        "right_temple_length": 140.0014793392873
+      },
+      "sha256": "a63670f6ad2af5b6dbded061b8b076d0469117522b912e5eb7e5ec906cb9f3b7"
+    }
+  },
+  {
+    "product": "1322/pl8461",
+    "ids": [
+      "real_000889",
+      "real_000890",
+      "real_000891",
+      "real_000892"
+    ],
+    "result": {
+      "evidence": {
+        "template": "contour_full_rim_v1",
+        "front_index": 0,
+        "lens_boxes_px": [
+          [
+            286,
+            335,
+            757,
+            543
+          ],
+          [
+            1349,
+            334,
+            753,
+            547
+          ]
+        ],
+        "mm_per_pixel_assumed": 0.06430260047281323,
+        "assumed_mm": {
+          "frame_width": 136,
+          "temple_length": 140
+        },
+        "material_is_proxy": true,
+        "checkpoint": "da1f959f40ef7e488c5f783379e36876184d497ad6c83daf6b8ad1b700495094"
+      },
+      "target": {
+        "ear_bend_delta": 0,
+        "measurement_evidence": {},
+        "frame_width": 136.0,
+        "lens_width": 48.54846335697399,
+        "lens_height": 35.04491725768321,
+        "bridge_width": 19.67659574468085,
+        "temple_length": 140.0,
+        "rim_thickness": 3.9595991432607356,
+        "material": "plastic",
+        "shape": "geometric",
+        "nose_pads": false,
+        "temple_curve_angle": 28.0,
+        "nose_pad_distance": null,
+        "nose_pad_angle": null,
+        "nose_pad_height": null,
+        "color": "#191619",
+        "lens_color": "#f5f5f5",
+        "lens_opacity": 0.18
+      },
+      "measured": {
+        "frame_width": 136.0,
+        "left_lens_width": 48.548462867736816,
+        "left_lens_height": 35.044918060302734,
+        "right_lens_width": 48.548462867736816,
+        "right_lens_height": 35.044918060302734,
+        "bridge_width": 19.67659568786621,
+        "left_contour_error": 1.7915622971674153e-06,
+        "right_contour_error": 1.6044802361745897e-06,
+        "left_seat": {
+          "gap_mm": 0.0,
+          "overlap_mm": 0.3199330920263037,
+          "aperture_area_mm2": 1372.3853911897136,
+          "samples": 256,
+          "depth_samples": 256,
+          "max_depth_gap_mm": 0.03999999999999998,
+          "max_insertion_mm": 0.0
+        },
+        "left_bridge_attachment_gap": 0.020000040534082053,
+        "left_hinge_contacts_verified": true,
+        "left_hinge_drift": 0.4000000357699312,
+        "left_temple_length": 140.00147934729878,
+        "right_seat": {
+          "gap_mm": 0.0,
+          "overlap_mm": 0.31995373964387047,
+          "aperture_area_mm2": 1368.2817049477042,
+          "samples": 256,
+          "depth_samples": 256,
+          "max_depth_gap_mm": 0.03999999999999998,
+          "max_insertion_mm": 0.0
+        },
+        "right_bridge_attachment_gap": 0.020000040532155854,
+        "right_hinge_contacts_verified": true,
+        "right_hinge_drift": 0.4000000357628569,
+        "right_temple_length": 140.0014793584225
+      },
+      "sha256": "f932cc5762ea9680f1b73063315f5c40920b652bc92b4f8ce48720392c2b8f8c"
+    }
+  },
+  {
+    "product": "1337/pm1457",
+    "ids": [
+      "real_000893",
+      "real_000894",
+      "real_000895",
+      "real_000896"
+    ],
+    "error": "Uncertain bilateral pad evidence"
+  },
+  {
+    "product": "137/pl5782",
+    "ids": [
+      "real_000897",
+      "real_000898",
+      "real_000899",
+      "real_000900"
+    ],
+    "result": {
+      "evidence": {
+        "template": "contour_full_rim_v1",
+        "front_index": 0,
+        "lens_boxes_px": [
+          [
+            269,
+            249,
+            783,
+            712
+          ],
+          [
+            1350,
+            246,
+            781,
+            710
+          ]
+        ],
+        "mm_per_pixel_assumed": 0.06427221172022685,
+        "assumed_mm": {
+          "frame_width": 136,
+          "temple_length": 140
+        },
+        "material_is_proxy": true,
+        "checkpoint": "da1f959f40ef7e488c5f783379e36876184d497ad6c83daf6b8ad1b700495094"
+      },
+      "target": {
+        "ear_bend_delta": 0,
+        "measurement_evidence": {},
+        "frame_width": 136.0,
+        "lens_width": 50.26086956521739,
+        "lens_height": 45.69754253308129,
+        "bridge_width": 19.153119092627602,
+        "temple_length": 140.0,
+        "rim_thickness": 3.3310477724122713,
+        "material": "plastic",
+        "shape": "geometric",
+        "nose_pads": false,
+        "temple_curve_angle": 28.0,
+        "nose_pad_distance": null,
+        "nose_pad_angle": null,
+        "nose_pad_height": null,
+        "color": "#554c42",
+        "lens_color": "#f5f5f5",
+        "lens_opacity": 0.18
+      },
+      "measured": {
+        "frame_width": 136.0,
+        "left_lens_width": 50.26086902618408,
+        "left_lens_height": 45.69754409790039,
+        "right_lens_width": 50.26086902618408,
+        "right_lens_height": 45.69754409790039,
+        "bridge_width": 19.153120040893555,
+        "left_contour_error": 1.7505215748396198e-06,
+        "right_contour_error": 1.6511617986342296e-06,
+        "left_seat": {
+          "gap_mm": 0.0,
+          "overlap_mm": 0.31988258550542853,
+          "aperture_area_mm2": 1819.4497518698645,
+          "samples": 256,
+          "depth_samples": 256,
+          "max_depth_gap_mm": 0.03999999999999998,
+          "max_insertion_mm": 0.0
+        },
+        "left_bridge_attachment_gap": 0.02000004053160739,
+        "left_hinge_contacts_verified": true,
+        "left_hinge_drift": 0.4000000357698651,
+        "left_temple_length": 140.00147932703186,
+        "right_seat": {
+          "gap_mm": 0.0,
+          "overlap_mm": 0.31995854568088333,
+          "aperture_area_mm2": 1818.4973534493906,
+          "samples": 256,
+          "depth_samples": 256,
+          "max_depth_gap_mm": 0.03999999999999998,
+          "max_insertion_mm": 0.0
+        },
+        "right_bridge_attachment_gap": 0.02000004053302968,
+        "right_hinge_contacts_verified": true,
+        "right_hinge_drift": 0.4000000357630312,
+        "right_temple_length": 140.0014793702307
+      },
+      "sha256": "2e96efd70dcb7cffc67e35340febaf83422b732fce5eb3bc22d1011c37b96614"
+    }
+  },
+  {
+    "product": "173/hmt0073",
+    "ids": [
+      "real_000901",
+      "real_000902",
+      "real_000903",
+      "real_000904"
+    ],
+    "error": "Uncertain bilateral pad evidence"
+  },
+  {
+    "product": "195/pl6347",
+    "ids": [
+      "real_000905",
+      "real_000906",
+      "real_000907",
+      "real_000908"
+    ],
+    "error": "Insufficient rim, hinge or bridge evidence"
+  },
+  {
+    "product": "217/pl7730",
+    "ids": [
+      "real_000909",
+      "real_000910",
+      "real_000911",
+      "real_000912"
+    ],
+    "error": "Outside beta range for lens_width"
+  },
+  {
+    "product": "22/mt6809",
+    "ids": [
+      "real_000913",
+      "real_000914",
+      "real_000915",
+      "real_000916"
+    ],
+    "error": "Insufficient rim, hinge or bridge evidence"
+  },
+  {
+    "product": "257/pl5972",
+    "ids": [
+      "real_000917",
+      "real_000918",
+      "real_000919",
+      "real_000920"
+    ],
+    "result": {
+      "evidence": {
+        "template": "contour_full_rim_v1",
+        "front_index": 0,
+        "lens_boxes_px": [
+          [
+            267,
+            268,
+            793,
+            679
+          ],
+          [
+            1350,
+            270,
+            790,
+            677
+          ]
+        ],
+        "mm_per_pixel_assumed": 0.06439393939393939,
+        "assumed_mm": {
+          "frame_width": 136,
+          "temple_length": 140
+        },
+        "material_is_proxy": true,
+        "checkpoint": "da1f959f40ef7e488c5f783379e36876184d497ad6c83daf6b8ad1b700495094"
+      },
+      "target": {
+        "ear_bend_delta": 0,
+        "measurement_evidence": {},
+        "frame_width": 136.0,
+        "lens_width": 50.96780303030303,
+        "lens_height": 43.65909090909091,
+        "bridge_width": 18.674242424242422,
+        "temple_length": 140.0,
+        "rim_thickness": 3.1372141257656514,
+        "material": "plastic",
+        "shape": "geometric",
+        "nose_pads": false,
+        "temple_curve_angle": 28.0,
+        "nose_pad_distance": null,
+        "nose_pad_angle": null,
+        "nose_pad_height": null,
+        "color": "#25292a",
+        "lens_color": "#f5f5f5",
+        "lens_opacity": 0.18
+      },
+      "measured": {
+        "frame_width": 136.0,
+        "left_lens_width": 50.967803001403816,
+        "left_lens_height": 43.6590919494629,
+        "right_lens_width": 50.967803001403816,
+        "right_lens_height": 43.6590919494629,
+        "bridge_width": 18.67424201965332,
+        "left_contour_error": 1.7505316240198216e-06,
+        "right_contour_error": 1.8712879046921235e-06,
+        "left_seat": {
+          "gap_mm": 0.0,
+          "overlap_mm": 0.31993129555418237,
+          "aperture_area_mm2": 1783.8137444216925,
+          "samples": 256,
+          "depth_samples": 256,
+          "max_depth_gap_mm": 0.03999999999999998,
+          "max_insertion_mm": 0.0
+        },
+        "left_bridge_attachment_gap": 0.020000040531773743,
+        "left_hinge_contacts_verified": true,
+        "left_hinge_drift": 0.4000000357700457,
+        "left_temple_length": 140.00147931396242,
+        "right_seat": {
+          "gap_mm": 0.0,
+          "overlap_mm": 0.3199001636588545,
+          "aperture_area_mm2": 1770.371702394474,
+          "samples": 256,
+          "depth_samples": 256,
+          "max_depth_gap_mm": 0.03999999999999998,
+          "max_insertion_mm": 0.0
+        },
+        "right_bridge_attachment_gap": 0.020000040531934143,
+        "right_hinge_contacts_verified": true,
+        "right_hinge_drift": 0.4000000357630312,
+        "right_temple_length": 140.00147933528035
+      },
+      "sha256": "771303038ad7243f911ba9334729b172393e48c27ade17639adda59750752066"
+    }
+  },
+  {
+    "product": "39/pl5416",
+    "ids": [
+      "real_000925",
+      "real_000926",
+      "real_000927",
+      "real_000928"
+    ],
+    "error": "Outside beta range for bridge_width"
+  },
+  {
+    "product": "447/mt7219",
+    "ids": [
+      "real_000929",
+      "real_000930",
+      "real_000931",
+      "real_000932"
+    ],
+    "error": "Insufficient rim, hinge or bridge evidence"
+  },
+  {
+    "product": "561/pm1365",
+    "ids": [
+      "real_000933",
+      "real_000934",
+      "real_000935",
+      "real_000936"
+    ],
+    "result": {
+      "evidence": {
+        "template": "contour_full_rim_v1",
+        "front_index": 0,
+        "lens_boxes_px": [
+          [
+            251,
+            277,
+            769,
+            654
+          ],
+          [
+            1370,
+            275,
+            774,
+            658
+          ]
+        ],
+        "mm_per_pixel_assumed": 0.06430260047281323,
+        "assumed_mm": {
+          "frame_width": 136,
+          "temple_length": 140
+        },
+        "material_is_proxy": true,
+        "checkpoint": "da1f959f40ef7e488c5f783379e36876184d497ad6c83daf6b8ad1b700495094"
+      },
+      "target": {
+        "ear_bend_delta": 0,
+        "measurement_evidence": {},
+        "frame_width": 136.0,
+        "lens_width": 49.60945626477541,
+        "lens_height": 42.18250591016548,
+        "bridge_width": 22.505910165484632,
+        "temple_length": 140.0,
+        "rim_thickness": 3.143753145790537,
+        "material": "plastic",
+        "shape": "geometric",
+        "nose_pads": false,
+        "temple_curve_angle": 28.0,
+        "nose_pad_distance": null,
+        "nose_pad_angle": null,
+        "nose_pad_height": null,
+        "color": "#1b1923",
+        "lens_color": "#f5f5f5",
+        "lens_opacity": 0.18
+      },
+      "measured": {
+        "frame_width": 136.0,
+        "left_lens_width": 49.609456062316895,
+        "left_lens_height": 42.1825065612793,
+        "right_lens_width": 49.609456062316895,
+        "right_lens_height": 42.1825065612793,
+        "bridge_width": 22.505910873413086,
+        "left_contour_error": 1.6444099056317296e-06,
+        "right_contour_error": 1.711095625904848e-06,
+        "left_seat": {
+          "gap_mm": 0.0,
+          "overlap_mm": 0.3199658409946619,
+          "aperture_area_mm2": 1677.705679681861,
+          "samples": 256,
+          "depth_samples": 256,
+          "max_depth_gap_mm": 0.03999999999999998,
+          "max_insertion_mm": 0.0
+        },
+        "left_bridge_attachment_gap": 0.02000004053354111,
+        "left_hinge_contacts_verified": true,
+        "left_hinge_drift": 0.4000000357698651,
+        "left_temple_length": 140.00147934531705,
+        "right_seat": {
+          "gap_mm": 0.0,
+          "overlap_mm": 0.3198773739015208,
+          "aperture_area_mm2": 1675.3448028511768,
+          "samples": 256,
+          "depth_samples": 256,
+          "max_depth_gap_mm": 0.03999999999999998,
+          "max_insertion_mm": 0.0
+        },
+        "right_bridge_attachment_gap": 0.02000004053191728,
+        "right_hinge_contacts_verified": true,
+        "right_hinge_drift": 0.4000000357630594,
+        "right_temple_length": 140.00147934938525
+      },
+      "sha256": "385364bb63505ea072b2537c0a0014bb800c1aabf4e8bf102fff9d51bcd66c48"
+    }
+  },
+  {
+    "product": "594/pl6337",
+    "ids": [
+      "real_000937",
+      "real_000938",
+      "real_000939",
+      "real_000940"
+    ],
+    "result": {
+      "evidence": {
+        "template": "contour_full_rim_v1",
+        "front_index": 0,
+        "lens_boxes_px": [
+          [
+            283,
+            275,
+            743,
+            642
+          ],
+          [
+            1375,
+            267,
+            741,
+            650
+          ]
+        ],
+        "mm_per_pixel_assumed": 0.06424185167690127,
+        "assumed_mm": {
+          "frame_width": 136,
+          "temple_length": 140
+        },
+        "material_is_proxy": true,
+        "checkpoint": "da1f959f40ef7e488c5f783379e36876184d497ad6c83daf6b8ad1b700495094"
+      },
+      "target": {
+        "ear_bend_delta": 0,
+        "measurement_evidence": {},
+        "frame_width": 136.0,
+        "lens_width": 47.66745394426074,
+        "lens_height": 41.500236183278226,
+        "bridge_width": 22.420406235238545,
+        "temple_length": 140.0,
+        "rim_thickness": 2.951866777460977,
+        "material": "plastic",
+        "shape": "geometric",
+        "nose_pads": false,
+        "temple_curve_angle": 28.0,
+        "nose_pad_distance": null,
+        "nose_pad_angle": null,
+        "nose_pad_height": null,
+        "color": "#b7afa3",
+        "lens_color": "#f5f5f5",
+        "lens_opacity": 0.18
+      },
+      "measured": {
+        "frame_width": 136.0,
+        "left_lens_width": 47.66745567321778,
+        "left_lens_height": 41.50023651123047,
+        "right_lens_width": 47.66745567321778,
+        "right_lens_height": 41.50023651123047,
+        "bridge_width": 22.420406341552734,
+        "left_contour_error": 1.7838196399952838e-06,
+        "right_contour_error": 1.7821311066323844e-06,
+        "left_seat": {
+          "gap_mm": 0.0,
+          "overlap_mm": 0.31994820091593945,
+          "aperture_area_mm2": 1568.4268410402187,
+          "samples": 256,
+          "depth_samples": 256,
+          "max_depth_gap_mm": 0.03999999999999998,
+          "max_insertion_mm": 0.0
+        },
+        "left_bridge_attachment_gap": 0.020000040533520544,
+        "left_hinge_contacts_verified": true,
+        "left_hinge_drift": 0.40000003577005944,
+        "left_temple_length": 140.00147929965277,
+        "right_seat": {
+          "gap_mm": 0.0,
+          "overlap_mm": 0.31995815862764865,
+          "aperture_area_mm2": 1575.0538150372956,
+          "samples": 256,
+          "depth_samples": 256,
+          "max_depth_gap_mm": 0.03999999999999998,
+          "max_insertion_mm": 0.0
+        },
+        "right_bridge_attachment_gap": 0.020000040538310126,
+        "right_hinge_contacts_verified": true,
+        "right_hinge_drift": 0.4000000357627908,
+        "right_temple_length": 140.00147938472736
+      },
+      "sha256": "2260cfbc2cc11caa2339eabc5024f62f3361538c1bea17e580c53635e146efd1"
+    }
+  },
+  {
+    "product": "643/pl9032",
+    "ids": [
+      "real_000941",
+      "real_000942",
+      "real_000943",
+      "real_000944"
+    ],
+    "result": {
+      "evidence": {
+        "template": "contour_full_rim_v1",
+        "front_index": 0,
+        "lens_boxes_px": [
+          [
+            312,
+            322,
+            739,
+            580
+          ],
+          [
+            1350,
+            322,
+            733,
+            583
+          ]
+        ],
+        "mm_per_pixel_assumed": 0.06479275845640782,
+        "assumed_mm": {
+          "frame_width": 136,
+          "temple_length": 140
+        },
+        "material_is_proxy": true,
+        "checkpoint": "da1f959f40ef7e488c5f783379e36876184d497ad6c83daf6b8ad1b700495094"
+      },
+      "target": {
+        "ear_bend_delta": 0,
+        "measurement_evidence": {},
+        "frame_width": 136.0,
+        "lens_width": 47.68747022391616,
+        "lens_height": 37.676989042401146,
+        "bridge_width": 19.37303477846594,
+        "temple_length": 140.0,
+        "rim_thickness": 4.801095671438548,
+        "material": "plastic",
+        "shape": "geometric",
+        "nose_pads": false,
+        "temple_curve_angle": 28.0,
+        "nose_pad_distance": null,
+        "nose_pad_angle": null,
+        "nose_pad_height": null,
+        "color": "#dc1475",
+        "lens_color": "#f5f5f5",
+        "lens_opacity": 0.18
+      },
+      "measured": {
+        "frame_width": 136.0,
+        "left_lens_width": 47.68747138977051,
+        "left_lens_height": 37.6769905090332,
+        "right_lens_width": 47.68747138977051,
+        "right_lens_height": 37.6769905090332,
+        "bridge_width": 19.373035430908207,
+        "left_contour_error": 1.629619541181088e-06,
+        "right_contour_error": 1.6503017134252026e-06,
+        "left_seat": {
+          "gap_mm": 0.0,
+          "overlap_mm": 0.3199423914076087,
+          "aperture_area_mm2": 1436.2130727786957,
+          "samples": 256,
+          "depth_samples": 256,
+          "max_depth_gap_mm": 0.03999999999999998,
+          "max_insertion_mm": 0.0
+        },
+        "left_bridge_attachment_gap": 0.02000004053209043,
+        "left_hinge_contacts_verified": true,
+        "left_hinge_drift": 0.40000003577013116,
+        "left_temple_length": 140.00147931521371,
+        "right_seat": {
+          "gap_mm": 0.0,
+          "overlap_mm": 0.3199392288655655,
+          "aperture_area_mm2": 1436.3398553223878,
+          "samples": 256,
+          "depth_samples": 256,
+          "max_depth_gap_mm": 0.03999999999999998,
+          "max_insertion_mm": 0.0
+        },
+        "right_bridge_attachment_gap": 0.020000040531930746,
+        "right_hinge_contacts_verified": true,
+        "right_hinge_drift": 0.4000000357630594,
+        "right_temple_length": 140.00147933463077
+      },
+      "sha256": "60a11324722a45d31ae10578aa3f6b31302fbb9cd6c01d8d6e5adf032140ee02"
+    }
+  },
+  {
+    "product": "648/lumt00287",
+    "ids": [
+      "real_000945",
+      "real_000946",
+      "real_000947",
+      "real_000948"
+    ],
+    "error": "Outside beta range for rim_thickness"
+  },
+  {
+    "product": "78/pl6147",
+    "ids": [
+      "real_000949",
+      "real_000950",
+      "real_000951",
+      "real_000952"
+    ],
+    "result": {
+      "evidence": {
+        "template": "contour_full_rim_v1",
+        "front_index": 0,
+        "lens_boxes_px": [
+          [
+            270,
+            243,
+            783,
+            726
+          ],
+          [
+            1350,
+            235,
+            781,
+            726
+          ]
+        ],
+        "mm_per_pixel_assumed": 0.06445497630331753,
+        "assumed_mm": {
+          "frame_width": 136,
+          "temple_length": 140
+        },
+        "material_is_proxy": true,
+        "checkpoint": "da1f959f40ef7e488c5f783379e36876184d497ad6c83daf6b8ad1b700495094"
+      },
+      "target": {
+        "ear_bend_delta": 0,
+        "measurement_evidence": {},
+        "frame_width": 136.0,
+        "lens_width": 50.40379146919431,
+        "lens_height": 46.79431279620853,
+        "bridge_width": 19.14312796208531,
+        "temple_length": 140.0,
+        "rim_thickness": 2.90091438469355,
+        "material": "plastic",
+        "shape": "geometric",
+        "nose_pads": false,
+        "temple_curve_angle": 28.0,
+        "nose_pad_distance": null,
+        "nose_pad_angle": null,
+        "nose_pad_height": null,
+        "color": "#4a3028",
+        "lens_color": "#f5f5f5",
+        "lens_opacity": 0.18
+      },
+      "measured": {
+        "frame_width": 136.0,
+        "left_lens_width": 50.40379333496094,
+        "left_lens_height": 46.7943115234375,
+        "right_lens_width": 50.40379333496094,
+        "right_lens_height": 46.7943115234375,
+        "bridge_width": 19.14312744140625,
+        "left_contour_error": 1.7567023365109492e-06,
+        "right_contour_error": 1.6969024407831903e-06,
+        "left_seat": {
+          "gap_mm": 0.0,
+          "overlap_mm": 0.3198895849145413,
+          "aperture_area_mm2": 1826.2504091907042,
+          "samples": 256,
+          "depth_samples": 256,
+          "max_depth_gap_mm": 0.03999999999999998,
+          "max_insertion_mm": 0.0
+        },
+        "left_bridge_attachment_gap": 0.020000040531887614,
+        "left_hinge_contacts_verified": true,
+        "left_hinge_drift": 0.40000003577005944,
+        "left_temple_length": 140.00147931653743,
+        "right_seat": {
+          "gap_mm": 0.0,
+          "overlap_mm": 0.319954147613057,
+          "aperture_area_mm2": 1825.828104934323,
+          "samples": 256,
+          "depth_samples": 256,
+          "max_depth_gap_mm": 0.03999999999999998,
+          "max_insertion_mm": 0.0
+        },
+        "right_bridge_attachment_gap": 0.020000040531346654,
+        "right_hinge_contacts_verified": true,
+        "right_hinge_drift": 0.400000035763121,
+        "right_temple_length": 140.0014793462576
+      },
+      "sha256": "94583245db3b751f333548416c9465725d31f845b93818b4351ac5539e90b4eb"
+    }
+  },
+  {
+    "product": "782/tt0928",
+    "ids": [
+      "real_000953",
+      "real_000954",
+      "real_000955",
+      "real_000956"
+    ],
+    "error": "Uncertain bilateral pad evidence"
+  },
+  {
+    "product": "902/pl8593",
+    "ids": [
+      "real_000961",
+      "real_000962",
+      "real_000963",
+      "real_000964"
+    ],
+    "result": {
+      "evidence": {
+        "template": "contour_full_rim_v1",
+        "front_index": 0,
+        "lens_boxes_px": [
+          [
+            285,
+            274,
+            755,
+            655
+          ],
+          [
+            1369,
+            278,
+            741,
+            649
+          ]
+        ],
+        "mm_per_pixel_assumed": 0.06436346426881212,
+        "assumed_mm": {
+          "frame_width": 136,
+          "temple_length": 140
+        },
+        "material_is_proxy": true,
+        "checkpoint": "da1f959f40ef7e488c5f783379e36876184d497ad6c83daf6b8ad1b700495094"
+      },
+      "target": {
+        "ear_bend_delta": 0,
+        "measurement_evidence": {},
+        "frame_width": 136.0,
+        "lens_width": 48.14387127307147,
+        "lens_height": 41.9649787032655,
+        "bridge_width": 21.175579744439187,
+        "temple_length": 140.0,
+        "rim_thickness": 2.5956210869749907,
+        "material": "plastic",
+        "shape": "geometric",
+        "nose_pads": false,
+        "temple_curve_angle": 28.0,
+        "nose_pad_distance": null,
+        "nose_pad_angle": null,
+        "nose_pad_height": null,
+        "color": "#a8acb9",
+        "lens_color": "#f5f5f5",
+        "lens_opacity": 0.18
+      },
+      "measured": {
+        "frame_width": 136.0,
+        "left_lens_width": 48.14387321472168,
+        "left_lens_height": 41.9649772644043,
+        "right_lens_width": 48.14387321472168,
+        "right_lens_height": 41.9649772644043,
+        "bridge_width": 21.175579071044922,
+        "left_contour_error": 1.658943396836379e-06,
+        "right_contour_error": 1.848510320919658e-06,
+        "left_seat": {
+          "gap_mm": 0.0,
+          "overlap_mm": 0.3199672760042383,
+          "aperture_area_mm2": 1592.7388622156313,
+          "samples": 256,
+          "depth_samples": 256,
+          "max_depth_gap_mm": 0.03999999999999998,
+          "max_insertion_mm": 0.0
+        },
+        "left_bridge_attachment_gap": 0.02000004053286533,
+        "left_hinge_contacts_verified": true,
+        "left_hinge_drift": 0.40000003577005944,
+        "left_temple_length": 140.001479319959,
+        "right_seat": {
+          "gap_mm": 0.0,
+          "overlap_mm": 0.3199241565649915,
+          "aperture_area_mm2": 1579.5147506478634,
+          "samples": 256,
+          "depth_samples": 256,
+          "max_depth_gap_mm": 0.03999999999999998,
+          "max_insertion_mm": 0.0
+        },
+        "right_bridge_attachment_gap": 0.020000040533108717,
+        "right_hinge_contacts_verified": true,
+        "right_hinge_drift": 0.400000035763121,
+        "right_temple_length": 140.00147934646517
+      },
+      "sha256": "302e74666bc6844cb5e5a058be84b9774b7ef8633be4ea92d487120d5c8c018a"
+    }
+  },
+  {
+    "product": "958/pl8895",
+    "ids": [
+      "real_000965",
+      "real_000966",
+      "real_000967",
+      "real_000968"
+    ],
+    "error": "Insufficient rim, hinge or bridge evidence"
+  },
+  {
+    "product": "980/hmt0257",
+    "ids": [
+      "real_000969",
+      "real_000970",
+      "real_000971",
+      "real_000972"
+    ],
+    "error": "Unsupported high or double bridge"
+  },
+  {
+    "product": "116/spm0359",
+    "ids": [
+      "real_000973",
+      "real_000974",
+      "real_000975",
+      "real_000976"
+    ],
+    "error": "Insufficient rim, hinge or bridge evidence"
+  },
+  {
+    "product": "137/spl6210",
+    "ids": [
+      "real_000977",
+      "real_000978",
+      "real_000979",
+      "real_000980"
+    ],
+    "error": "Insufficient rim, hinge or bridge evidence"
+  },
+  {
+    "product": "164/luspl00883",
+    "ids": [
+      "real_000981",
+      "real_000982",
+      "real_000983",
+      "real_000984"
+    ],
+    "error": "Insufficient rim, hinge or bridge evidence"
+  },
+  {
+    "product": "222/luspl00880",
+    "ids": [
+      "real_000985",
+      "real_000986",
+      "real_000987",
+      "real_000988"
+    ],
+    "error": "Insufficient rim, hinge or bridge evidence"
+  },
+  {
+    "product": "289/lusmt00474",
+    "ids": [
+      "real_000993",
+      "real_000994",
+      "real_000995",
+      "real_000996"
+    ],
+    "error": "Insufficient rim, hinge or bridge evidence"
+  },
+  {
+    "product": "296/luspl00874",
+    "ids": [
+      "real_000997",
+      "real_000998",
+      "real_000999",
+      "real_001000"
+    ],
+    "error": "Insufficient rim, hinge or bridge evidence"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "errors": 0,
+  "warnings": 0,
+  "issues": [],
+  "instances": 12,
+  "vertices": 3527,
+  "triangles": 4688,
+  "finite": true,
+  "zero_area": 0,
+  "sha256": "997b85f6d5bb18a02a39f7dbd09612fcd75e9c2c410560abd7f68cff163ff2f6"
+}

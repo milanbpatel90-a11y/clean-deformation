@@ -1,0 +1,7 @@
+657 Unverified bridge
+973 Full rim not established
+977 round 0.01571096898837712
+981 round 0.02916907031638199
+985 Outside beta range for rim_thickness
+993 Unverified lens or rim
+997 Outside beta range for lens_height
