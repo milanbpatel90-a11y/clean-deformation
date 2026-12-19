@@ -540,6 +540,7 @@ def current_user_profile(request: Request) -> dict:
     return {
         "user": _public_user(user),
         "permissions": ROLE_PERMISSIONS.get(user["role"], []),
+        "unified_review": user["role"] == "owner" and local_viewer_enabled(request),
     }
 
 

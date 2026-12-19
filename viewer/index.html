@@ -61,6 +61,8 @@
     input[type=text]:focus, input[type=color]:focus { outline: none; border-color: #8be9fd; box-shadow: 0 0 4px rgba(139, 233, 253, 0.2); }
 
     /* ── Generate button ── */
+    #review-btn { width:100%; background:#8be9fd; border:0; padding:10px; border-radius:6px; color:#151530; font-weight:700; cursor:pointer; }
+    #review-btn:disabled { opacity:.5; cursor:wait; }
     #generate-btn {
       width: 100%; padding: 10px; border-radius: 6px; border: none;
       background: #e94560; color: #fff; font-weight: 700; font-size: 14px;
@@ -175,6 +177,10 @@
     </div>
   </div>
 
+  <div id="review-controls" hidden>
+    <button type="button" id="review-btn">Preview from 4–5 photos</button>
+    <p style="font-size:12px;color:#ccc">Local review only. Uses Multi-View photos and estimated sizing. No live try-on.</p>
+  </div>
   <!-- Video-to-reference extraction -->
   <div class="section" id="section-video">
     <div class="section-title">Upload Video (automatic extraction and 3D generation)</div>
@@ -344,7 +350,14 @@ changePasswordButton.addEventListener('click', async () => {
 if (!profileData.local_preview) {
   accountActions.append(changePasswordButton, logoutButton);
 }
-if (profileData.local_preview) accountRole.textContent = 'Local workspace';
+if (profileData.local_preview) {
+  accountRole.textContent = 'Local workspace';
+  const signIn = document.createElement('a');
+  signIn.href = '/login?owner=1';
+  signIn.style.cssText = 'font-size:11px;color:#8be9fd';
+  signIn.textContent = 'Owner sign-in for previews';
+  accountActions.appendChild(signIn);
+}
 accountBar.append(accountIdentity, accountActions);
 document.getElementById('sidebar').insertBefore(accountBar, document.getElementById('sidebar').firstChild);
 
@@ -414,10 +427,11 @@ function fitCamera(obj) {
   controls.update();
 }
 
-function loadGLB(url) {
+function loadGLB(url, release = () => {}) {
   const loader = new GLTFLoader();
   overlayStatus.textContent = 'Loading model…';
   loader.load(url, (gltf) => {
+    release();
     if (currentModel) {
       scene.remove(currentModel);
       const resources = new Set();
@@ -437,6 +451,7 @@ function loadGLB(url) {
     }
     overlayStatus.textContent = 'Loaded · Drag to rotate · Scroll to zoom';
   }, undefined, (err) => {
+    release();
     overlayStatus.textContent = 'Error loading model: ' + err.message;
   });
 }
@@ -482,6 +497,39 @@ function wirePreview(inputId, prevId, phId, cardId) {
 wirePreview('input-front', 'prev-front', 'ph-front', 'card-front');
 wirePreview('input-side',  'prev-side',  'ph-side', 'card-side');
 wirePreview('input-top',   'prev-top',   'ph-top', 'card-top');
+
+document.getElementById('review-controls').hidden = !profileData.unified_review;
+document.getElementById('review-btn').addEventListener('click', async event => {
+  if (isTryOnActive) {
+    statusBox.textContent = 'Stop live try-on before loading a review preview.';
+    return;
+  }
+  const files = document.getElementById('input-multi').files;
+  if (![4,5].includes(files.length)) {
+    statusBox.textContent = 'Select four or five Multi-View photos of one frame.';
+    return;
+  }
+  const button = event.currentTarget;
+  button.disabled = true;
+  downloadBtn.style.display = 'none';
+  document.getElementById('pipeline-stages').style.display = 'none';
+  statusBox.textContent = 'Matching frame and validating geometry…';
+  const form = new FormData();
+  for (const file of files) form.append('images', file);
+  try {
+    const response = await fetch('/api/review/unified.glb', {
+      method:'POST', body:form, headers:{'X-CSRF-Token': readCookie('defirmation_csrf')}
+    });
+    if (!response.ok) throw new Error((await response.json()).detail || response.statusText);
+    const url = URL.createObjectURL(await response.blob());
+    loadGLB(url, () => URL.revokeObjectURL(url));
+    statusBox.textContent = 'Review only · ' + response.headers.get('X-Jigu-Template') + ' · Estimated size';
+  } catch (error) {
+    statusBox.textContent = 'No new preview. ' + error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
 
 // Wire up multi-view selection
 const inputMulti = document.getElementById('input-multi');

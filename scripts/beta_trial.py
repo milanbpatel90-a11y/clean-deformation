@@ -46,10 +46,10 @@ def training_ranges(root, rows):
     }
 
 
-def main(root):
+def main(root, unified=False):
     torch.set_num_threads(3)
     cv2.setNumThreads(1)
-    out = ROOT / "output/internal-review/beta"
+    out = ROOT / "output/internal-review" / ("unified" if unified else "beta")
     out.mkdir(exist_ok=True, parents=True)
     with (ROOT / "reports/jigu_task02/dataset_manifest.csv").open() as stream:
         rows = list(csv.DictReader(stream))
@@ -61,9 +61,16 @@ def main(root):
             groups[r["product"]].append(r)
     if other.intersection(groups) or len(groups) < 30:
         raise ValueError("Insufficient disjoint products")
-    pipeline = BetaPipeline()
+    if unified:
+        from backend.pipeline.unified import UnifiedPipeline
+
+        pipeline = UnifiedPipeline()
+    else:
+        pipeline = BetaPipeline()
     records = []
     for j, (name, photos) in enumerate(groups.items()):
+        if unified:
+            photos = list(reversed(photos))
         paths = [
             verified(root / "images" / (r["id"] + ".jpg"), r["source_sha256"])
             for r in photos
@@ -82,4 +89,4 @@ def main(root):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    main(Path(sys.argv[1]), "--unified" in sys.argv[2:])

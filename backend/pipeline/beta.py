@@ -90,7 +90,7 @@ def add_pads(scene, target, offset):
         scene.metadata["landmarks_mm"][name] = [*destination, -5.0]
 
 
-def fit(views):
+def front_pair(views):
     candidates = []
     for index, view in enumerate(views):
         masks = view["masks"]
@@ -107,6 +107,11 @@ def fit(views):
     if not candidates:
         raise ValueError("No frontal bilateral aperture pair")
     _, index, boxes = min(candidates)
+    return index, boxes
+
+
+def fit(views, *, pair=None):
+    index, boxes = pair or front_pair(views)
     view = views[index]
     masks = view["masks"]
     pads = [confidence(view, s + "_nose_pad") for s in SIDES]
@@ -225,7 +230,7 @@ class BetaPipeline:
         if self.model.model_type != "yolo:" + JIGU_FILE:
             raise RuntimeError("The trained JIGU checkpoint is required")
 
-    def run(self, paths, destination):
+    def observe(self, paths):
         if len(paths) not in (4, 5) or len(
             {hashlib.sha256(Path(p).read_bytes()).digest() for p in paths}
         ) != len(paths):
@@ -236,4 +241,7 @@ class BetaPipeline:
             if image is None:
                 raise ValueError("Unreadable photograph")
             views.append(dict(image=image, **self.model.segment_detailed(image)))
-        return export(views, destination)
+        return views
+
+    def run(self, paths, destination):
+        return export(BetaPipeline.observe(self, paths), destination)

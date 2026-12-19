@@ -10,6 +10,7 @@ import trimesh
 
 from backend.geometry_fitting.wire_frame import _assemble, optical_loop
 from backend.models import Measurements
+from backend.geometry_fitting.profiles import loops, profile
 from backend.pipeline.beta import SPEC, add_pads, check_target
 from backend.pipeline.review_generation import export_review
 
@@ -152,7 +153,7 @@ def build(name, source, out, delta=0):
     }
 
 
-def match_product(scene, target, folder):
+def match_product(scene, target, folder, *, optional=False):
     """Require a compatible profile and measured aperture agreement on both sides."""
     if target.nose_pads:
         # Existing beta fit rejects high bridges. It cannot prove two bridges.
@@ -173,20 +174,26 @@ def match_product(scene, target, folder):
             > 0.12
         ):
             continue
-        masks = read_masks(name, Path(folder) / (name + ".glb"))
+        reference_loops = (
+            profile(name, spec["sha256"])
+            if folder is None
+            else loops(read_masks(name, Path(folder) / (name + ".glb")))
+        )
         errors = []
         for side in ("Left", "Right"):
             measured = np.asarray(scene.metadata["requested_optical_loops_mm"][side])
             measured = (measured - (measured.min(0) + measured.max(0)) / 2) / np.ptp(
                 measured, axis=0
             )
-            expected = optical_loop(masks[side.lower() + "_lens"], 1.0)
+            expected = reference_loops[side.lower() + "_lens"]
             errors.append(
                 float(np.sqrt(np.mean(np.sum((measured - expected) ** 2, axis=1))))
             )
         if max(errors) <= 0.04:
             scores.append((max(errors), name))
     if not scores:
+        if optional:
+            return None
         raise ValueError("No compatible imported aperture profile")
     return min(scores)
 

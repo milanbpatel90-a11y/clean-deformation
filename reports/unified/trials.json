@@ -1,0 +1,252 @@
+[
+  {
+    "product": "192/pl5244",
+    "prior": true,
+    "workflow": "imported",
+    "template": "import_glasses1",
+    "front_index": 3,
+    "normalized_rms": 0.02476917470258976,
+    "sha256": "591854897741a7f814c194bf53360d711e153b711246b09c32f9732609046595"
+  },
+  {
+    "product": "565/pl8175",
+    "prior": true,
+    "workflow": "beta",
+    "template": "contour_full_rim_v1",
+    "front_index": 3,
+    "normalized_rms": null,
+    "sha256": "658f81d8edad725f5c6af21fa3b4d968f3cccc738a877d32e49fea9144e61a4c"
+  },
+  {
+    "product": "942/pl8591",
+    "prior": true,
+    "workflow": "imported",
+    "template": "import_glasses1",
+    "front_index": 3,
+    "normalized_rms": 0.03723573266408519,
+    "sha256": "75995aa9d127606e180381fc1b4d1afb69503e031c44916829e2aa36014ed70f"
+  },
+  {
+    "product": "372/luspl00922",
+    "prior": false,
+    "error": "Unverified bridge"
+  },
+  {
+    "product": "1034/pm1067",
+    "prior": false,
+    "error": "Uncertain bilateral pad evidence"
+  },
+  {
+    "product": "1106/pl8726",
+    "prior": false,
+    "error": "Insufficient rim, hinge or bridge evidence"
+  },
+  {
+    "product": "116/mt6606",
+    "prior": false,
+    "error": "Outside beta range for bridge_width"
+  },
+  {
+    "product": "1232/mt7614",
+    "prior": false,
+    "error": "Uncertain bilateral pad evidence"
+  },
+  {
+    "product": "1232/mt7615",
+    "prior": false,
+    "error": "Uncertain bilateral pad evidence"
+  },
+  {
+    "product": "1259/pl8824",
+    "prior": true,
+    "workflow": "imported",
+    "template": "import_glasses1",
+    "front_index": 3,
+    "normalized_rms": 0.025312280265870013,
+    "sha256": "13a6d664b64d4fe0c0b9944b83a480b3e644506e9a4cdc461e5772c0658b84bc"
+  },
+  {
+    "product": "1282/lupl00352",
+    "prior": false,
+    "error": "Outside beta range for lens_width"
+  },
+  {
+    "product": "1306/mt7635",
+    "prior": false,
+    "error": "Insufficient rim, hinge or bridge evidence"
+  },
+  {
+    "product": "1316/pm0917",
+    "prior": true,
+    "workflow": "beta",
+    "template": "contour_padded_v1",
+    "front_index": 3,
+    "normalized_rms": null,
+    "sha256": "c8d57bc999c93d54d1668f4ef88128c949ec9aadfc1c5fc3b9d0929ebd04aaa7"
+  },
+  {
+    "product": "1322/pl8461",
+    "prior": true,
+    "workflow": "imported",
+    "template": "import_glasses1",
+    "front_index": 3,
+    "normalized_rms": 0.029319762766168874,
+    "sha256": "67eb6c61b3f509ec6d7ed4be3f48dcb97d0efd026e39d5294f6b351f35ee832e"
+  },
+  {
+    "product": "1337/pm1457",
+    "prior": false,
+    "error": "Uncertain bilateral pad evidence"
+  },
+  {
+    "product": "137/pl5782",
+    "prior": true,
+    "workflow": "beta",
+    "template": "contour_full_rim_v1",
+    "front_index": 3,
+    "normalized_rms": null,
+    "sha256": "f8749be9c2bca1afe7280c75f27559df859a3eab2488d4001740450c0063e217"
+  },
+  {
+    "product": "173/hmt0073",
+    "prior": false,
+    "error": "Uncertain bilateral pad evidence"
+  },
+  {
+    "product": "195/pl6347",
+    "prior": false,
+    "error": "Insufficient rim, hinge or bridge evidence"
+  },
+  {
+    "product": "217/pl7730",
+    "prior": false,
+    "error": "Outside beta range for lens_width"
+  },
+  {
+    "product": "22/mt6809",
+    "prior": false,
+    "error": "Insufficient rim, hinge or bridge evidence"
+  },
+  {
+    "product": "257/pl5972",
+    "prior": true,
+    "workflow": "imported",
+    "template": "import_glasses1",
+    "front_index": 3,
+    "normalized_rms": 0.012156348796804852,
+    "sha256": "ee90de15f8d7a4d9b6b89afab6122a47759a47bbd864fa1b16269b97ad36cf55"
+  },
+  {
+    "product": "39/pl5416",
+    "prior": false,
+    "error": "Outside beta range for bridge_width"
+  },
+  {
+    "product": "447/mt7219",
+    "prior": false,
+    "error": "Insufficient rim, hinge or bridge evidence"
+  },
+  {
+    "product": "561/pm1365",
+    "prior": true,
+    "workflow": "imported",
+    "template": "import_glasses1",
+    "front_index": 3,
+    "normalized_rms": 0.014913821723677749,
+    "sha256": "9d5368b494f286733a9cbc17146c3c2cd25f9ac9c7ef01f7a506a73fc23597f7"
+  },
+  {
+    "product": "594/pl6337",
+    "prior": true,
+    "workflow": "beta",
+    "template": "contour_full_rim_v1",
+    "front_index": 3,
+    "normalized_rms": null,
+    "sha256": "83229c93e812ebbc164f6564c463a886e30946eda692aee34b127d0788170482"
+  },
+  {
+    "product": "643/pl9032",
+    "prior": true,
+    "workflow": "imported",
+    "template": "import_glasses1",
+    "front_index": 3,
+    "normalized_rms": 0.02498989642189922,
+    "sha256": "d8716c5cd8482e7223f7111af8f07a1d9c5aba6961032516684ed84cbbbf4b23"
+  },
+  {
+    "product": "648/lumt00287",
+    "prior": false,
+    "error": "Outside beta range for rim_thickness"
+  },
+  {
+    "product": "78/pl6147",
+    "prior": true,
+    "workflow": "beta",
+    "template": "contour_full_rim_v1",
+    "front_index": 3,
+    "normalized_rms": null,
+    "sha256": "b66943e1371aa9452bc729ebdf74f5a31471630f335b557fbe6d54c311d82436"
+  },
+  {
+    "product": "782/tt0928",
+    "prior": false,
+    "error": "Uncertain bilateral pad evidence"
+  },
+  {
+    "product": "902/pl8593",
+    "prior": true,
+    "workflow": "beta",
+    "template": "contour_full_rim_v1",
+    "front_index": 3,
+    "normalized_rms": null,
+    "sha256": "733222d96d4a3469365ac6c80b9de5b524ac24f336e29737bdb459d00b893d37"
+  },
+  {
+    "product": "958/pl8895",
+    "prior": false,
+    "error": "Insufficient rim, hinge or bridge evidence"
+  },
+  {
+    "product": "980/hmt0257",
+    "prior": false,
+    "error": "Unsupported high or double bridge"
+  },
+  {
+    "product": "116/spm0359",
+    "prior": false,
+    "error": "Full rim not established"
+  },
+  {
+    "product": "137/spl6210",
+    "prior": true,
+    "workflow": "sunglasses",
+    "template": "sun_round",
+    "front_index": 3,
+    "normalized_rms": 0.015710969293101777,
+    "sha256": "da198d1c700f02b10142736d92151c5959863b30063e2d592c0c958654019624"
+  },
+  {
+    "product": "164/luspl00883",
+    "prior": true,
+    "workflow": "sunglasses",
+    "template": "sun_round",
+    "front_index": 3,
+    "normalized_rms": 0.029169070481421377,
+    "sha256": "f4038e25ef04c57c00e0e762eb0fe1928b422d88002a19aa7acdbb12baf3d59a"
+  },
+  {
+    "product": "222/luspl00880",
+    "prior": false,
+    "error": "Outside beta range for rim_thickness"
+  },
+  {
+    "product": "289/lusmt00474",
+    "prior": false,
+    "error": "Unverified lens or rim"
+  },
+  {
+    "product": "296/luspl00874",
+    "prior": false,
+    "error": "Outside beta range for lens_height"
+  }
+]
