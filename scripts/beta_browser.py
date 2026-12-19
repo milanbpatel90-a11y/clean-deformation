@@ -53,7 +53,7 @@ with sync_playwright() as p:
     page.goto("http://localhost/")
     page.wait_for_function('typeof window.verify==="function"', timeout=12000)
     group = os.getenv("JIGU_BROWSER_SET", "beta")
-    if group not in {"beta", "imported", "imported-products"}:
+    if group not in {"beta", "imported", "imported-products", "sun", "sun-products"}:
         raise ValueError("Unknown review group")
     files = sorted((Path("output/internal-review") / group).glob("*.glb"))
     if not files:
