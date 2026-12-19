@@ -1,0 +1,182 @@
+[
+  {
+    "product": "192/pl5244",
+    "template": "glasses1",
+    "normalized_rms": 0.024769175336547378,
+    "front": 0,
+    "frame_width_mm": 136.0,
+    "sha256": "fd4ddf3a62b7b6dae7ce1aba18ad565182708d715eca85be6bf4784bda141958"
+  },
+  {
+    "product": "565/pl8175",
+    "error": "No compatible imported aperture profile"
+  },
+  {
+    "product": "942/pl8591",
+    "template": "glasses1",
+    "normalized_rms": 0.037235733251205744,
+    "front": 0,
+    "frame_width_mm": 136.0,
+    "sha256": "975fd80f4386cd9c4ec112601215882e1cb33bedd3ff8a03234ea1af8faf44fa"
+  },
+  {
+    "product": "372/luspl00922",
+    "error": "Insufficient rim, hinge or bridge evidence"
+  },
+  {
+    "product": "1034/pm1067",
+    "error": "Uncertain bilateral pad evidence"
+  },
+  {
+    "product": "1106/pl8726",
+    "error": "Insufficient rim, hinge or bridge evidence"
+  },
+  {
+    "product": "116/mt6606",
+    "error": "Outside beta range for bridge_width"
+  },
+  {
+    "product": "1232/mt7614",
+    "error": "Uncertain bilateral pad evidence"
+  },
+  {
+    "product": "1232/mt7615",
+    "error": "Uncertain bilateral pad evidence"
+  },
+  {
+    "product": "1259/pl8824",
+    "template": "glasses1",
+    "normalized_rms": 0.025312280589391147,
+    "front": 0,
+    "frame_width_mm": 136.0,
+    "sha256": "fd8707f1f7c8e6d4a4da88e0791ead4eba103a2cb4f749ffcad9c34c8331cc1f"
+  },
+  {
+    "product": "1282/lupl00352",
+    "error": "Outside beta range for lens_width"
+  },
+  {
+    "product": "1306/mt7635",
+    "error": "Insufficient rim, hinge or bridge evidence"
+  },
+  {
+    "product": "1316/pm0917",
+    "error": "No verified double-bridge observation"
+  },
+  {
+    "product": "1322/pl8461",
+    "template": "glasses1",
+    "normalized_rms": 0.029319762782926303,
+    "front": 0,
+    "frame_width_mm": 136.0,
+    "sha256": "0d396ab117bffc9ac8e648840caa0614a443e313a7d6f443c343230e97195df4"
+  },
+  {
+    "product": "1337/pm1457",
+    "error": "Uncertain bilateral pad evidence"
+  },
+  {
+    "product": "137/pl5782",
+    "error": "No compatible imported aperture profile"
+  },
+  {
+    "product": "173/hmt0073",
+    "error": "Uncertain bilateral pad evidence"
+  },
+  {
+    "product": "195/pl6347",
+    "error": "Insufficient rim, hinge or bridge evidence"
+  },
+  {
+    "product": "217/pl7730",
+    "error": "Outside beta range for lens_width"
+  },
+  {
+    "product": "22/mt6809",
+    "error": "Insufficient rim, hinge or bridge evidence"
+  },
+  {
+    "product": "257/pl5972",
+    "template": "glasses1",
+    "normalized_rms": 0.012156348710994976,
+    "front": 0,
+    "frame_width_mm": 136.0,
+    "sha256": "51546194379e1ef7e4aed8fcb3004600b294b49a8c5922bc0e69ecd745a9491a"
+  },
+  {
+    "product": "39/pl5416",
+    "error": "Outside beta range for bridge_width"
+  },
+  {
+    "product": "447/mt7219",
+    "error": "Insufficient rim, hinge or bridge evidence"
+  },
+  {
+    "product": "561/pm1365",
+    "template": "glasses1",
+    "normalized_rms": 0.014913821519470115,
+    "front": 0,
+    "frame_width_mm": 136.0,
+    "sha256": "f6e05f355f84a2ded5ad9637288ce098f86c1838fddd645bd42ffb9b7fb252dd"
+  },
+  {
+    "product": "594/pl6337",
+    "error": "No compatible imported aperture profile"
+  },
+  {
+    "product": "643/pl9032",
+    "template": "glasses1",
+    "normalized_rms": 0.02498989603434272,
+    "front": 0,
+    "frame_width_mm": 136.0,
+    "sha256": "5dfa4c9b22bf6b18028eedf7f13b6c7fb4f16e1e23383d49bc76187fd52f8ae4"
+  },
+  {
+    "product": "648/lumt00287",
+    "error": "Outside beta range for rim_thickness"
+  },
+  {
+    "product": "78/pl6147",
+    "error": "No compatible imported aperture profile"
+  },
+  {
+    "product": "782/tt0928",
+    "error": "Uncertain bilateral pad evidence"
+  },
+  {
+    "product": "902/pl8593",
+    "error": "No compatible imported aperture profile"
+  },
+  {
+    "product": "958/pl8895",
+    "error": "Insufficient rim, hinge or bridge evidence"
+  },
+  {
+    "product": "980/hmt0257",
+    "error": "Unsupported high or double bridge"
+  },
+  {
+    "product": "116/spm0359",
+    "error": "Insufficient rim, hinge or bridge evidence"
+  },
+  {
+    "product": "137/spl6210",
+    "error": "Insufficient rim, hinge or bridge evidence"
+  },
+  {
+    "product": "164/luspl00883",
+    "error": "Insufficient rim, hinge or bridge evidence"
+  },
+  {
+    "product": "222/luspl00880",
+    "error": "Insufficient rim, hinge or bridge evidence"
+  },
+  {
+    "product": "289/lusmt00474",
+    "error": "Insufficient rim, hinge or bridge evidence"
+  },
+  {
+    "product": "296/luspl00874",
+    "error": "Insufficient rim, hinge or bridge evidence"
+  }
+]

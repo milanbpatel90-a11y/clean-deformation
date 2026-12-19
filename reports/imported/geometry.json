@@ -1,0 +1,83 @@
+[
+  {
+    "file": "glasses1_-1",
+    "sha256": "02eb5cbd0a430d1a11be6f90f4b50e43037214611ab4e425cbcbe13c9dfb4614",
+    "lens_width_mm": 52.0,
+    "lens_height_mm": 39.5,
+    "max_hinge_drift_mm": 0.40000003577005944,
+    "max_temple_error_mm": 0.0014793409024491666,
+    "max_seat_depth_gap_mm": 0.03999999999999998
+  },
+  {
+    "file": "glasses1_0",
+    "sha256": "039b496497c9846030ac0e08c263869727b7f6cddbb3b522c6ea84ae20b9180e",
+    "lens_width_mm": 53.0,
+    "lens_height_mm": 40.0,
+    "max_hinge_drift_mm": 0.4000000357698651,
+    "max_temple_error_mm": 0.0014793757458164691,
+    "max_seat_depth_gap_mm": 0.03999999999999998
+  },
+  {
+    "file": "glasses1_1",
+    "sha256": "be1e8835a8b6df46549b23bc2768266bc13f012498dbbb27cf1d125dd2b9ba43",
+    "lens_width_mm": 54.0,
+    "lens_height_mm": 40.5,
+    "max_hinge_drift_mm": 0.4000000357698651,
+    "max_temple_error_mm": 0.0014793906508430155,
+    "max_seat_depth_gap_mm": 0.03999999999999998
+  },
+  {
+    "file": "glasses2_-1",
+    "sha256": "d5b563a0e6b99e70d2871ed297886cfae76d53c4ab9f4262dd6bc98076a931eb",
+    "lens_width_mm": 55.0,
+    "lens_height_mm": 49.0,
+    "max_hinge_drift_mm": 0.25000000000331135,
+    "max_temple_error_mm": 0.001479352670571643,
+    "max_seat_depth_gap_mm": 0.03999999999999998
+  },
+  {
+    "file": "glasses2_0",
+    "sha256": "7675ad5eb2af6ab230165b278950bba3e9fd57060b3869a5c56e563787ed89c0",
+    "lens_width_mm": 56.0,
+    "lens_height_mm": 49.5,
+    "max_hinge_drift_mm": 0.2500000000067269,
+    "max_temple_error_mm": 0.0014793678212754457,
+    "max_seat_depth_gap_mm": 0.03999999999999998
+  },
+  {
+    "file": "glasses2_1",
+    "sha256": "9576862e9adaf8fbf1cd7499b5cb7afb2313f48612ac503bcb9cf4967de76aba",
+    "lens_width_mm": 57.0,
+    "lens_height_mm": 50.0,
+    "max_hinge_drift_mm": 0.25000000000923034,
+    "max_temple_error_mm": 0.001479335747035293,
+    "max_seat_depth_gap_mm": 0.03999999999999998
+  },
+  {
+    "file": "khronos_-1",
+    "sha256": "87e6313d6d1fdb4c25f5912341896b10d0ea7ca1e762cd3fda1e21baa72b9444",
+    "lens_width_mm": 57.0,
+    "lens_height_mm": 48.0,
+    "max_hinge_drift_mm": 0.25000000000725764,
+    "max_temple_error_mm": 0.0014793457368682539,
+    "max_seat_depth_gap_mm": 0.03999999999999998
+  },
+  {
+    "file": "khronos_0",
+    "sha256": "b1e1a5ef50515701bde6ed396a29c94121a96ae9cc27430ab54a401a35f0f567",
+    "lens_width_mm": 58.0,
+    "lens_height_mm": 48.5,
+    "max_hinge_drift_mm": 0.2500000000139946,
+    "max_temple_error_mm": 0.0014793387021256876,
+    "max_seat_depth_gap_mm": 0.03999999999999998
+  },
+  {
+    "file": "khronos_1",
+    "sha256": "1d8d74e9f9b6f0698afceac1ad894d1cfaa417bd88d5706d44eba496b4ae5549",
+    "lens_width_mm": 59.0,
+    "lens_height_mm": 49.0,
+    "max_hinge_drift_mm": 0.22526899601226577,
+    "max_temple_error_mm": 0.0014793499612153482,
+    "max_seat_depth_gap_mm": 0.03999999999999998
+  }
+]

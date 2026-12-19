@@ -52,9 +52,13 @@ with sync_playwright() as p:
     page.route("**/*", serve)
     page.goto("http://localhost/")
     page.wait_for_function('typeof window.verify==="function"', timeout=12000)
-    if not list(Path("output/internal-review/beta").glob("*.glb")):
-        raise RuntimeError("No beta GLBs to verify")
-    for f in sorted(Path("output/internal-review/beta").glob("*.glb")):
+    group = os.getenv("JIGU_BROWSER_SET", "beta")
+    if group not in {"beta", "imported", "imported-products"}:
+        raise ValueError("Unknown review group")
+    files = sorted((Path("output/internal-review") / group).glob("*.glb"))
+    if not files:
+        raise RuntimeError("No review GLBs to verify")
+    for f in files:
         print(f.name, page.evaluate("path=>window.verify(path)", str(f)), flush=True)
 
     b.close()
